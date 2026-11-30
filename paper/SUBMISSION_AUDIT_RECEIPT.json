@@ -1,0 +1,136 @@
+{
+  "generatedAt": "2026-11-06T02:22:06.984Z",
+  "author": "HuaiCheng Sheng",
+  "affiliation": "Agentic Work Lab, Hangzhou Chengxin Holding Group Co., Ltd., Hangzhou, Zhejiang, China",
+  "orcid": "0009-0003-2900-6377",
+  "email": "ZackSheng@gmail.com",
+  "totalDeliverablesVerified": 21,
+  "deliverables": [
+    {
+      "file": "manuscript.pdf",
+      "role": "Main manuscript (24 pages, single-column A4), built by build_publication_pdf.mjs",
+      "bytes": 1273391,
+      "sha256": "21a6b5df73c46bb42f8045625356074693e69c911fd4e950f590ec828b4b0921"
+    },
+    {
+      "file": "supplementary_material.pdf",
+      "role": "Online supplementary material (142 pages, Appendices A–H)",
+      "bytes": 11271158,
+      "sha256": "6609c8d738d5546051d00d46c8b0ecdba326a11125a0491160cbd8096d0ee17b"
+    },
+    {
+      "file": "graphical_abstract.pdf",
+      "role": "Graphical Abstract PDF (1 Page Landscape Vector Diagram)",
+      "bytes": 69840,
+      "sha256": "273aed41aafe82c46967f825f0c3b72a147ca9ee86b126f4a7be0117e1f66432"
+    },
+    {
+      "file": "graphical_abstract.svg",
+      "role": "Graphical Abstract Vector Source (1328x531 SVG)",
+      "bytes": 5406,
+      "sha256": "05002bc30fa4990eea3f75c6e7d72478add53ca1a01e845b1c84f8ed1134838b"
+    },
+    {
+      "file": "highlights.pdf",
+      "role": "Highlights (five bullets, each at most 85 characters)",
+      "bytes": 72290,
+      "sha256": "6fca18fe2424fe7abdb1793b30c04fc70d46f7cb14f35e0195ff80344a19d6c5"
+    },
+    {
+      "file": "highlights.md",
+      "role": "Elsevier Research Highlights Markdown Source",
+      "bytes": 1276,
+      "sha256": "277876e6a29686b0b0977fb8624cfa1709d9e792dfe13de7501fd847206a5541"
+    },
+    {
+      "file": "declarations_and_credit.pdf",
+      "role": "CRediT Author Statement, Competing Interest, Funding & Code Metadata Table (C1–C9)",
+      "bytes": 137346,
+      "sha256": "c69561b5b5e59bc259ee6ee99380d73891d0543c1d0bad60bb3b7de273462e97"
+    },
+    {
+      "file": "declarations_and_credit.md",
+      "role": "Declarations & CRediT Source",
+      "bytes": 4245,
+      "sha256": "e33b5373e3b6d67dd9453b881d3afdf5231e29610cb15a54b98a14b90b406590"
+    },
+    {
+      "file": "cover_letter.pdf",
+      "role": "Journal-neutral cover letter",
+      "bytes": 82011,
+      "sha256": "945e96df11afbb28632158dd3f078755be796dcc9a624d518bfcce8d14f7d0d9"
+    },
+    {
+      "file": "cover_letters_3_journals.pdf",
+      "role": "Cover letters for JSS, IEEE TEM and IJPM",
+      "bytes": 111545,
+      "sha256": "aa52737f7d84e67e21f2f665b58f81302b02f5091ecfec51280f8005acbbf1f1"
+    },
+    {
+      "file": "reviewer_defense_playbook.pdf",
+      "role": "Reviewer defense playbook (15 questions, rewritten to match the 4 Nov revision)",
+      "bytes": 1876832,
+      "sha256": "1cabad83b7da112fdcce7dc4633a7cbfd53c75a425707834fbaf3de18607ae8a"
+    },
+    {
+      "file": "manuscript_CN_companion.pdf",
+      "role": "Chinese academic companion (rewritten to match the 4 Nov revision & all 11 tables)",
+      "bytes": 1815250,
+      "sha256": "1b435a675e911022ad8f5ee49a75981e2b2be83652fad4a2a5f3bbbc765c23b2"
+    },
+    {
+      "file": "main.tex",
+      "role": "LaTeX source generated from the same HTML as manuscript.pdf (sync_main_tex.mjs)",
+      "bytes": 105106,
+      "sha256": "b63c8c72ff7e23171b0bbaecb62f78f70960602bde20c2a148f61332143ce188"
+    },
+    {
+      "file": "references.bib",
+      "role": "BibTeX references (50 entries, all cited; DOIs checked against Crossref)",
+      "bytes": 18052,
+      "sha256": "6dced991a6dc282dbe3e49e2e609c6ae0f9d4c750e1ac57e3b02b1c2eb64e949"
+    },
+    {
+      "file": "figures/fig1.pdf",
+      "role": "Figure 1 for main.tex (exported from the manuscript SVG)",
+      "bytes": 70877,
+      "sha256": "67b0a3f23beddb79328be8d9a9f2479ccaeda591fb10e7fcb88fbf61fe7ae5cd"
+    },
+    {
+      "file": "figures/fig2.pdf",
+      "role": "Figure 2 for main.tex",
+      "bytes": 63200,
+      "sha256": "5143ec06fdc22437ce2379b8464a8b6d54167e4eb20b7d24e1cae4df6f92303c"
+    },
+    {
+      "file": "figures/fig3.pdf",
+      "role": "Figure 3 for main.tex",
+      "bytes": 64220,
+      "sha256": "9a17a44984bdb1ca450190935a8a385d3e9cf8ed54254011df1fdd8d56a44610"
+    },
+    {
+      "file": "figures/fig4.pdf",
+      "role": "Figure 4 for main.tex",
+      "bytes": 57486,
+      "sha256": "935a01ae8815fa345e1b0feb3338d40bf79216ac08553566f85c3c5f01b68bd4"
+    },
+    {
+      "file": "figures/fig5.pdf",
+      "role": "Figure 5 for main.tex",
+      "bytes": 51368,
+      "sha256": "198be364611ae850d4b3e7cdf92c6179db9146b08fe26ba73b13a44007e3c6d5"
+    },
+    {
+      "file": "CLAUDE_PEER_REVIEW_REPORT.md",
+      "role": "Peer review report and changelog for the 4 Nov revision",
+      "bytes": 26154,
+      "sha256": "e6a9825c2ef59217cfd75c7896489cbab082abf26cebdae133dbe6069771fd3e"
+    },
+    {
+      "file": "paper_metrics_summary.json",
+      "role": "Every reported figure, recomputed by reproduce_paper_tables.mjs",
+      "bytes": 15171,
+      "sha256": "4a8dd2ccd276c31ac56c793463124ac158ae3bae13f36d5ee1e8e2cb6b127d4d"
+    }
+  ]
+}

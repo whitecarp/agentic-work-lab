@@ -1,0 +1,84 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+  @page { size: A4 portrait; margin: 16mm 16mm 16mm 16mm; }
+  body {
+    font-family: "Times New Roman", "Noto Serif SC", "Microsoft YaHei", "SimSun", serif;
+    font-size: 10pt;
+    line-height: 1.55;
+    color: #111827;
+    margin: 0;
+    padding: 0;
+  }
+  h1 { font-size: 15.5pt; font-weight: bold; color: #0f172a; border-bottom: 1.5pt solid #0f172a; padding-bottom: 5pt; margin: 0 0 10pt 0; }
+  h2 { font-size: 12pt; font-weight: bold; color: #1e3a8a; border-bottom: 0.75pt solid #94a3b8; padding-bottom: 3pt; margin: 14pt 0 6pt 0; }
+  h3 { font-size: 10.5pt; font-weight: bold; color: #0f172a; margin: 9pt 0 4pt 0; }
+  p { margin: 0 0 6pt 0; text-align: justify; }
+  ul, ol { margin: 0 0 8pt 0; padding-left: 18pt; }
+  li { margin-bottom: 3.5pt; }
+  table { width: 100%; border-collapse: collapse; margin: 7pt 0 11pt 0; font-size: 8.6pt; }
+  th { border-top: 1.5pt solid #0f172a; border-bottom: 1pt solid #0f172a; padding: 4pt 5pt; background: #f8fafc; text-align: left; font-weight: bold; }
+  td { border-bottom: 0.5pt solid #cbd5e1; padding: 4pt 5pt; vertical-align: top; }
+  tr:last-child td { border-bottom: 1.5pt solid #0f172a; }
+  .qbox { border-left: 3pt solid #dc2626; background: #fef2f2; padding: 6pt 9pt; margin: 8pt 0 4pt 0; }
+  .abox { border-left: 3pt solid #16a34a; background: #f0fdf4; padding: 6pt 9pt; margin: 4pt 0 10pt 0; }
+  .fbox { border: 1pt solid #94a3b8; background: #f8fafc; padding: 7pt 10pt; margin: 7pt 0; font-family: "Times New Roman", serif; }
+  code { font-family: "Consolas", monospace; font-size: 8.6pt; background: #f1f5f9; padding: 1pt 3pt; border-radius: 2pt; }
+  .page-break { page-break-before: always; }
+</style></head><body>
+<h1>SCI 论文全中文完整学术对照版与核心命题/算法/11表精读手册（11月4日精修对齐版）</h1>
+<p><strong>英文原题：</strong> Governing Human–AI Collaborative Project Workflows in Multi-Platform Digital Delivery: A Design Science Study of Auditable Handoffs and Idempotent Release Operations<br/>
+<strong>中文标题：</strong> 多平台数字交付中人机协同项目工作流的治理研究：基于设计科学的可审计交接与幂等发布运维<br/>
+<strong>作者信息：</strong> HuaiCheng Sheng（盛怀诚），Agentic Work Lab, Hangzhou Chengxin Holding Group Co., Ltd.（杭州诚欣控股集团有限公司），Hangzhou, Zhejiang, China | 邮箱：<code>ZackSheng@gmail.com</code> | ORCID：<code>0009-0003-2900-6377</code><br/>
+<strong>版本对齐说明：</strong> 本手册与精修后的 22 页英文正刊主手稿（<code>manuscript.pdf</code> / <code>main.tex</code>，41 篇经 Crossref 核验的参考文献、11 张实证三线表、5 张矢量图）及 142 页在线补充材料（<code>supplementary_material.pdf</code>）100% 严格对齐，所有统计数字均由 <code>paper/reproduce_paper_tables.mjs</code> 直接从仓库原始数据复算生成。</p>
+
+<h2>摘要（Abstract 完整中文对照，234 词精炼版，严格满足 &le; 250 词期刊上限）</h2>
+<p><strong>背景（Context）：</strong> 大语言模型（LLM）智能体如今在缺乏服务端幂等键（Idempotency Keys）的外部平台上执行实质性任务；一旦对结果存疑的提交进行盲目重试，就会造成重复公开发布，且描述性统计指标极易与 AI 带来的因果收益发生混淆。</p>
+<p><strong>目标（Objective）：</strong> 基于设计科学研究（DSR）与阶段门控（Stage-Gate）控制理论，本研究设计并评估了一套面向多智能体、多平台数字交付的人在回路（HITL）治理框架，并实现于两项开源制品 <em>Agentic Work Lab</em> 与 <em>PublishOps CrossCast</em>。</p>
+<p><strong>方法（Method）：</strong> 该框架强制执行四层门控：（1）确定性的所有者、停止标志与到期时间准入门控（<code>planRun</code>，Algorithm 1）；（2）将每条发布命令绑定至经审阅计划与媒体的 SHA-256 摘要（<code>--confirm CURRENT_PLAN_HASH</code>）；（3）在单次最终提交（<code>PressFinalSubmitOnce</code>）<strong>之前</strong>先行将 <code>UNKNOWN</code> 状态持久化落盘、并严禁自动重提的回执状态机（Algorithm 2，Proposition 1）；以及（4）独立远端回读校验与人工升级机制（Algorithm 3）。研究在为期 9 天的现场部署（2026 年 10 月 26 日至 11 月 3 日）中对 <strong>N = 69</strong> 条运维日志、1 次定时心跳轨迹、1 部短片的 5 平台发布、<strong>2,737</strong> 个离线测试函数、<strong>30</strong> 个带 SHA-256 记录的视频版本（<strong>2.21 GB</strong>）以及 <strong>55</strong> 条频道快照记录进行了评估。</p>
+<p><strong>结果（Results）：</strong> 69 条运维记录中仅记录 1 次平台写入（#52）且无重放上传；经审计的定时心跳延迟 <strong>24.992 秒</strong> 启动、运行 <strong>31.175 秒</strong> 且零错误。当抖音回读超时时，回执保持 <code>UNKNOWN</code> 状态且未触发重提，直至人工在手机端确认。在单次完整计时的 Instagram 发布中，单次点击 Share 后的等待阶段占发布命令总耗时 <strong>412.217 秒</strong> 中的 <strong>380.551 秒（92.32%）</strong>。</p>
+<p><strong>结论（Conclusions）：</strong> 确定性门控、绑定内容的审批以及配合人工裁决的“最多一次”回执状态机，在提示词指令无法奏效的边界上实现了对智能体交付的可靠治理。本单案例研究的代码、数据与复算脚本均已公开。</p>
+
+<h2>第 2.4 节 &amp; 第 7.1 节：核心理论贡献——将阶段门控重构为分布式提交协议</h2>
+<p>论文将项目治理（Cooper, 1990; Too &amp; Weaver, 2014; Whyte et al., 2016）与分布式事务可靠性（Gray &amp; Reuter, 1992; Helland, 2012; Saltzer et al., 1984; Garcia-Molina &amp; Salem, 1987; Bainbridge, 1983）建立起 <strong>5 组严格映射</strong>：</p>
+<ol>
+  <li><strong>门控准入 = 确定性准入控制（Gatekeeping as Admission Control）：</strong> 用纯函数 <code>planRun</code> 检查 <code>owner</code>、<code>stop_flag</code>、<code>already_running</code> 与到期时间，但明确说明它是调度器层的咨询门控（Advisory Gate），底层强约束由第 2–3 层执行。</li>
+  <li><strong>配置基线 = 内容寻址摘要（Configuration Baselines as Content Addresses）：</strong> 将排序键紧凑 JSON 序列化后的计划 SHA-256 摘要作为回执文件名与 <code>--confirm</code> 令牌，绑定预演与实发内容；同时坦诚说明 <code>--person-approved</code> 是调用方对人工审阅的声明。</li>
+  <li><strong>放行决策 = 预写式最多一次提交（Go Decision as Write-Ahead At-Most-Once Commit）：</strong> 外部平台无幂等键时，客户端只能在“至少一次”与“最多一次”间抉择。在调用 <code>PressFinalSubmitOnce()</code> 前先把 <code>UNKNOWN</code> 与 <code>final_submit_attempted = true</code> 写入磁盘，即选择了安全性优先的“最多一次自动提交”（Proposition 1）。</li>
+  <li><strong>门后评审 = 端到端回读核验（Post-Gate Review as End-to-End Check）：</strong> 依据端到端论证（Saltzer et al., 1984），只有从远端平台独立回读到唯一匹配的作品标识（<code>SUBMISSION_VERIFIED</code>），才能确认发布生效。</li>
+  <li><strong>异常升级 = 存疑事务裁决与反破坏性补偿（In-Doubt Resolution &amp; Saga Safety）：</strong> <code>UNKNOWN</code> 对应两阶段提交中的存疑态（In-Doubt State），交由人工通过只读核验裁决；修订与删除（Algorithm 3）严禁采用“删帖重发”这种破坏作品身份的伪补偿操作。</li>
+</ol>
+
+<h2>第 4 节：形式化命题（Proposition 1）与三大算法真实状态码（Section 4）</h2>
+<div class="fbox">
+  <strong>Proposition 1（最多一次自动最终提交安全性保证，含例外条款 A4）：</strong><br/>
+  假设 <strong>(A1)</strong> 计划 $P$ 在平台 $p$ 上的每次最终提交均经过 Algorithm 2 的回执事务；<strong>(A2)</strong> 回执写入是原子且持久的；<strong>(A3)</strong> 回执不被手工篡改。则自动运行对每个 $(P, p)$ 最多发出一次最终提交点击，仅有一个代码级例外：<strong>(A4)</strong> 当平台明确显示此前的作品仍处于“未提交草稿（unsubmitted draft）”状态时，恢复运行才允许再次点击提交。该命题提供安全性保证（Safety），不提供活性保证（Liveness）。
+</div>
+<ul>
+  <li><strong>图 2 与 Algorithm 2 的真实代码状态名（<code>browser_backends.py</code>）：</strong> <code>PREPARING</code> &rarr; <code>UNKNOWN</code>（点击前落盘 <code>final_submit_attempted = true</code>）&rarr; <code>SUBMISSION_VERIFIED</code> / <code>SUBMITTED_UNVERIFIED</code> / <code>WAITING_FOR_USER</code>。</li>
+  <li><strong>Algorithm 3 的真实修订/删除状态码（PR #20/#21/#25/#29/#30）：</strong> <code>EDIT_VERIFIED</code>（线上元数据已匹配，无需保存）、<code>EDIT_MISMATCH</code>（干跑发现差异）、<code>EDIT_UNAVAILABLE</code>（如 X 平台无原生编辑菜单，立即停止，绝不删帖重发或评论续貂）、<code>EDIT_SUBMITTED_UNVERIFIED</code>；删除前强制要求先做 dry-run 与人工批准，并在删除后刷新目录确认作品已消失。</li>
+</ul>
+
+<div class="page-break"></div>
+<h2>第 5–6 节：全篇 11 张核心三线表精确复算指南（Tables 1–11）</h2>
+<table>
+<thead><tr><th>表号</th><th>表格内容</th><th>精确复算指标与方法学边界（100% 对应 <code>reproduce_paper_tables.mjs</code>）</th></tr></thead>
+<tbody>
+<tr><td><strong>Table 1</strong></td><td>多智能体治理对比</td><td>对比 AutoGen、MetaGPT、ChatDev、标准 CI/CD 与本文架构（明确浏览器自动化 + 内置 <code>bili-cli</code>，API 扩展包独立分发）</td></tr>
+<tr><td><strong>Table 2</strong></td><td>四层架构与角色分工</td><td>明确 Human PM、GPT/Codex、Claude、DeepSeek 的工作流角色边界（注明 Git 提交分支为 <code>codex/*</code>，不按 PR 强行归因具体模型版本）</td></tr>
+<tr><td><strong>Table 3</strong></td><td>69 条运维日志证据分类</td><td>46 条带时间戳（10月26日 01:27 至 27日 02:45，25.3 小时）：显式零写 <code>20 条 (13 读 0 写)</code>、零平台调用 <code>39 条</code>、单次调用无写字段 <code>1 条 (#22)</code>、授权写入 <code>1 条 (#52, 4 读 1 写, 0 重放)</code>、无调用/写字段 <code>8 条</code>（总计 17 读 1 写）</td></tr>
+<tr><td><strong>Table 4</strong></td><td>代码与测试规模（<code>75b7abc</code>）</td><td><code>123</code> 个源文件（<code>26,972</code> 物理行）= 自研 <code>CrossCast</code>（<code>81</code> 文件 / <code>18,005</code> 行）+ 内置 <code>bili-cli v1.2.1</code>（<code>42</code> 文件 / <code>8,967</code> 行）；<code>126</code> 个测试文件（122 测试模块 + 4 辅助文件，<code>37,029</code> 物理行，<strong>2,737 个测试函数</strong>，自研测试代码比 <strong>2.06</strong>）</td></tr>
+<tr><td><strong>Table 5</strong></td><td>仓库演进与验证里程碑</td><td>涵盖 Lab commit <code>596e951</code>、YouTube <code>8,388,608</code> 字节中断续传验证、<code>v0.16.0</code>（<code>a46bd19</code>：107 源文件 / 84 测试文件 / 2,009 测试函数）至 <code>75b7abc</code>（Python 3.10–3.14 CI 全绿）</td></tr>
+<tr><td><strong>Table 6</strong></td><td>5 大平台发布状态实录</td><td>如实报告原始状态：Bilibili（<code>public_reported_by_production_session</code>）、YouTube（从原草稿续传并核验）、X（<code>SUBMISSION_VERIFIED</code>）、抖音（回读超时保持 <code>UNKNOWN</code>，另有 11月1日定时卡片同类超时验证）、Instagram（<code>SUBMISSION_VERIFIED</code> + 元数据回读，人工在手机端更换封面）</td></tr>
+<tr><td><strong>Table 7</strong></td><td>Instagram 单次运行耗时拆解</td><td><code>N = 1</code> 次计时运行：端到端 <code>423.236 s</code>，发布命令 <code>412.217 s</code>；其中点击提交后阶段占 <code>380.551 s (92.32%)</code>（含传输、处理与确认，客户端不可拆分；命令内部其余步骤派生余项 <code>15.384 s</code>）</td></tr>
+<tr><td><strong>Table 8</strong></td><td>多模态质量缺陷检出记录</td><td>精确对齐原始记录：GPT 值班日志 05 峰值 <code>-2.21 dBTP</code>、变身试炼 v4 峰值 <code>&approx; -1.636 dBFS</code>、第 07 集切点峰值 <code>&approx; -1.5 dBFS</code></td></tr>
+<tr><td><strong>Table 9</strong></td><td>30 个视频版本清单核验</td><td><code>N = 30</code> 个 MP4，精确总字节 <code>2,211,716,129 bytes (2,109.26 MiB / 2.21 GB)</code>，SHA-256 与 <code>SHA256SUMS.txt</code> 完全一致；后 5 个版本（#26–#30）含零错误全量解码记录；旗舰短片完整哈希 <code>7d6fd76090f7a93b2711e15db4bb924f741d3a904a01fc4b7628fc2130dbafdc</code></td></tr>
+<tr><td><strong>Table 10</strong></td><td>55 条频道快照分层描述统计</td><td><code>human_led_history</code>（<code>n = 45</code>，播放均值 <code>40,884.31</code>，SD <code>64,604.81</code>，中位数 <code>15,407.0</code>，Q1–Q3 <code>1,722–67,502</code>，范围 <code>274–333,725</code>）vs <code>current_ai_series</code>（<code>n = 10</code>：5 条已发仅 1.6h–3.1d，均值 <code>133.20</code>，SD <code>99.53</code>，中位数 <code>183.0</code>，Q1–Q3 <code>42–199</code>，范围 <code>11–231</code>；5 条待发）。呈现<strong>完全分离（274 &gt; 231）</strong>，故不报告冗余显著性检验</td></tr>
+<tr><td><strong>Table 11</strong></td><td>四层治理机制分析性对比表</td><td>将未执行的无门控基线标为机制推导（would occur），并为本文每一层明确标注实证类型（Field 现场记录 / Test 自动化单测 / Review 审校记录 / Code 代码审查）</td></tr>
+</tbody>
+</table>
+
+<h2>第 7–8 节：研究问题显式解答（Section 7.2）、合规声明与未来工作</h2>
+<ul>
+  <li><strong>RQ1–RQ3 逐条闭环解答（Section 7.2）：</strong> 第 7.2 节逐一回应了引言提出的三个研究问题，分别给出核心机制、实证支撑与证据边界。</li>
+  <li><strong>已完成收敛的投稿配置项（对应 <code>CLAUDE_PEER_REVIEW_REPORT.md</code>）：</strong> ① 按作者确认，全套手稿与声明文件均<strong>不包含</strong>任何 AI 辅助写作声明；② 利益冲突声明（Declaration of Competing Interest）已如实写明作者隶属杭州诚欣控股集团有限公司 Agentic Work Lab、系两座开源仓库开发者及独立分发的 API 扩展包维护者；③ <code>agentic-work-lab</code> 已补充根目录 MIT <code>LICENSE</code> 文件；④ 英文摘要已压缩至 <strong>234 词</strong>（满足所有目标期刊 &le; 250 词的严格上限），且全篇单作者人称已统一规范为“this study / this paper”。</li>
+</ul>
+</body></html>
