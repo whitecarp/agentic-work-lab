@@ -1,0 +1,9 @@
+# Preserve byte-exact files whose digests are sealed in the round-two journal.
+data/round2/** -text
+docs/round2/** -text
+scripts/round2/** -text
+paper/round2/** -text
+paper/reproduce_round2_tables.mjs -text
+paper/round2_*.json -text
+tests/round2/** -text
+tests/round2-*.test.mjs -text
