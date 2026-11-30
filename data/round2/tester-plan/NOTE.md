@@ -1,0 +1,1 @@
+The tester's list of planned runs and its seed, made at the owner's site on 18 November 2026 (protocol section 10). The package was never sent. No run was made from this list, and no record of the tester's site exists.
