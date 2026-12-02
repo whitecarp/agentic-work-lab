@@ -3,9 +3,12 @@
 //   node paper/build_publication_pdf.mjs   # writes manuscript_print.html, manuscript.pdf, figures/figN.pdf
 //   node paper/sync_main_tex.mjs           # writes main.tex from the same HTML
 // Equations, algorithms, invariants and Proposition 1 come from hand-written LaTeX in tex_blocks/.
+// Tables 12 to 16 (round two) come from round2_tables/, where round2_tables.mjs writes each of them as LaTeX
+// and as HTML from the same frozen outputs; their LaTeX is taken as it is and not converted from the HTML.
 // The script stops with an error if it meets a citation that has no entry in references.bib.
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -43,15 +46,15 @@ const ent = { amp: '&', lt: '\uE010', gt: '\uE011', nbsp: '\u00A0', quot: '"', l
   mdash: '\u2014', ndash: '\u2013', minus: '\u2212', hellip: '\u2026', times: '\u00D7', le: '\u2264', ge: '\u2265', ne: '\u2260', asymp: '\u2248',
   rarr: '\u2192', larr: '\u2190', uarr: '\u2191', isin: '\u2208', cup: '\u222A', and: '\u2227', or: '\u2228', not: '\u00AC', empty: '\u2205',
   hArr: '\u21D4', infin: '\u221E', bull: '\u2022', Ropf: '\u211D', Sigma: '\u03A3', sigma: '\u03C3', tau: '\u03C4', Delta: '\u0394',
-  uuml: '\u00FC', ouml: '\u00F6', aacute: '\u00E1' };
+  uuml: '\u00FC', ouml: '\u00F6', aacute: '\u00E1', dagger: '\u2020' };
 const decode = s => s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&([A-Za-z]+);/g, (m, n) => (n in ent ? ent[n] : (() => { throw new Error(`Unknown entity ${m}`); })()));
 const mathChar = { '\u00D7': '\\times', '\u2264': '\\le', '\u2265': '\\ge', '\u2260': '\\neq', '\u2248': '\\approx', '\u2192': '\\rightarrow', '\u2190': '\\leftarrow',
   '\u2191': '\\uparrow', '\u2208': '\\in', '\u222A': '\\cup', '\u2227': '\\land', '\u2228': '\\lor', '\u00AC': '\\neg', '\u2205': '\\varnothing', '\u21D4': '\\Leftrightarrow',
   '\u221E': '\\infty', '\u211D': '\\mathbb{R}', '\u03A3': '\\Sigma', '\u03C3': '\\sigma', '\u03C4': '\\tau', '\u0394': '\\Delta', '\u2212': '-', '\u220E': '\\blacksquare' };
 const textChar = { '\u2014': '---', '\u2013': '--', '\u201C': '``', '\u201D': "''", '\u2018': '`', '\u2019': "'", '\u2026': '\\ldots{}', '\u00A0': '~',
-  '\u2022': '\\textbullet{}', '\u00FC': '\\"{u}', '\u00F6': '\\"{o}', '\u00E1': "\\'{a}", '\uE010': '\\textless{}', '\uE011': '\\textgreater{}' };
+  '\u2022': '\\textbullet{}', '\u2020': '\\textdagger{}', '\u00FC': '\\"{u}', '\u00F6': '\\"{o}', '\u00E1': "\\'{a}", '\uE010': '\\textless{}', '\uE011': '\\textgreater{}' };
 const escText = s => s.replace(/[\\{}$&#%_~^]/g, c => ({ '\\': '\\textbackslash{}', '{': '\\{', '}': '\\}', '$': '\\$', '&': '\\&', '#': '\\#', '%': '\\%', '_': '\\_', '~': '\\textasciitilde{}', '^': '\\textasciicircum{}' }[c]))
-  .replace(/[\u2014\u2013\u201C\u201D\u2018\u2019\u2026\u00A0\u2022\u00FC\u00F6\u00E1\uE010\uE011]/g, c => textChar[c])
+  .replace(/[\u2014\u2013\u201C\u201D\u2018\u2019\u2026\u00A0\u2022\u2020\u00FC\u00F6\u00E1\uE010\uE011]/g, c => textChar[c])
   .replace(/[\u00D7\u2264\u2265\u2260\u2248\u2192\u2190\u2191\u2208\u222A\u2227\u2228\u00AC\u2205\u21D4\u221E\u211D\u03A3\u03C3\u03C4\u0394\u2212\u220E]/g, c => `$${mathChar[c]}$`);
 const escCode = s => {
   let out = escText(s).replace(/--/g, '-{}-');
@@ -160,6 +163,22 @@ function table(el, n) {
   lines.push('\\bottomrule', '\\end{tabular}', '\\end{table}');
   return lines.join('\n');
 }
+// A table that carries data-tex-table="NAME" was written by round2_tables.mjs, in HTML for the manuscript and in
+// LaTeX as round2_tables/NAME.tex. Its LaTeX is used as it is, so main.tex holds the checked file and the notes
+// under the table stay inside the float. The HTML carries the SHA-256 of its LaTeX twin: a LaTeX file that is
+// missing, or that changed after the manuscript's HTML was built, stops this script.
+function generatedTable(el, n) {
+  const name = attr(el.attrs, 'data-tex-table');
+  if (!/^round2_tab\d+$/.test(name)) throw new Error(`Unknown generated table "${name}"`);
+  const file = path.join(here, 'round2_tables', `${name}.tex`);
+  if (!fs.existsSync(file)) throw new Error(`round2_tables/${name}.tex is missing. Run: node paper/round2_tables.mjs --write`);
+  const tex = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+  if (crypto.createHash('sha256').update(tex, 'utf8').digest('hex') !== attr(el.attrs, 'data-tex-sha256')) {
+    throw new Error(`round2_tables/${name}.tex is not the file that manuscript_print.html was built with. Run: node paper/round2_tables.mjs --check`);
+  }
+  if (!tex.includes(`\\label{tab:${n}}`)) throw new Error(`round2_tables/${name}.tex is not Table ${n}, which is its place in the manuscript.`);
+  return tex.trimEnd();
+}
 
 // ---------- assemble ----------
 const body = html.slice(html.indexOf('<body>') + 6, html.indexOf('</body>'));
@@ -202,7 +221,7 @@ for (const el of children(body)) {
     out.push('', `\\begin{${env}}[leftmargin=1.8em]`, ...items, `\\end{${env}}`);
     continue;
   }
-  if (el.tag === 'table') { out.push('', table(el, ++tableNo)); continue; }
+  if (el.tag === 'table') { tableNo++; out.push('', attr(el.attrs, 'data-tex-table') ? generatedTable(el, tableNo) : table(el, tableNo)); continue; }
   if (cls === 'figure-box') {
     figNo++;
     const cap = inline(el.inner.match(/<div class="figure-caption">([\s\S]*?)<\/div>/)[1].replace(/^<strong>Figure \d+\.<\/strong>\s*/, ''));

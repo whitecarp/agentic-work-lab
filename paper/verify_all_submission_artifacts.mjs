@@ -35,7 +35,6 @@ const requiredDeliverables = [
   { file: 'figures/fig3.pdf', role: 'Figure 3 for main.tex' },
   { file: 'figures/fig4.pdf', role: 'Figure 4 for main.tex' },
   { file: 'figures/fig5.pdf', role: 'Figure 5 for main.tex' },
-  { file: 'CLAUDE_PEER_REVIEW_REPORT.md', role: 'Peer review report and changelog for the 4 Nov revision' },
   { file: 'paper_metrics_summary.json', role: 'Every reported figure, recomputed by reproduce_paper_tables.mjs' }
 ];
 

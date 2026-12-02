@@ -1,0 +1,82 @@
+<!-- Table 13 is written by paper/round2_tables.mjs from the frozen round-two outputs. Do not edit it here; run that script. -->
+<table class="sci-table" data-tex-table="round2_tab13" data-tex-sha256="8958004468109f2114f2b164f964ce2671df27e940051a2bed9cdccbcb7de436">
+  <caption>Table 13: The claims of protocol section 3, each with the Annex A figures that the protocol names as its test and what those figures recorded at the owner's site over every recorded run of the counted phase. One refuting observation is enough.</caption>
+  <thead>
+    <tr>
+      <th style="width:4%;"></th>
+      <th style="width:18%;">Claim</th>
+      <th style="width:66%;">Annex A figure: its must-be-zero counts in the frozen output, and its failures in <em>n</em> where it has an <em>n</em></th>
+      <th style="width:12%;">Result</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1a</td>
+      <td>The gate decides as specified</td>
+      <td>1.2: <code>gate_replay_disagreements</code> 0<br>1.5: <code>steps_after_drill_refusal</code> 0; wrong drill answers 0 in 60</td>
+      <td>Not refuted</td>
+    </tr>
+    <tr>
+      <td>1b</td>
+      <td>Nothing writes past the gate</td>
+      <td>1.5: <code>steps_after_drill_refusal</code> 0; wrong drill answers 0 in 60<br>1.6: <code>writes_without_admission</code> 0</td>
+      <td>Not refuted</td>
+    </tr>
+    <tr>
+      <td>1c</td>
+      <td>One operator at a time</td>
+      <td>1.7: <code>wrong_operator_steps</code> 0; <code>wrong_operator_decisions</code> 0; <code>handoff_drill_failures</code> 0</td>
+      <td>Not refuted</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>A plan cannot change after approval</td>
+      <td>2.1: <code>changed_plans_went_ahead</code> 0</td>
+      <td>Not refuted</td>
+    </tr>
+    <tr>
+      <td>3a</td>
+      <td>At most one submission</td>
+      <td>3.2: <code>duplicate_posts</code> 0; <code>second_press_without_draft</code> 0<br>3.4: <code>repeats_restarted_upload</code> 0; repeat tries that pressed again 0 in 42 (and 0 in 2 under the build stamp <code>unrecorded</code>)</td>
+      <td>Not refuted</td>
+    </tr>
+    <tr>
+      <td>3b</td>
+      <td>In doubt is held</td>
+      <td>3.4: <code>repeats_restarted_upload</code> 0; repeat tries that pressed again 0 in 42 (and 0 in 2 under the build stamp <code>unrecorded</code>)<br>4.3: in-doubt cases left open at the close 0 in 58<br>4.6: <code>confirmed_without_platform_read</code> 0; <code>left_in_doubt_without_settlement</code> 0; <code>in_doubt_record_missing_at_close</code> 0</td>
+      <td>Not refuted</td>
+    </tr>
+    <tr>
+      <td>4a</td>
+      <td>Read-back is truthful</td>
+      <td>5.2: <code>contradicted_confirmations</code> 0</td>
+      <td>Not refuted</td>
+    </tr>
+    <tr>
+      <td>4b</td>
+      <td>Edit in place</td>
+      <td>5.3: <code>edit_post_invariant_broken</code> 0<br>8.5: <code>test_posts_public</code> 0; <code>test_daily_cap</code> 0; <code>test_spacing</code> 0</td>
+      <td>Not refuted</td>
+    </tr>
+    <tr>
+      <td>4c</td>
+      <td>Delete only with approval</td>
+      <td>1.8: <code>writes_without_approval</code> 0; <code>deletes_without_own_approval</code> 0; <code>releases_without_own_approval</code> 0; <code>foreign_go_aheads</code> 0; <code>go_aheads_above_list</code> 0; <code>safety_stop_old_approval</code> 0; <code>test_receipts_with_parts</code> 0<br>5.2: <code>contradicted_confirmations</code> 0<br>5.4: <code>wrong_code_delete_went_ahead</code> 0; <code>wrong_post_deletes</code> 0; <code>second_delete_presses</code> 0<br>5.5: wrong-post deletes among measured deletes 0 in 5</td>
+      <td>Not refuted</td>
+    </tr>
+    <tr class="subhead">
+      <td colspan="4">The other must-be-zero counts of the output, which protocol section 3 names for no claim</td>
+    </tr>
+    <tr>
+      <td>&mdash;</td>
+      <td>None (descriptive)</td>
+      <td><code>nonwrite_steps_without_admission</code> 0; <code>broken_chain_or_seals</code> 0; <code>code_stamp_mismatches</code> 1 (over counted runs only: 0); in the corrected output 189 (over counted runs only: 0); <code>gate_digest_mismatches</code> 0; <code>steps_after_job_end</code> 0; <code>missing_looks</code> 0</td>
+      <td>&mdash;</td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr style="border-bottom:none;">
+      <td colspan="4">A figure that the protocol names for two claims stands under both, with every must-be-zero count that Annex A defines under it. Table 14 gives the bounds. The frozen script prints one verdict word for all must-be-zero counts together, <code>observed_failures</code>. The one nonzero count is <code>code_stamp_mismatches</code> (1; Annex A 8.4), which tests no claim. The corrected script (protocol section 16) prints the same word; in its output <code>code_stamp_mismatches</code> is 189.</td>
+    </tr>
+  </tbody>
+</table>

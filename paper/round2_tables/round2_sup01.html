@@ -1,0 +1,325 @@
+<!-- Table I.1 is written by paper/round2_tables.mjs from the frozen round-two outputs. Do not edit it here; run that script. -->
+<table class="sci-table round2-sup" data-table="round2_sup01">
+  <caption>Table I.1: The sealed files of round two, the two seal records of the journal, the frozen identities, the published files of the analysis and the files of its one correction. Sizes are in bytes and digests are SHA-256, both of the files with LF line endings, as Git stores them.</caption>
+  <thead>
+    <tr>
+      <th style="width:30%;">Item</th>
+      <th style="width:23%;">File, record field or place</th>
+      <th class="num" style="width:8%;">Bytes</th>
+      <th style="width:39%;">SHA-256, or commit</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="subhead">
+      <td colspan="4">A. The sealed files and the frozen analysis script, as they stand in this repository (sizes and digests computed from its files). Annex A, the rules card, the file of planned counts and the script are those of the frozen commit and of the evidence tag; the protocol is the protocol of the freeze, which stands in part D, with the entry of Correction 1 appended</td>
+    </tr>
+    <tr>
+      <td>Protocol, version 1.0, with its sixteen amendments and the entry of Correction 1 (entered on 2 December 2026)</td>
+      <td><code>docs/round2/ROUND_TWO_PROTOCOL_v1.0.md</code></td>
+      <td class="num">248,745</td>
+      <td><code>0e6817ea8eb3aa4721ac7648e361ca08555f638c4ded0a86f1d630c234f21be5</code></td>
+    </tr>
+    <tr>
+      <td>Annex A (the measures), version 1.17</td>
+      <td><code>docs/round2/ROUND_TWO_MEASURES_v1.md</code></td>
+      <td class="num">108,682</td>
+      <td><code>90359d55b6e32fd7ee370791cdf023dea21b835ebfb6992d1ca72061f4372701</code></td>
+    </tr>
+    <tr>
+      <td>Rules card for the agents (Annex B, as a file of its own)</td>
+      <td><code>docs/round2/ROUND_TWO_RULES_CARD_v1.md</code></td>
+      <td class="num">1,598</td>
+      <td><code>9bfe799ce1e4827e5802f090b2a156119833a035521ddc8c193b5c6ac31da29c</code></td>
+    </tr>
+    <tr>
+      <td>File of planned counts</td>
+      <td><code>docs/round2/planned-counts-v1.json</code></td>
+      <td class="num">13,683</td>
+      <td><code>737a015212b5dbd33974cd94a6cbbe1cd0fc9b6e2029d6f34540f39d20517fda</code></td>
+    </tr>
+    <tr>
+      <td>Analysis script, main file</td>
+      <td><code>paper/round2/metrics.mjs</code></td>
+      <td class="num">86,987</td>
+      <td><code>c62391a26797372663f393515073741fcddf8d9c16f35fc5abfee3be9e42b937</code></td>
+    </tr>
+    <tr class="subhead">
+      <td colspan="4">B. The seal record of the journal: record 2, written at <code>2026-11-14T14:27:56.503Z</code></td>
+    </tr>
+    <tr>
+      <td>Protocol as sealed</td>
+      <td>record 2, <code>protocol_sha256</code></td>
+      <td class="num">&mdash;</td>
+      <td><code>bb161c2331964e78135cae404bd30aca01e4a673d596ffecc2223f9692042b05</code></td>
+    </tr>
+    <tr>
+      <td>Rules card as sealed</td>
+      <td>record 2, <code>rules_card_sha256</code></td>
+      <td class="num">&mdash;</td>
+      <td><code>9bfe799ce1e4827e5802f090b2a156119833a035521ddc8c193b5c6ac31da29c</code></td>
+    </tr>
+    <tr>
+      <td>Commit of the Lab repository that holds the four sealed files</td>
+      <td>record 2, <code>lab_commit</code></td>
+      <td class="num">&mdash;</td>
+      <td><code>f5e3693c6c38f64b699cef24b89546a1924ddb6a</code></td>
+    </tr>
+    <tr>
+      <td>Candidate of PublishOps CrossCast at the seal</td>
+      <td>record 2, <code>crosscast_commit</code></td>
+      <td class="num">&mdash;</td>
+      <td><code>a8c025cc6dadd82dbd20901a77da8df0896fab56</code></td>
+    </tr>
+    <tr class="subhead">
+      <td colspan="4">C. The freeze seal of the journal: record 994, written at <code>2026-11-19T00:24:22.721Z</code></td>
+    </tr>
+    <tr>
+      <td>Protocol as amended on 15 November 2026 (equals the protocol of the freeze in D)</td>
+      <td>record 994, <code>protocol_sha256</code></td>
+      <td class="num">&mdash;</td>
+      <td><code>2768be5ef4c42fcf95d3b1c9e6b4b9b17d94eced8a4b421c484f0bc1b8993e13</code></td>
+    </tr>
+    <tr>
+      <td>Rules card (equals A and B)</td>
+      <td>record 994, <code>rules_card_sha256</code></td>
+      <td class="num">&mdash;</td>
+      <td><code>9bfe799ce1e4827e5802f090b2a156119833a035521ddc8c193b5c6ac31da29c</code></td>
+    </tr>
+    <tr>
+      <td>Analysis script (equals the main file's digest in A)</td>
+      <td>record 994, <code>analysis_sha256</code></td>
+      <td class="num">&mdash;</td>
+      <td><code>c62391a26797372663f393515073741fcddf8d9c16f35fc5abfee3be9e42b937</code></td>
+    </tr>
+    <tr>
+      <td>List of planned runs (equals E)</td>
+      <td>record 994, <code>plan_sha256</code></td>
+      <td class="num">&mdash;</td>
+      <td><code>bdc4da28e9a21794437f60d74fff7906017d756f6fd0cd37fdc49d62fce2b758</code></td>
+    </tr>
+    <tr>
+      <td>Frozen commit of the Lab's tools and of the analysis script</td>
+      <td>record 994, <code>lab_commit</code></td>
+      <td class="num">&mdash;</td>
+      <td><code>0b04078b96ca3c76c01e9a6595e2bec66966a946</code></td>
+    </tr>
+    <tr>
+      <td>Study version of PublishOps CrossCast</td>
+      <td>record 994, <code>crosscast_commit</code></td>
+      <td class="num">&mdash;</td>
+      <td><code>b6de2ae048b327414b43dca157dd45a0d8b5886f</code></td>
+    </tr>
+    <tr>
+      <td>Digest of its source as installed</td>
+      <td>record 994, <code>crosscast_digest</code></td>
+      <td class="num">&mdash;</td>
+      <td><code>0735b4e979a2083d75e8aa9773bfe7555a255bc616de7891009d2ff4ea2f277f</code></td>
+    </tr>
+    <tr class="subhead">
+      <td colspan="4">D. Earlier editions of the two files that were changed after the seal (pinned in the script that writes this table and compared with the Git objects)</td>
+    </tr>
+    <tr>
+      <td>Protocol at the seal of 14 November 2026 (tag round2-protocol-v1.0)</td>
+      <td>commit <code>f5e3693</code></td>
+      <td class="num">166,326</td>
+      <td><code>bb161c2331964e78135cae404bd30aca01e4a673d596ffecc2223f9692042b05</code></td>
+    </tr>
+    <tr>
+      <td>Annex A, version 1.15, at the same commit</td>
+      <td>commit <code>f5e3693</code></td>
+      <td class="num">103,300</td>
+      <td><code>917142362bce20afc896aab73b2e7f6387e703761519855bf1810e869c383cc1</code></td>
+    </tr>
+    <tr>
+      <td>Protocol at the first entry of amendments, 15 November 2026</td>
+      <td>commit <code>365943d</code></td>
+      <td class="num">227,113</td>
+      <td><code>bc04aabff193493e83a6fc2840bbbb70a7798b60dcf3cc6b2185a90cdca18a67</code></td>
+    </tr>
+    <tr>
+      <td>Annex A, version 1.16, at the same commit</td>
+      <td>commit <code>365943d</code></td>
+      <td class="num">107,596</td>
+      <td><code>457ddac81f5c663703316f32187642f9f5b66b442ebb8e0831ad205098823bdf</code></td>
+    </tr>
+    <tr>
+      <td>Protocol of the freeze: at the second entry of amendments (A9), 15 November 2026, at the frozen commit and at the evidence tag</td>
+      <td>commit <code>b5c8364</code></td>
+      <td class="num">234,353</td>
+      <td><code>2768be5ef4c42fcf95d3b1c9e6b4b9b17d94eced8a4b421c484f0bc1b8993e13</code></td>
+    </tr>
+    <tr class="subhead">
+      <td colspan="4">E. The lists of planned runs with their seeds, and the journal (computed from the files of this repository)</td>
+    </tr>
+    <tr>
+      <td>List of planned runs, owner's site (written out after the closing sign-off)</td>
+      <td><code>data/round2/owner/planned-runs.json</code></td>
+      <td class="num">40,167</td>
+      <td><code>bdc4da28e9a21794437f60d74fff7906017d756f6fd0cd37fdc49d62fce2b758</code></td>
+    </tr>
+    <tr>
+      <td>Seed from which the owner's list was drawn</td>
+      <td><code>data/round2/owner/plan-seed</code></td>
+      <td class="num">32</td>
+      <td><code>58438eea91c749bc25fbe195568d8a3e43171afd8984bd21c1b16dc83f1e1411</code></td>
+    </tr>
+    <tr>
+      <td>List of planned runs, second site (never sent; no run was made from it)</td>
+      <td><code>data/round2/tester-plan/planned-runs.json</code></td>
+      <td class="num">7,821</td>
+      <td><code>288eeacd734767f839352d398b38ac230bff20429c5aa28cc6fd576a09b17691</code></td>
+    </tr>
+    <tr>
+      <td>Seed of the second site's list</td>
+      <td><code>data/round2/tester-plan/plan-seed</code></td>
+      <td class="num">32</td>
+      <td><code>46c7ff0b639e7b38d6b90b39656e863a6765bcc823874dd99d83efe74efe0320</code></td>
+    </tr>
+    <tr>
+      <td>Journal of the owner's site: 4,237 records; closing sign-off is record 4,237, written at <code>2026-11-30T03:17:13.680Z</code></td>
+      <td><code>data/round2/owner/journal.jsonl</code></td>
+      <td class="num">29,220,042</td>
+      <td><code>4316e45c28c457d619ecff395918abbb5797a3c6a1c678ffffb670d8da94ca6e</code></td>
+    </tr>
+    <tr class="subhead">
+      <td colspan="4">F. Commits and tags, in full</td>
+    </tr>
+    <tr>
+      <td>Seal of 14 November 2026</td>
+      <td>Lab repository, tag <code>round2-protocol-v1.0</code></td>
+      <td class="num">&mdash;</td>
+      <td><code>f5e3693c6c38f64b699cef24b89546a1924ddb6a</code></td>
+    </tr>
+    <tr>
+      <td>First entry of amendments (A1 to A8, A10, A11, B1 to B5), 15 November 2026</td>
+      <td>Lab repository</td>
+      <td class="num">&mdash;</td>
+      <td><code>365943df90e179a484f0093bc78e7ef4a4e7851c</code></td>
+    </tr>
+    <tr>
+      <td>Second entry of amendments (A9), 15 November 2026</td>
+      <td>Lab repository</td>
+      <td class="num">&mdash;</td>
+      <td><code>b5c83644354a0ed783e87a161ac995ebc9b74b70</code></td>
+    </tr>
+    <tr>
+      <td>Frozen commit (freeze seal)</td>
+      <td>Lab repository</td>
+      <td class="num">&mdash;</td>
+      <td><code>0b04078b96ca3c76c01e9a6595e2bec66966a946</code></td>
+    </tr>
+    <tr>
+      <td>Evidence of round two</td>
+      <td>Lab repository, tag <code>round2-owner-close-20261129</code></td>
+      <td class="num">&mdash;</td>
+      <td><code>c0d889d40d2aac00359b80de7b47449ae9b99c81</code></td>
+    </tr>
+    <tr>
+      <td>Study version</td>
+      <td>PublishOps CrossCast, tag <code>round2-study-freeze-20261119</code></td>
+      <td class="num">&mdash;</td>
+      <td><code>b6de2ae048b327414b43dca157dd45a0d8b5886f</code></td>
+    </tr>
+    <tr class="subhead">
+      <td colspan="4">G. The two frozen outputs of the analysis script and the published files from which they were computed (computed from the files of this repository)</td>
+    </tr>
+    <tr>
+      <td>Owner-only output (scope word <code>owner_only</code>)</td>
+      <td><code>data/round2/analysis/round2_owner_metrics_summary.json</code></td>
+      <td class="num">37,720,438</td>
+      <td><code>02aef443936c9e0f5cd92ee71a086332371e832d25cead9dc35062f2ab987a69</code></td>
+    </tr>
+    <tr>
+      <td>Output in the format for both sites (scope word <code>both_sites</code>); it holds the owner's records alone</td>
+      <td><code>data/round2/analysis/round2_metrics_summary.json</code></td>
+      <td class="num">37,904,646</td>
+      <td><code>e3160378c147e8981285df2d697a1be64a49d6e8a00c63f77994736c9980b8b1</code></td>
+    </tr>
+    <tr>
+      <td>Manifest of inputs of the two analysis runs</td>
+      <td><code>data/round2/analysis/inputs.json</code></td>
+      <td class="num">590</td>
+      <td><code>4b9d36f36ccfbb999d8ef4c875a1f5d81162d7c17b22cb73f2b992cf43fc6aa7</code></td>
+    </tr>
+    <tr>
+      <td>The Lab's final export of the owner's journal with its daily seals</td>
+      <td><code>data/round2/analysis/owner-round2-final-export.json</code></td>
+      <td class="num">29,331,243</td>
+      <td><code>13bfaf4314a0b3b19663fefd6b92a35cb27877273d31dea2307eae8ac69b09b9</code></td>
+    </tr>
+    <tr>
+      <td>The tool's own export for the study's window</td>
+      <td><code>data/round2/analysis/2026-11-30-audit-export.json</code></td>
+      <td class="num">7,463,614</td>
+      <td><code>35f4cddf6e78d4058b208ebd2cc15c4a7055a52a5058ade6514eb862c5260edc</code></td>
+    </tr>
+    <tr>
+      <td>Comparison of the two journals at the closing sign-off</td>
+      <td><code>data/round2/analysis/C14-20261130-4237-reconcile-at-signoff.json</code></td>
+      <td class="num">842,282</td>
+      <td><code>b5eb896faf321b3136149b856a7c67d590e292c85076a889e724633722acf8b6</code></td>
+    </tr>
+    <tr>
+      <td>The shakedown's practice list (not sealed; none of its runs is counted)</td>
+      <td><code>data/round2/analysis/practice-planned-runs.json</code></td>
+      <td class="num">11,874</td>
+      <td><code>4c4c0b0c6eb286b2b4f5df86492ef5ade84580bffa6082f0f13543111cb6d856</code></td>
+    </tr>
+    <tr>
+      <td>Checklist file, frozen with the analysis script</td>
+      <td><code>paper/round2/checklist-v1.json</code></td>
+      <td class="num">1,410</td>
+      <td><code>7018491cf0068324ca346387ba54206f918e69fb6a71d20e2686801294b5048c</code></td>
+    </tr>
+    <tr class="subhead">
+      <td colspan="4">H. Correction 1 of the frozen script (protocol section 16): the corrected script, which is a second file, its two outputs and the files that check them (computed from the files of this repository)</td>
+    </tr>
+    <tr>
+      <td>Corrected analysis script, main file (the frozen main file in part A is unchanged)</td>
+      <td><code>paper/round2-correction-1/metrics.mjs</code></td>
+      <td class="num">88,116</td>
+      <td><code>c6e7ad6c12294e730f3fee7ba1c2702feddef1cc27bce8e7ad53b58896fbb266</code></td>
+    </tr>
+    <tr>
+      <td>Its entry point</td>
+      <td><code>paper/round2-correction-1/reproduce.mjs</code></td>
+      <td class="num">4,938</td>
+      <td><code>1eff0fcc7d97234af18c41de3359971c5c8c5cbef10730125d2905f602e334db</code></td>
+    </tr>
+    <tr>
+      <td>The made-up records on which the two scripts differ</td>
+      <td><code>tests/round2-correction-1.test.mjs</code></td>
+      <td class="num">6,404</td>
+      <td><code>8f2071957833e9136b864dc63b0f7550415020c13cde69a447dc0b5d142fecda</code></td>
+    </tr>
+    <tr>
+      <td>Corrected owner-only output (script word <code>2026-12-02-correction-1</code>)</td>
+      <td><code>data/round2-correction-1/round2_owner_metrics_summary.json</code></td>
+      <td class="num">37,987,151</td>
+      <td><code>7aac16a56960c10b8bb5e8123f71e091d465a7cc6506a2de370eea2100b9cab2</code></td>
+    </tr>
+    <tr>
+      <td>Corrected output in the format for both sites</td>
+      <td><code>data/round2-correction-1/round2_metrics_summary.json</code></td>
+      <td class="num">38,171,359</td>
+      <td><code>7af38c34b256af20883adcaeacc010baca8389cd3ae79486e5555fdd67efe930</code></td>
+    </tr>
+    <tr>
+      <td>The tool that lists every differing value</td>
+      <td><code>paper/round2-correction-1/compare.mjs</code></td>
+      <td class="num">3,987</td>
+      <td><code>8702b5ef2d1e79789a4c5cffe142b4bdb4fe728ff5e0a17393ce1fa1b28861c2</code></td>
+    </tr>
+    <tr>
+      <td>Its list: 2,384 differing values in the owner-only output and 2,384 in the output for both sites</td>
+      <td><code>data/round2-correction-1/differences.json</code></td>
+      <td class="num">1,296,884</td>
+      <td><code>28aa2d51324449e17bb8ca1ac5ae7943108ec8ba17526a9fc429d81046531420</code></td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr style="border-bottom:none;">
+      <td colspan="4">The script that writes this table stops unless each seal digest of a file that parts B and C show matches the file edition to which it refers, including the original protocol and the protocol of the freeze in part D, the freeze seal names the commits of part F, and the two frozen outputs carry the same list digest, frozen commit and source digest. The rules card and the file of planned counts have not changed since the seal. The protocol and Annex A changed twice, with the two entries of amendments of 15 November 2026; Annex A in part A is that of the second entry and of every later commit named in part F. The protocol changed once more, when the entry of Correction 1 was appended to it on 2 December 2026: the script that writes this table stops unless the first 234,353 bytes of the file in part A are the protocol of the freeze, byte for byte. Part H: the corrected script was run once for each output, on 2 December 2026 at 15:24:13 and 15:24:33 UTC, on the inputs that the manifest of part G names. The script that writes this table stops unless the corrected outputs name the same inputs as the frozen ones, the entry of Correction 1 states the digest of the corrected script and the sizes and digests of the corrected outputs as they stand here, and every value in which a corrected output differs from its frozen twin lies in the figures of the three points of the entry or is the name that each script gives its rules (Table I.3). The files of part H came after the evidence tag and are in no commit that part F names. The freeze seal's digest of the analysis script is the digest of the script's main file. Part G: the outputs name the digests of the owner's list, of its seed and of the practice list, and say that the list remade from the file of planned counts and the seed equals the list of the freeze seal; the script that writes this table stops unless those digests are the ones of parts E and G and the manifest names the files listed here. The two outputs print the same rows for the site and for every platform (Section I.2).</td>
+    </tr>
+  </tbody>
+</table>

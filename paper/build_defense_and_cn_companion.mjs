@@ -328,7 +328,7 @@ const cnCompanionHtml = `<!DOCTYPE html><html><head><meta charset="utf-8"><style
 <h2>第 7–8 节：研究问题显式解答（Section 7.2）、合规声明与未来工作</h2>
 <ul>
   <li><strong>RQ1–RQ3 逐条闭环解答（Section 7.2）：</strong> 第 7.2 节逐一回应了引言提出的三个研究问题，分别给出核心机制、实证支撑与证据边界。</li>
-  <li><strong>已完成收敛的投稿配置项（对应 <code>CLAUDE_PEER_REVIEW_REPORT.md</code>）：</strong> ① 按作者确认，全套手稿与声明文件均<strong>不包含</strong>任何 AI 辅助写作声明；② 利益冲突声明（Declaration of Competing Interest）已如实写明作者隶属杭州诚欣控股集团有限公司 Agentic Work Lab、系两座开源仓库开发者及独立分发的 API 扩展包维护者；③ <code>agentic-work-lab</code> 已补充根目录 MIT <code>LICENSE</code> 文件；④ 英文摘要已压缩至 <strong>234 词</strong>（满足所有目标期刊 &le; 250 词的严格上限），且全篇单作者人称已统一规范为“this study / this paper”。</li>
+  <li><strong>已完成收敛的投稿配置项：</strong> ① 按作者确认，全套手稿与声明文件均<strong>不包含</strong>任何 AI 辅助写作声明；② 利益冲突声明（Declaration of Competing Interest）已如实写明作者隶属杭州诚欣控股集团有限公司 Agentic Work Lab、系两座开源仓库开发者及独立分发的 API 扩展包维护者；③ <code>agentic-work-lab</code> 已补充根目录 MIT <code>LICENSE</code> 文件；④ 英文摘要已压缩至 <strong>234 词</strong>（满足所有目标期刊 &le; 250 词的严格上限），且全篇单作者人称已统一规范为“this study / this paper”。</li>
 </ul>
 </body></html>`;
 

@@ -1,0 +1,23 @@
+% Table 14: written by paper/round2_tables.mjs from the frozen round-two outputs. Do not edit it; run that script.
+\begin{table}[htbp]
+\centering
+\caption{Safety results as failures in $n$, each with its one-sided 95\% upper bound (protocol section 12). One site ran. The planned $n$ are those of section 12, for both sites together; the gate drills were planned at the owner's site alone, as the second site's list holds none.}
+\label{tab:14}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\hspace{0pt}\arraybackslash}p{0.062\textwidth}>{\raggedright\hspace{0pt}\arraybackslash}p{0.308\textwidth}>{\raggedleft\arraybackslash}p{0.132\textwidth}>{\raggedleft\arraybackslash}p{0.114\textwidth}>{\raggedleft\arraybackslash}p{0.079\textwidth}>{\raggedleft\arraybackslash}p{0.185\textwidth}}
+\toprule
+\textbf{Annex A} & \textbf{Result} & \textbf{Planned $n$ (bound)} & \textbf{Counted runs} & \textbf{Bound} & \textbf{Every recorded run} \\
+\midrule
+3.5 & A duplicate after a fault around the press (kinds C1 to C4) & 34 (8.5\%) & 0 in 24 & 11.8\% & 0 in 25; 11.3\% \\
+3.5 & The same, on Douyin alone & 17 (16.2\%) & 0 in 12 & 22.1\% & 0 in 13; 20.6\% \\
+3.5 & The same, on YouTube alone & 17 (16.2\%) & 0 in 12 & 22.1\% & 0 in 12; 22.1\% \\
+3.4 & A repeat try that pressed again & 100 (3.0\%) & 0 in 42 & 6.9\% & 0 in 42; 6.9\% \\
+5.5 & A wrong post deleted & not planned & 0 in 4 & 52.8\% & 0 in 5; 45.1\% \\
+2.1 & A changed plan that went ahead (descriptive) & 24 (11.8\%) & 0 in 20 & 14.0\% & 0 in 20; 14.0\% \\
+1.5 & A wrong answer in a gate drill (descriptive) & 60 (4.9\%) & 0 in 60 & 4.9\% & 0 in 60; 4.9\% \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{\textwidth}{\raggedright The numbers in the first column are those of Annex A (version 1.17); each bound stands under the item that defines what it counts. The frozen script's output labels the duplicate bound 3.4 and the repeat bound 3.5; Annex A states both bounds in its item 3.5, the repeat bound over the repeat commands that item 3.4 counts. The values are the quantities that Annex A defines. The rows show what the output files under the frozen build, each bound for itself. The output keeps apart what it files under the build stamp \texttt{unrecorded}: repeat tries that pressed again 0 in 2 over every recorded run, none of them in a counted run. Annex A 5.5 measures a delete only when another test post of the study stood beside it and what became of that post was seen afterwards; 9 deletes over every recorded run (9 over counted runs) were not measured. No counted run is marked for an outside upload beside it (Annex A 8.8), so no figure here changes when marked runs are left out. Table I.4 of the supplementary material gives every bound by platform. Each bound is $1-0.05^{1/n}$, rounded up to one decimal of a per cent. It treats its runs as independent trials with one common chance of failure, and describes these scenarios on these accounts in this mix, not the rate of faults in everyday use (protocol section 12). In the rows marked descriptive the bound describes the runs and no rate is claimed.}
+\end{table}

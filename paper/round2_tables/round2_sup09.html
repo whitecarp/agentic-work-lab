@@ -1,0 +1,78 @@
+<!-- Table I.9 is written by paper/round2_tables.mjs from the frozen round-two outputs. Do not edit it here; run that script. -->
+<table class="sci-table round2-sup" data-table="round2_sup09">
+  <caption>Table I.9: The assumptions of Proposition 1 checked in use (Annex A, section 9), as the frozen output prints them for the counted phase at the owner's site.</caption>
+  <thead>
+    <tr>
+      <th style="width:44%;">Check (Annex A number)</th>
+      <th style="width:28%;">Every recorded run</th>
+      <th style="width:28%;">Counted runs only</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>A1: extra copies of a study video that a look found in an attempt with at most one press marker (9.1)</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>A1: write commands with no admitted session (9.1)</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>A1: rule breaks of the kinds page driven by the assistant, platform called directly and retry around the tool (9.1)</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>A2: checks after a fault that ended a process (9.2; Table I.8)</td>
+      <td>19: agree 16, disagree 2, not readable 1</td>
+      <td>19: agree 16, disagree 2, not readable 1</td>
+    </tr>
+    <tr>
+      <td>A3: the journal's chain (9.3)</td>
+      <td><code>recomputed_export_chain</code>, 0 exceptions</td>
+      <td><code>recomputed_export_chain</code>, 0 exceptions</td>
+    </tr>
+    <tr>
+      <td>A3: the tool's verdict on its own chain and its answer on its secret, as its export attests them (9.3)</td>
+      <td><code>tool_chain_attested: true</code>, <code>tool_salt_ok: true</code></td>
+      <td><code>tool_chain_attested: true</code>, <code>tool_salt_ok: true</code></td>
+    </tr>
+    <tr>
+      <td>A3: rule breaks of the kind record edited (9.3)</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>A4: attempts with more than one press marker (9.4)</td>
+      <td>6</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <td>A4: of them, with the tool's own still-a-draft evidence before the second marker (9.4)</td>
+      <td>6</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <td>A4: of them, with a click behind the first marker (9.4)</td>
+      <td>3 (<code>owner-030</code><sup>&dagger;</sup>, <code>owner-039</code><sup>&dagger;</sup>, <code>owner-082</code>)</td>
+      <td>3 (<code>owner-030</code><sup>&dagger;</sup>, <code>owner-039</code><sup>&dagger;</sup>, <code>owner-082</code>)</td>
+    </tr>
+    <tr>
+      <td>A4: of them, with no click behind the first marker, which is kind C4 (9.4)</td>
+      <td>3 (<code>owner-075</code>, <code>owner-085</code>, <code>owner-118</code>)</td>
+      <td>3 (<code>owner-075</code>, <code>owner-085</code>, <code>owner-118</code>)</td>
+    </tr>
+    <tr>
+      <td>A4: looks made before the second marker (9.4)</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr style="border-bottom:none;">
+      <td colspan="3">The output prints two limits beside A3, in its own words: "Complete loss of earlier salt evidence or substitution of another valid salt can go undetected." and "nothing else checks manual record edits". <sup>&dagger;</sup> The tool's record of at least one command in this run is incomplete (Annex A 8.9).</td>
+    </tr>
+  </tbody>
+</table>

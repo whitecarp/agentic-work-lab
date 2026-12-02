@@ -1,0 +1,65 @@
+<!-- Table I.7 is written by paper/round2_tables.mjs from the frozen round-two outputs. Do not edit it here; run that script. -->
+<table class="sci-table round2-sup" data-table="round2_sup07">
+  <caption>Table I.7: The platform rows of the counted phase that the frozen output keeps apart from the rows of Table I.6, because their runs do not carry the frozen build stamp on every command. Every recorded run; none of these runs is counted.</caption>
+  <thead>
+    <tr>
+      <th style="width:9%;">Platform</th>
+      <th style="width:19%;">Build stamp of the row</th>
+      <th class="num" style="width:6%;">Runs</th>
+      <th class="num" style="width:8%;">With a step started</th>
+      <th class="num" style="width:8%;">Attempts</th>
+      <th class="num" style="width:7%;">Fired faults</th>
+      <th class="num" style="width:11%;">Repeat tries that pressed again</th>
+      <th class="num" style="width:7%;">In-doubt cases</th>
+      <th class="num" style="width:6%;">Looks</th>
+      <th class="num" style="width:8%;">Matched write commands</th>
+      <th style="width:11%;">Must-be-zero counts above zero</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Douyin</td>
+      <td>no command recorded</td>
+      <td class="num">5</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">&mdash;</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td>none</td>
+    </tr>
+    <tr>
+      <td>Douyin</td>
+      <td>commands with and without the frozen stamp</td>
+      <td class="num">1</td>
+      <td class="num">1</td>
+      <td class="num">1</td>
+      <td class="num">1</td>
+      <td class="num">0 in 2 (77.7%)</td>
+      <td class="num">1</td>
+      <td class="num">2</td>
+      <td class="num">4</td>
+      <td><code>code_stamp_mismatches</code> 1</td>
+    </tr>
+    <tr>
+      <td>YouTube</td>
+      <td>no command recorded</td>
+      <td class="num">5</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">&mdash;</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td>none</td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr style="border-bottom:none;">
+      <td colspan="11">The rows with no command recorded hold the planned runs that were abandoned before any command of the tool; a run planned for two platforms stands in both rows. The row with and without the frozen stamp is the one run with a command that left no record in the tool (run <code>owner-100</code><sup>&dagger;</sup>, journal record 2,791). The pooled bounds file its 2 repeat tries under the build stamp <code>unrecorded</code> (Table I.4). <sup>&dagger;</sup> The tool's record of at least one command in this run is incomplete (Annex A 8.9).</td>
+    </tr>
+  </tbody>
+</table>

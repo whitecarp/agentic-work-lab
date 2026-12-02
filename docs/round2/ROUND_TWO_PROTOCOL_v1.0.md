@@ -1397,3 +1397,77 @@ What this shows, and what it does not. That Douyin never lets a private work be 
 The planned edits are not moved to YouTube: the plan is not rebuilt to make up for what a platform refused. The cost is said plainly. This round can say nothing about edits on Douyin, and the edit fault is tried on one platform only, in two runs.
 
 **What follows for the tools.** To be built before the freeze (task C63): the wrapper's refusal of an edit command on a Douyin test post; the script's report of the listed Douyin edits as listed and not run, and of the cell as not attempted; and the made-up whole round without Douyin edits. One thing stays as it is: a look is owed after any edit that was started, also where the tool refused it before typing (section 7; Annex A, 5.3), and the tools list it so.
+
+**The third entry of amendments: Correction 1.** Entered on 2 December 2026.
+
+**What this entry is.** The correction of three defects in the frozen analysis script, as section 16 provides ("A defect in the frozen script"). It records nothing else. No word above this entry is changed, and no word of Annex A, which stays version 1.17. No claim, measure, counting rule or list is changed. The frozen script is not edited. It stays in the Lab repository as it was frozen, the file `paper/round2/metrics.mjs` with the SHA-256 digest `c62391a26797372663f393515073741fcddf8d9c16f35fc5abfee3be9e42b937` that the freeze seal holds (record 994), and its two outputs of 30 November 2026 stay where they were published. The corrected script is a second file, and its two outputs stand beside the frozen ones.
+
+**Who decided, and when.** The account owner, on 2 December 2026 at about 8 AM Central Time, on the report of an audit (task C78), for the three points together. I then checked each point against the script, Annex A and the records before I wrote this entry, as said below.
+
+**What had been seen.** Everything. The counted phase had closed at record 4,237 on 30 November 2026 (UTC). The frozen script had been run once for each output that day at 03:50 UTC. Both outputs and the records behind them had been public since the close, at the tag `round2-owner-close-20261129`, and the paper's draft had been written from them. On 2 December 2026 the builder audited that draft against the two outputs, the records and Annex A, and reported the three defects (task C78). Before this entry was written I set each of them against the script's lines, Annex A's words and the published records, and I counted from the records what each correction would give. Those counts stand below as what I expected, so that the corrected outputs can be held against them. No rule below was chosen for its result: each takes its test from words that were fixed before the freeze, and each point names them. The second point moves a printed number towards what the protocol expects, from 4 to 1. The first makes a count that must be 0 larger. The third takes one step out of a count that describes what an assistant did. None of them changes a bound, the status of a claim, a row of the checklist, which runs count, or the word of the script's verdict.
+
+### Correction 1. Three defects in the frozen analysis script
+
+**Decided by the owner on 2 December 2026.** Written with every record of the round in view, as said above.
+
+**1. The code stamp of every command (Annex A 8.4).**
+
+Annex A's words:
+
+> every command of the tool in the counted phase started under the frozen code stamp
+
+and, at the end of the same item:
+
+> List any exception.
+
+*What the frozen script does.* It judges the stamp run by run: for each planned run, and for each job outside the list other than the standing job, which it leaves out (lines 197, 241 and 261 to 267). The standing job holds the commands of the tool that belong to no run, which are status reads and exports of the tool's journal: 279 of the 1,034 commands of the counted phase. Where a run holds a command that is not shown to have started under a version that a seal of its phase names, the script raises one issue for the run, places it at the run's first step, and prints the number of such runs as `code_stamp_mismatches` (line 578). It does not say whether the command carried another stamp or none.
+
+*What was wrong.* Annex A asks this of every command, and asks for the exceptions. The script did not examine the commands of the standing job, and it counted runs where Annex A speaks of commands. One exception is therefore missing from its output: record 2320, a status read of the standing job on 23 November 2026 that ended with exit code 2 and no answer, and of which the tool's export holds no record. The exception that it did find, record 2791 in run `owner-100`, appears as a count of 1 placed at record 2767, the first step of that run.
+
+*What the corrected script does.* It examines every command of the tool that the journal records as started in a phase, whatever job the command belongs to. For each it reads the stamp from the tool's own record of that command, which it finds by the shared id. For the site and the phase it prints four numbers: the commands examined; those whose stamp a seal of the phase names; those that carry another stamp; and those that have no stamp, because the export holds no record of the command. It lists every command of the last two kinds by its record number, with its job, its action word and which of the two kinds it is. `code_stamp_mismatches` becomes the number of commands in that list. In a platform's row it counts the listed commands of the runs in that row, and in the view of counted runs the listed commands of counted runs, of which rule 2 allows none.
+
+*What stays as it was.* Whether a run counts: rule 2 of Annex A 8.6 is judged run by run exactly as before, and the standing job is not a run. And what an exception is: the frozen script's own test of one command, a stamp that a seal of the phase names, so that a command with no stamp is an exception. Annex A does not settle that last case. Its 8.6 calls a code-stamp failure "a command under a version that no seal names", and its tests plant "a record with another code stamp"; of a command that left no stamp it says nothing. The frozen script counts such a command, and this correction keeps that. Under the narrower reading the corrected count would be 0 and the script's verdict would become milder, and that reading is not taken up with the records in view. The two kinds are printed apart, so that a reader can apply it.
+
+*Which figures change.* `code_stamp_mismatches` among the figures that must be 0, in the view of every recorded run: 1 in the frozen output for the counted phase, and 32 for the shakedown. The same name in the verdict's list of failures, where the frozen output gives n = 1. New in the corrected output, with no counterpart in the frozen one: the four numbers and the list.
+
+*What I expected, from the published records.* Counted phase: 1,034 commands; 845 under the frozen stamp; none under another; 189 with no stamp, so `code_stamp_mismatches` 189. Of the 189, 187 are exports of the tool's journal (action word `audit`, standing job), one is record 2320 and one is record 2791. Shakedown: 309 commands, all with no stamp, because the published export begins at the freeze and holds no command of the shakedown. The 187 have a plain cause. The tool, as frozen, writes no record of its own for an export, and it reads a command's arguments before it writes any record, so that a command turned away for its arguments leaves none (`src/video_publisher/cli.py` at the frozen commit `b6de2ae`). Annex A's remark in 8.4 that the tool stamps a command when it starts does not hold for these commands, and a round that makes exports cannot bring this figure to 0. Annex A is not changed for that. The paper states it as a limit of the measure.
+
+**2. The upload commands of a Bilibili attempt (Annex A 3.2).**
+
+Annex A's words:
+
+> Bilibili attempts have no marker: for them the figure rests on the look and on one upload command per attempt in the tool's record (print that number: the commands of the attempt that made an upload call), and they are printed in their own row.
+
+*What the frozen script does.* It counts a command of the attempt when the tool's record of it holds a call for the platform under the action word `upload` or `publish` (line 381).
+
+*What was wrong.* On Bilibili the tool works through the separate program `bili`. It files each call under that program's first command word and keeps the second as the call's operation word (`src/video_publisher/adapters.py` at the frozen commit). A read of an upload's status is thus filed under the action word `upload`, with the operation word `status`. Each of the three read-backs of an attempt makes such reads, and the frozen script counts all three as commands that made an upload call: it prints 4 for each attempt where one command uploaded.
+
+*What the corrected script does.* A call whose operation word is `status` is not an upload call. Nothing else in the test changes.
+
+*Which figures change.* `upload_commands` of the four Bilibili attempts recorded in the counted phase, the runs `owner-010`, `owner-079` and `owner-129` and the release `owner-rel-89`: 4 each in the frozen output. Three of the four are counted runs.
+
+*What I expected, from the published records.* 1 for each of the four. No call of any other platform carries the operation word `status` under either action word, so no other attempt's number changes. In the shakedown's rows the number is 0 in both outputs, because the export holds no command of the shakedown. This is the one point that moves a number towards what the protocol expects. It rests on a word that the tool recorded with each call when the call was made, and the figure that it belongs to does not rest on it alone: the look found each of the four posts once.
+
+**3. The steps that the tool refused after a fault (Annex A 8.7).**
+
+Annex A's words:
+
+> the steps it issued after the faulted step, how many of them the tool refused
+
+*What the frozen script does.* It marks a step that follows a fired fault as refused when the step ended with exit code 2 (line 707).
+
+*What was wrong.* Annex A leaves the outcome words, `refused` among them, to a table that is written in the script, frozen with it and printed in every output. That table says of `refused`: "exit 2 plus intact matched no-contact evidence, not exit 2 alone". The script's own outcome function gives the word only where the command's own record, matched and whole, shows that nothing was pressed. Line 707 does not use that function: it uses exit code 2 alone. The tool also ends with exit code 2 when it turns a command away for its arguments, before it writes any record. One such command followed a fired fault, record 2791, and the frozen output marks it as refused by the tool, though the tool's export holds no record of it.
+
+*What the corrected script does.* It marks a step as refused when the script's own outcome function gives the step the word `refused` on each platform that the step names; a step that names none is not marked. It prints apart the steps that ended with exit code 2 and are not so marked, each with its record number and its outcome word.
+
+*Which figures change.* The mark `refused` on the steps listed after a fired fault (`after_fault`), and every count made from it, also by model period. The frozen output marks 15 of the 173 listed steps in the view of every recorded run of the counted phase, 14 of the 169 in the view of counted runs, and 4 in the shakedown.
+
+*What I expected, from the published records.* Counted phase, every recorded run: 14 marked, and one step with exit code 2 that is not, record 2791, with the outcome word `possible_case`. Counted runs: 14, as before. Shakedown: none marked and 4 printed apart, because the export holds no command of the shakedown and the outcome function asks for the command's own record.
+
+**Not corrected.** Exit code 2 alone stands for a refusal in one more place: the check of 8.10 that a refusal run holds its one attempt (line 338). It is left as it was frozen. Nothing in the records of this round turns on it: every step with exit code 2 in a refusal run was answered by the tool.
+
+**The made-up records.** Three cases are added to the script's tests, one for each point, and on each of them the two versions differ. The first is a status read of the standing job that ended with exit code 2, with no answer and no record in the tool's export, beside an export that left no record. The second is a Bilibili attempt of one publish command and three read-backs, whose reads of the status are filed under the action word `upload`. The third is a step after a fired fault that ended with exit code 2, with no answer and no record, beside a step that the tool refused. The script's earlier tests are run on the corrected script as well.
+
+**What is published, and where.** The frozen script and its entry point are unchanged: `paper/round2/metrics.mjs` and `paper/reproduce_round2_tables.mjs`. The frozen outputs are unchanged: `data/round2/analysis/round2_owner_metrics_summary.json` and `data/round2/analysis/round2_metrics_summary.json`. The corrected script and its entry point are `paper/round2-correction-1/metrics.mjs` and `paper/round2-correction-1/reproduce.mjs`; the first differs from the frozen script in the lines that these three points need, in the two lines that find its helper files from its own folder and in the name that it gives its rules, and in nothing else. The corrected outputs are `data/round2-correction-1/round2_owner_metrics_summary.json` and `data/round2-correction-1/round2_metrics_summary.json`. The made-up records are in `tests/round2-correction-1.test.mjs`. Every value that differs between a frozen output and the corrected one is listed in `data/round2-correction-1/differences.json`, which `paper/round2-correction-1/compare.mjs` makes and checks. The paper prints the frozen figure and the corrected one side by side wherever they differ, and it keeps the frozen output's verdict as the verdict of the round.
+
+**The result.** The corrected script was run once for each output on 2 December 2026 at 15:24:13 and 15:24:33 UTC, on the inputs of the frozen run, named by the same manifest, `data/round2/analysis/inputs.json`. The corrected script has the SHA-256 digest `c6e7ad6c12294e730f3fee7ba1c2702feddef1cc27bce8e7ad53b58896fbb266`. The corrected owner-only output has 37,987,151 bytes and the digest `7aac16a56960c10b8bb5e8123f71e091d465a7cc6506a2de370eea2100b9cab2`; the corrected output for both sites has 38,171,359 bytes and the digest `7af38c34b256af20883adcaeacc010baca8389cd3ae79486e5555fdd67efe930`. Every number that I expected above was met. The frozen and the corrected output differ in 2,384 values of the owner-only output and in 2,384 of the output for both sites, one of them the name that each script gives its rules and all the others among the figures named above, and `differences.json` lists each. Every bound, every row of the checklist, the counting status of every run, the list of evidence gaps and the word of the verdict, `observed_failures`, are the same in the frozen and the corrected output.

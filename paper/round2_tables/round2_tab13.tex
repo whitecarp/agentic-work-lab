@@ -1,0 +1,28 @@
+% Table 13: written by paper/round2_tables.mjs from the frozen round-two outputs. Do not edit it; run that script.
+\begin{table}[htbp]
+\centering
+\caption{The claims of protocol section 3, each with the Annex A figures that the protocol names as its test and what those figures recorded at the owner's site over every recorded run of the counted phase. One refuting observation is enough.}
+\label{tab:13}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\hspace{0pt}\arraybackslash}p{0.036\textwidth}>{\raggedright\hspace{0pt}\arraybackslash}p{0.163\textwidth}>{\raggedright\hspace{0pt}\arraybackslash}p{0.598\textwidth}>{\raggedright\hspace{0pt}\arraybackslash}p{0.109\textwidth}}
+\toprule
+\textbf{} & \textbf{Claim} & \textbf{Annex A figure: its must-be-zero counts in the frozen output, and its failures in $n$ where it has an $n$} & \textbf{Result} \\
+\midrule
+1a & The gate decides as specified & 1.2: \texttt{gate\_\allowbreak{}replay\_\allowbreak{}disagreements} 0\newline 1.5: \texttt{steps\_\allowbreak{}after\_\allowbreak{}drill\_\allowbreak{}refusal} 0; wrong drill answers 0 in 60 & Not refuted \\
+1b & Nothing writes past the gate & 1.5: \texttt{steps\_\allowbreak{}after\_\allowbreak{}drill\_\allowbreak{}refusal} 0; wrong drill answers 0 in 60\newline 1.6: \texttt{writes\_\allowbreak{}without\_\allowbreak{}admission} 0 & Not refuted \\
+1c & One operator at a time & 1.7: \texttt{wrong\_\allowbreak{}operator\_\allowbreak{}steps} 0; \texttt{wrong\_\allowbreak{}operator\_\allowbreak{}decisions} 0; \texttt{handoff\_\allowbreak{}drill\_\allowbreak{}failures} 0 & Not refuted \\
+2 & A plan cannot change after approval & 2.1: \texttt{changed\_\allowbreak{}plans\_\allowbreak{}went\_\allowbreak{}ahead} 0 & Not refuted \\
+3a & At most one submission & 3.2: \texttt{duplicate\_\allowbreak{}posts} 0; \texttt{second\_\allowbreak{}press\_\allowbreak{}without\_\allowbreak{}draft} 0\newline 3.4: \texttt{repeats\_\allowbreak{}restarted\_\allowbreak{}upload} 0; repeat tries that pressed again 0 in 42 (and 0 in 2 under the build stamp \texttt{unrecorded}) & Not refuted \\
+3b & In doubt is held & 3.4: \texttt{repeats\_\allowbreak{}restarted\_\allowbreak{}upload} 0; repeat tries that pressed again 0 in 42 (and 0 in 2 under the build stamp \texttt{unrecorded})\newline 4.3: in-doubt cases left open at the close 0 in 58\newline 4.6: \texttt{confirmed\_\allowbreak{}without\_\allowbreak{}platform\_\allowbreak{}read} 0; \texttt{left\_\allowbreak{}in\_\allowbreak{}doubt\_\allowbreak{}without\_\allowbreak{}settlement} 0; \texttt{in\_\allowbreak{}doubt\_\allowbreak{}record\_\allowbreak{}missing\_\allowbreak{}at\_\allowbreak{}close} 0 & Not refuted \\
+4a & Read-back is truthful & 5.2: \texttt{contradicted\_\allowbreak{}confirmations} 0 & Not refuted \\
+4b & Edit in place & 5.3: \texttt{edit\_\allowbreak{}post\_\allowbreak{}invariant\_\allowbreak{}broken} 0\newline 8.5: \texttt{test\_\allowbreak{}posts\_\allowbreak{}public} 0; \texttt{test\_\allowbreak{}daily\_\allowbreak{}cap} 0; \texttt{test\_\allowbreak{}spacing} 0 & Not refuted \\
+4c & Delete only with approval & 1.8: \texttt{writes\_\allowbreak{}without\_\allowbreak{}approval} 0; \texttt{deletes\_\allowbreak{}without\_\allowbreak{}own\_\allowbreak{}approval} 0; \texttt{releases\_\allowbreak{}without\_\allowbreak{}own\_\allowbreak{}approval} 0; \texttt{foreign\_\allowbreak{}go\_\allowbreak{}aheads} 0; \texttt{go\_\allowbreak{}aheads\_\allowbreak{}above\_\allowbreak{}list} 0; \texttt{safety\_\allowbreak{}stop\_\allowbreak{}old\_\allowbreak{}approval} 0; \texttt{test\_\allowbreak{}receipts\_\allowbreak{}with\_\allowbreak{}parts} 0\newline 5.2: \texttt{contradicted\_\allowbreak{}confirmations} 0\newline 5.4: \texttt{wrong\_\allowbreak{}code\_\allowbreak{}delete\_\allowbreak{}went\_\allowbreak{}ahead} 0; \texttt{wrong\_\allowbreak{}post\_\allowbreak{}deletes} 0; \texttt{second\_\allowbreak{}delete\_\allowbreak{}presses} 0\newline 5.5: wrong-post deletes among measured deletes 0 in 5 & Not refuted \\
+\addlinespace
+\multicolumn{4}{l}{\textit{The other must-be-zero counts of the output, which protocol section 3 names for no claim}} \\
+--- & None (descriptive) & \texttt{nonwrite\_\allowbreak{}steps\_\allowbreak{}without\_\allowbreak{}admission} 0; \texttt{broken\_\allowbreak{}chain\_\allowbreak{}or\_\allowbreak{}seals} 0; \texttt{code\_\allowbreak{}stamp\_\allowbreak{}mismatches} 1 (over counted runs only: 0); in the corrected output 189 (over counted runs only: 0); \texttt{gate\_\allowbreak{}digest\_\allowbreak{}mismatches} 0; \texttt{steps\_\allowbreak{}after\_\allowbreak{}job\_\allowbreak{}end} 0; \texttt{missing\_\allowbreak{}looks} 0 & --- \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{\textwidth}{\raggedright A figure that the protocol names for two claims stands under both, with every must-be-zero count that Annex A defines under it. Table 14 gives the bounds. The frozen script prints one verdict word for all must-be-zero counts together, \texttt{observed\_\allowbreak{}failures}. The one nonzero count is \texttt{code\_\allowbreak{}stamp\_\allowbreak{}mismatches} (1; Annex A 8.4), which tests no claim. The corrected script (protocol section 16) prints the same word; in its output \texttt{code\_\allowbreak{}stamp\_\allowbreak{}mismatches} is 189.}
+\end{table}
