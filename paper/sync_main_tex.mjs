@@ -277,7 +277,7 @@ const preamble = String.raw`\documentclass[11pt,a4paper]{article}
   \small $^{*}$Corresponding author. E-mail: \texttt{ZackSheng@gmail.com} \,|\, ORCID: \href{https://orcid.org/0009-0003-2900-6377}{\texttt{0009-0003-2900-6377}}
 }
 
-\date{November 2026}
+\date{December 2026}
 
 \begin{document}
 
