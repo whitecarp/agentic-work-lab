@@ -8,6 +8,8 @@
 
 🎬 [Bilibili：穿睡衣的小白白](https://space.bilibili.com/10706217) · 📦 [影片下載](https://github.com/whitecarp/agentic-work-lab/releases) · [影片目錄](media/README.md) · [營運資料](data/README.md)
 
+**2026-12-04 更新（11-24 至 12-03 補檔歸檔）：** 確認無 `run.lock` 後，透過 `bili.exe` 唯讀介面核驗截至 `2026-12-04T05:16:44+08:00` 之平台實況，新增 [2026-12-04 補檔進度與公開遙測報告](docs/updates/2026-12-04.md)、[結構化運作紀錄](data/production-update-2026-12-04.json) 及最新 [即時公開指標快照](data/metrics/current-metrics.json)，並將 **23 個已在 B站正式公開（`state == 0`）之補檔成片／換源現行母帶**（合計 `2.12 GiB`）同步發布至 [`update-2026-12-04-catchup`](https://github.com/whitecarp/agentic-work-lab/releases/tag/update-2026-12-04-catchup)，使全倉公開影片擴增至 **138 個版本 · 12.88 GiB**（分布於 **21** 個主要公開 Release）：涵蓋 4K60 自製戰棋 RPG 片頭 [`BV1P1yqzVEdP`](https://www.bilibili.com/video/BV1P1yqzVEdP)《異界聖火 ENGAGE OP》（`3,616` 播）、42,000 粉與 44,000 粉里程碑抽獎專場（[`BV19U1WzdE9S`](https://www.bilibili.com/video/BV19U1WzdE9S) `1,721` 播／[`BV1eG15z8E3A`](https://www.bilibili.com/video/BV1eG15z8E3A) 導入防機器人唯一編號票根 `v1.8`）、40,000 粉一鏡到底去敏開獎公示 [`BV1xz1XzxELB`](https://www.bilibili.com/video/BV1xz1XzxELB)、`12` 支 `1080p60` 豎版 Cos／互動變裝短片（含 `BV1ZByLzqEqM` `v7`、`BV1DuyfzjEt7` `v4` 現行版）、`5` 支 `Ref2VA` 1080p 短片（[`BV1UP14zWEzh`](https://www.bilibili.com/video/BV1UP14zWEzh) 達 `1,163` 播／`174` 藏），以及 [`BV1Njsh6FEBq`](https://www.bilibili.com/video/BV1Njsh6FEBq) `v10`（`4,583` 播）與 [`BV1svygzNEmJ`](https://www.bilibili.com/video/BV1svygzNEmJ) `v4`（`9,447` 播）最新換源現行版。截至 `2026-12-04T05:16:44+08:00`：頻道突破 **4.5 萬粉** 達 **`45,733`** 粉絲（較 11-23 **`+6,023`**）、空間累計 **`3,585,713`** 播放與 **`246,492`** 點讚；[`BV1xBy5zUEUM`](https://www.bilibili.com/video/BV1xBy5zUEUM) 躍升至 **`13,343`** 播放（`3,963` 讚／`3,711` 藏）、[`BV1aDyLz8E2s`](https://www.bilibili.com/video/BV1aDyLz8E2s) 達 **`16,102`** 播放、`BV1Eaxt6LEhb` 達 **`126,727`** 播放、`BV1kDse6YEPH` 達 **`82,133`** 播放、`BV1sQ4E6eEhK` 突破 7 萬達 **`70,047`** 播放，Google Cloud 三片矩陣達 **`45,496`** 播放與 **`5,030`** 讚＋藏。預排未來公開稿件（`12` 件，`state == -40`）、僅自己可見稿件（`state == -50`）與未發製作草案嚴格維持不提前上傳與不劇透。
+
 **2026-11-23 更新（晚間 `21:00` 增量歸檔）：** 確認無 `run.lock` 後，透過 `bili.exe` 唯讀介面逐條核驗截至 `2026-11-23 21:08 UTC+8` 之平台實況，新增 [2026-11-23 晚間進度與公開遙測報告](docs/updates/2026-11-23.md)、[結構化運作紀錄](data/production-update-2026-11-23.json) 及最新 [即時公開指標快照](data/metrics/current-metrics.json)，並將 **5 個已在 B站正式公開（`state == 0`）之新成片／換源現行母帶**（合計 `963.96 MiB`）同步發布至新開獨立 Release [`update-2026-11-23-evening`](https://github.com/whitecarp/agentic-work-lab/releases/tag/update-2026-11-23-evening)，使全倉公開影片擴增至 **115 個版本 · 10.75 GiB**（分布於 **20** 個主要公開 Release）：`02:38` 上線之 40,000 粉里程碑抽獎片 [`BV1aDyLz8E2s`](https://www.bilibili.com/video/BV1aDyLz8E2s)《40000 粉抽 Codex Pro 100！》（達 `2,080` 播，配套公開 [`milestone-ticket`](https://www.bilibili.com/toy/ticket/index.html) 互動頁與開源評論區抽獎工具 [`whitecarp/ai-girl-lottery`](https://github.com/whitecarp/ai-girl-lottery)）、`11:28` 與 `11:36` 先後完成純洗指紋換源並全數恢復 `4/4` 互動組件與 `4/4` 破冰彈幕之花滑三套娃 `v9_Resubmit` [`BV1Njsh6FEBq`](https://www.bilibili.com/video/BV1Njsh6FEBq)（保留 `v6`/`v7`/`v8` 歸檔，達 `4,125` 播）及 PS 圖層不透明度變裝 `v3_resubmit` [`BV1svygzNEmJ`](https://www.bilibili.com/video/BV1svygzNEmJ)（保留 `v2_resubmit` 歸檔，達 `1,779` 播）、`15:59` 正式公開之第一季大結局 [`BV1b2ynzqELL`](https://www.bilibili.com/video/BV1b2ynzqELL)《AiGO!!!!! × Ai Mujica 第 13 話後篇 硅基のMúsica》（`704` 播，自待發隊列正式畢業），以及 `18:28` 公開之活動向變裝短片 [`BV1xBy5zUEUM`](https://www.bilibili.com/video/BV1xBy5zUEUM)《Grok 娘破漫 Cos 江之島盾子！》（`122` 播，綁定合集與活動話題）。另於今日 `12:29` 完成 `EP13A` [`BV1GNyVzpEja`](https://www.bilibili.com/video/BV1GNyVzpEja) 社群自荐表 **#27** 提報（升至 `3,856` 播），而 `11-21` 上線之 `BV14zyxzmEio` 於 `16:08` 由 Owner 轉設僅自己可見（`state == -50`，既有 Release 資產保留 append-only 並標記 `62012` 保留 `11-22` 公開快照）。截至 `2026-11-23 21:08 UTC+8`：頻道累計 **`39,710`** 粉絲（`+173`）、空間累計 **`3,502,015`** 播放（`+17,920`）與 **`235,897`** 點讚（`+543`）；`BV1Eaxt6LEhb` 推進至 **`119,421`** 播放、`BV1kDse6YEPH` 達 **`79,352`** 播放、`BV1FVsp6FENs` 與 `BV12YsE6fEcU` 雙雙零投流自然破萬達 **`11,286`** 與 **`11,269`** 播放，Google Cloud 三片矩陣達 **`43,814`** 播放與 **`4,917`** 讚＋藏。預排未來活動短片（`state == -40`）、僅自己可見之 `BV138yxz9E42`（`state == -50`）、未發製作草案及被取代舊指紋版本嚴格維持不提前上傳與不劇透。
 
 **2026-11-22 更新（晚間 `21:00` 增量歸檔）：** 確認無 `run.lock` 後，透過 `bili.exe` 唯讀介面逐條核驗截至 `2026-11-22 21:03 UTC+8` 之平台實況，新增 [2026-11-22 晚間進度與公開遙測報告](docs/updates/2026-11-22.md)、[結構化運作紀錄](data/production-update-2026-11-22.json) 及最新 [即時公開指標快照](data/metrics/current-metrics.json)，並將 **4 個已在 B站正式公開（`state == 0`）之新成片／換源現行母帶**（合計 `697.50 MiB`）同步發布至新開獨立 Release [`update-2026-11-22-evening`](https://github.com/whitecarp/agentic-work-lab/releases/tag/update-2026-11-22-evening)，使全倉公開影片擴增至 **110 個版本 · 9.81 GiB**（分布於 **19** 個主要公開 Release）：`10:00` 上線並於 `14:02` 完成 `v2_resubmit` 純淨換源之 PS 圖層互動變裝短片 [`BV1svygzNEmJ`](https://www.bilibili.com/video/BV1svygzNEmJ)《【大肥魚】不透明度 50% / 30%？滑鼠別再往左拉了！》（首日自然破千達 `1,179` 播）、`13:56` 完成 `v8_SafeBadge` 安全角標換源之花滑三套娃 [`BV1Njsh6FEBq`](https://www.bilibili.com/video/BV1Njsh6FEBq)（保留原有 `v6`/`v7` 歸檔，達 `3,235` 播）、`16:09` 正式公開之 [`BV1GNyVzpEja`](https://www.bilibili.com/video/BV1GNyVzpEja)《AiGO!!!!! × Ai Mujica 第 13 話前篇 零雫空》（`2,864` 播，自待發隊列畢業；首日含外部／付費推廣協助曝光並已與純自然實驗分列），以及 `18:30` 公開之策略轉向後首支活動向變裝短片 [`BV1ALyuzFErJ`](https://www.bilibili.com/video/BV1ALyuzFErJ)《蘭生幽谷 × Claude 娘》（`119` 播）。截至 `2026-11-22 21:03 UTC+8`：頻道累計 **`39,537`** 粉絲（`+267`）、空間累計 **`3,484,095`** 播放（`+15,032`）與 **`235,354`** 點讚（`+691`）；`BV1Eaxt6LEhb` 推進至 **`118,714`** 播放、`BV1kDse6YEPH` 達 **`78,944`** 播放、`BV1FVsp6FENs` 零投流自然攀升至 **`7,089`** 播放，Google Cloud 三片矩陣達 **`43,526`** 播放與 **`4,905`** 讚＋藏。完結篇 `EP13B`（預排 `11-23 16:00`）、預排未公開短片（`state == -40`）、僅自己可見之 `BV138yxz9E42`（`state == -50`）、未發純代碼短片及已被取代初版檔案嚴格維持不提前上傳與不劇透。
@@ -118,7 +120,7 @@
 | 比較營運數據並檢查結論 | [數據對比與限制](docs/data-comparison.md) |
 | 保存工作脈絡，方便團隊接手 | [商戶簡報範本](templates/merchant-brief.md)（[填寫示例](examples/merchant-brief-demo-cafe-a.md)） · [營運檢查表](templates/operations-checklist.md)（[填寫示例](examples/operations-checklist-2026-10-28.md)） |
 
-**2026-10-28 基礎資料快照（後續更新疊加於此底座之上）：** 55 筆稿件資料、69 筆去識別營運事件、19 個已公開影片版本（截至 2026-11-23 晚間歸檔已擴展至 **115 個公開影片版本 · 10.75 GiB** 及 **3 套完整開源工具**）、4 個流程示例腳本／模組，以及 10 項流程測試。商戶示例使用虛構資料，沒有把模擬結果寫成真實簽約或團隊提效業績。
+**2026-10-28 基礎資料快照（後續更新疊加於此底座之上）：** 55 筆稿件資料、69 筆去識別營運事件、19 個已公開影片版本（截至 2026-12-04 補檔歸檔已擴展至 **138 個公開影片版本 · 12.88 GiB** 及 **3 套完整開源工具**）、4 個流程示例腳本／模組，以及 10 項流程測試。商戶示例使用虛構資料，沒有把模擬結果寫成真實簽約或團隊提效業績。
 
 我以需求提出、選題方向、回饋與審片推進專案，AI 協助研究、編寫程式及製作。這個實驗室記錄工具如何進入實際流程、遇到哪些錯誤，以及如何改善交付；程式與文件也明確標示 AI 協助。
 
@@ -151,6 +153,27 @@ npm test         # 流程檢查
 
 | 發布日期（UTC+8） | 作品 |
 |---|---|
+| 2026-12-03 | [《Grok 娘格紋襯衫牛仔短褲元氣律動！》居家玄關一鏡搖擺（Ref2VA 1080p）](https://www.bilibili.com/video/BV1nz1xzrEdy) |
+| 2026-12-03 | [《Gemini 娘 Cos 藍色星原夏兒！》天馬騎士 × 聖誕星夜巡禮](https://www.bilibili.com/video/BV1671wzBENc) |
+| 2026-12-02 | [《Claude 天台夜景黑緊身衣卡點舞！》向日葵髮飾一鏡炫酷（Ref2VA 1080p）](https://www.bilibili.com/video/BV1Fr1xzgE4R) |
+| 2026-12-02 | [《GLM 娘 × 簡·杜》審訊室直切「漪光夜曲」天台踏水（v4 換源現行版）](https://www.bilibili.com/video/BV1DuyfzjEt7) |
+| 2026-12-01 | [《大肥魚 × 黑珍珠禮服！》鯨魚耳配珍珠抹胸近景眼神殺（Ref2VA 1080p）](https://www.bilibili.com/video/BV1k714zyEVq) |
+| 2026-12-01 | [《給大肥魚裝了個身材調節器》參數滑桿互動變身短片](https://www.bilibili.com/video/BV17E1FzFEZe) |
+| 2026-11-30 | [【開獎公示】40000 粉大獎 Codex Pro 100 揭曉！全程一鏡到底去敏錄屏核驗](https://www.bilibili.com/video/BV1xz1XzxELB) |
+| 2026-11-30 | [《GPT 白龍挑戰戴超級銀飾頭冠！》民族風反差短片（Ref2VA 1080p）](https://www.bilibili.com/video/BV17414zzEUR) |
+| 2026-11-30 | [《Llama 娘 × 守岸人》凌晨兩點琴鍵直切黑海岸星穹高定](https://www.bilibili.com/video/BV1rsyoztEzd) |
+| 2026-11-29 | [《Gemini 娘變裝目白麥昆！》草地圍場一躍登台偶像打歌裝](https://www.bilibili.com/video/BV1cp14zGEVq) |
+| 2026-11-29 | [【粉絲抽獎】44000 粉千問娘專場加抽季度超級大會員！（v1.8 防機器人唯一編號票根）](https://www.bilibili.com/video/BV1eG15z8E3A) |
+| 2026-11-29 | [《Mistral 娘 × 娜維婭》法式傘一轉直切陽光遊艇高定](https://www.bilibili.com/video/BV142yXzoEyk) |
+| 2026-11-28 | [《把 Claude 的 Temperature 拉到 2.0 會怎樣？》四套穿搭一路升溫](https://www.bilibili.com/video/BV1mT14zHEpt) |
+| 2026-11-28 | [《Qwen 娘 Cos 長離！》離火浴凰變裝「桂枝寧芙」高燃卡點](https://www.bilibili.com/video/BV1FCy9zUEVD) |
+| 2026-11-27 | [《大肥魚居家版〈巧克力小猫〉！》白毛絨開衫貓爪舞（Ref2VA 1080p）](https://www.bilibili.com/video/BV1UP14zWEzh) |
+| 2026-11-27 | [【粉絲抽獎】42000 粉雙子娘專場加抽季度超級大會員！快來領取你的專屬 Ai 娘！](https://www.bilibili.com/video/BV19U1WzdE9S) |
+| 2026-11-27 | [《Kimi 娘 Cos 曳爾沐！》手機來電敲屏 × 千年蟲 Y2K 變裝卡點](https://www.bilibili.com/video/BV1XRyQzaEKS) |
+| 2026-11-26 | [《大肥魚 Cos 芙寧娜！》歌劇院偷吃蛋糕 × 踏水高能變裝](https://www.bilibili.com/video/BV1oBymzoEgS) |
+| 2026-11-25 | [《GPT 白龍娘雨夜 Cos 卡芙卡！》落地窗擦霧高能變裝](https://www.bilibili.com/video/BV1x8yJz8Epd) |
+| 2026-11-25 | [《異界聖火 ENGAGE · 雙星會師戰記》爆肝自製戰棋 RPG 片頭動畫 OP（4K60 v3）](https://www.bilibili.com/video/BV1P1yqzVEdP) |
+| 2026-11-24 | [《敘拉古雙狼 × GLM 娘 & Gemini 娘》（v7 換源現行版）](https://www.bilibili.com/video/BV1ZByLzqEqM) |
 | 2026-11-23 | [《Grok 娘破漫 Cos 江之島盾子！》四重人格高能變裝 × 黑白撞色比基尼](https://www.bilibili.com/video/BV1xBy5zUEUM) |
 | 2026-11-23 | [《AiGO!!!!! × Ai Mujica》第 13 話後篇 硅基のMúsica（全季完結穹頂聖歌 MV #8）](https://www.bilibili.com/video/BV1b2ynzqELL) |
 | 2026-11-23 | [【粉絲抽獎】40000 粉抽 Codex Pro 100！快來領取你的專屬 Ai 娘！](https://www.bilibili.com/video/BV1aDyLz8E2s) |
@@ -220,7 +243,7 @@ npm test         # 流程檢查
 
 未在 B站公開的成片及舊版實驗片，另見[影片目錄](media/README.md)。GitHub 公開與 B站發布是兩個不同狀態，本倉庫不會更改 B站排期。
 
-[2026-11-23 晚間更新：`EP13B` 全季完結、4 萬粉抽獎與 `ai-girl-lottery`、Grok 盾子變裝、不透明度 `v3` 與花滑 `v9`](docs/updates/2026-11-23.md) · [2026-11-22 晚間更新：`EP13A`、《蘭生幽谷 × Claude 娘》、不透明度變裝 `v2` 與花滑 `v8 SafeBadge`](docs/updates/2026-11-22.md) · [2026-11-21 晚間更新：`EP12SP`、`P19`（19 全結局完結）與 `Inkling 2 Mini`【AI快訊】](docs/updates/2026-11-21.md) · [2026-11-20 晚間更新：`EP12`、宮廷審訊 v2（熱門收錄）、花滑 `v7`、`P18` 與 2 支【AI快訊】](docs/updates/2026-11-20.md) · [2026-11-19 晚間更新：`EP11`、`P17`、花滑三套娃 `v6`、2 支【AI快訊】與純代碼短片《紙飛機》](docs/updates/2026-11-19.md) · [2026-11-18 晚間更新：`EP10`、`P16` 與純代碼短片《極光桌面》](docs/updates/2026-11-18.md) · [2026-11-17 晚間更新：`EP09`、`P15` 與純代碼短片《字畫》](docs/updates/2026-11-17.md) · [2026-11-16 晚間更新：`EP08`、`P14`、2 支【AI快訊】與純代碼短片《一光日》](docs/updates/2026-11-16.md) · [2026-11-15 晚間更新：`EP07`、`P13`、2 支【AI快訊】、純代碼短片《一生的格子》、Pass-3 無卡頓對軸及 14 步代碼片管線](docs/updates/2026-11-15.md) · [2026-11-14 補檔暨晚間更新：`EP03–EP06SP`、`P9–P12`、`10` 支【AI快訊】公開歸檔、`CrossCast v0.16.0 alpha` 同步與 `30fps` 對齊工程](docs/updates/2026-11-14.md) · [2026-11-09 晚間更新](docs/updates/2026-11-09.md) · [2026-11-08 階段性與晚間更新](docs/updates/2026-11-08.md) · [2026-10-28 晚間更新](docs/updates/2026-10-28-evening.md)
+[2026-12-04 補檔更新：`Engage OP 4K60`、`42k/44k` 抽獎、`40k` 開獎、Cos 變裝與 `Ref2VA` 系列](docs/updates/2026-12-04.md) · [2026-11-23 晚間更新：`EP13B` 全季完結、4 萬粉抽獎與 `ai-girl-lottery`、Grok 盾子變裝、不透明度 `v3` 與花滑 `v9`](docs/updates/2026-11-23.md) · [2026-11-22 晚間更新：`EP13A`、《蘭生幽谷 × Claude 娘》、不透明度變裝 `v2` 與花滑 `v8 SafeBadge`](docs/updates/2026-11-22.md) · [2026-11-21 晚間更新：`EP12SP`、`P19`（19 全結局完結）與 `Inkling 2 Mini`【AI快訊】](docs/updates/2026-11-21.md) · [2026-11-20 晚間更新：`EP12`、宮廷審訊 v2（熱門收錄）、花滑 `v7`、`P18` 與 2 支【AI快訊】](docs/updates/2026-11-20.md) · [2026-11-19 晚間更新：`EP11`、`P17`、花滑三套娃 `v6`、2 支【AI快訊】與純代碼短片《紙飛機》](docs/updates/2026-11-19.md) · [2026-11-18 晚間更新：`EP10`、`P16` 與純代碼短片《極光桌面》](docs/updates/2026-11-18.md) · [2026-11-17 晚間更新：`EP09`、`P15` 與純代碼短片《字畫》](docs/updates/2026-11-17.md) · [2026-11-16 晚間更新：`EP08`、`P14`、2 支【AI快訊】與純代碼短片《一光日》](docs/updates/2026-11-16.md) · [2026-11-15 晚間更新：`EP07`、`P13`、2 支【AI快訊】、純代碼短片《一生的格子》、Pass-3 無卡頓對軸及 14 步代碼片管線](docs/updates/2026-11-15.md) · [2026-11-14 補檔暨晚間更新：`EP03–EP06SP`、`P9–P12`、`10` 支【AI快訊】公開歸檔、`CrossCast v0.16.0 alpha` 同步與 `30fps` 對齊工程](docs/updates/2026-11-14.md) · [2026-11-09 晚間更新](docs/updates/2026-11-09.md) · [2026-11-08 階段性與晚間更新](docs/updates/2026-11-08.md) · [2026-10-28 晚間更新](docs/updates/2026-10-28-evening.md)
 
 ## 使用資料與方法
 
@@ -235,4 +258,4 @@ npm test         # 流程檢查
 
 本倉庫公開研究說明、影片、帳號整體及單片數據、去識別的營運紀錄。登入憑證、私人訊息、觀眾個人資料及不相關的私人文件不屬於公開資料。作品中引用的第三方素材仍屬各自權利人；公開展示不代表授予第三方素材的再利用授權。
 
-首次整理：2026-10-28。首頁研究更新：2026-11-23；三大工具套件（CrossCast v0.16.0 alpha、AI Memory Keeper、I Must Use Claude）已完整收錄於 `tools/`。
+首次整理：2026-10-28。首頁研究更新：2026-12-04；三大工具套件（CrossCast v0.16.0 alpha、AI Memory Keeper、I Must Use Claude）已完整收錄於 `tools/`。

@@ -2,7 +2,7 @@
 
 **繁體中文** · [English](README_EN.md)
 
-**2026-11-23：** 新增 [2026-11-23 晚間增量結構化紀錄](production-update-2026-11-23.json) 與更新後的 [公開即時指標快照](metrics/current-metrics.json)（詳見 [2026-11-23 增量更新報告](../docs/updates/2026-11-23.md)）。先前 2026-11-22、2026-11-21、2026-11-20、2026-11-19、2026-11-18、2026-11-17、2026-11-16、2026-11-15、2026-11-14、2026-11-09、2026-11-08 與 2026-11-03 紀錄分別保留於 [production-update-2026-11-22.json](production-update-2026-11-22.json)、[production-update-2026-11-21.json](production-update-2026-11-21.json)、[production-update-2026-11-20.json](production-update-2026-11-20.json)、[production-update-2026-11-19.json](production-update-2026-11-19.json)、[production-update-2026-11-18.json](production-update-2026-11-18.json)、[production-update-2026-11-17.json](production-update-2026-11-17.json)、[production-update-2026-11-16.json](production-update-2026-11-16.json)、[production-update-2026-11-15.json](production-update-2026-11-15.json)、[production-update-2026-11-14.json](production-update-2026-11-14.json)、[production-update-2026-11-09.json](production-update-2026-11-09.json)、[production-update-2026-11-08.json](production-update-2026-11-08.json) 與 [production-update-2026-11-03.json](production-update-2026-11-03.json)。下方 2026-10-28 歷史快照保持原口徑與日期。
+**2026-12-04：** 新增 [2026-12-04 補檔結構化紀錄](production-update-2026-12-04.json) 與更新後的 [公開即時指標快照](metrics/current-metrics.json)（詳見 [2026-12-04 補檔更新報告](../docs/updates/2026-12-04.md)）。先前 2026-11-23、2026-11-22、2026-11-21、2026-11-20、2026-11-19、2026-11-18、2026-11-17、2026-11-16、2026-11-15、2026-11-14、2026-11-09、2026-11-08 與 2026-11-03 紀錄分別保留於 [production-update-2026-11-23.json](production-update-2026-11-23.json)、[production-update-2026-11-22.json](production-update-2026-11-22.json)、[production-update-2026-11-21.json](production-update-2026-11-21.json)、[production-update-2026-11-20.json](production-update-2026-11-20.json)、[production-update-2026-11-19.json](production-update-2026-11-19.json)、[production-update-2026-11-18.json](production-update-2026-11-18.json)、[production-update-2026-11-17.json](production-update-2026-11-17.json)、[production-update-2026-11-16.json](production-update-2026-11-16.json)、[production-update-2026-11-15.json](production-update-2026-11-15.json)、[production-update-2026-11-14.json](production-update-2026-11-14.json)、[production-update-2026-11-09.json](production-update-2026-11-09.json)、[production-update-2026-11-08.json](production-update-2026-11-08.json) 與 [production-update-2026-11-03.json](production-update-2026-11-03.json)。下方 2026-10-28 歷史快照保持原口徑與日期。
 
 帳號：[穿睡衣的小白白 · UID 10706217](https://space.bilibili.com/10706217)
 
@@ -43,6 +43,10 @@
 ## 2026-10-30 狀態更新
 
 [本輪記錄](production-update-2026-10-30-evening.json)只新增兩份本機實驗交付與 GPT 第四期公開狀態，未更新全帳號流量或首日指標。上方統計及歷史人類／AI 系列口徑仍為原採樣快照，不併入不同日期的局部紀錄。
+
+## 2026-12-04 補檔歸檔與公開指標更新
+
+[本輪結構化紀錄](production-update-2026-12-04.json)與[最新即時指標快照](metrics/current-metrics.json)收錄截至 `2026-12-04T05:16:44+08:00` 在確認無 `run.lock` 後經 `bili.exe` 唯讀介面逐條核驗公開（`state == 0`）的 **23 個補檔成片／換源現行母帶**（含 4K60 自製戰棋 RPG 片頭 [`BV1P1yqzVEdP`](https://www.bilibili.com/video/BV1P1yqzVEdP)、42k/44k 抽獎專場 [`BV19U1WzdE9S`](https://www.bilibili.com/video/BV19U1WzdE9S) 與 [`BV1eG15z8E3A`](https://www.bilibili.com/video/BV1eG15z8E3A)、40k 一鏡開獎核驗 [`BV1xz1XzxELB`](https://www.bilibili.com/video/BV1xz1XzxELB)、`12` 支 `60fps` 變裝短片、`5` 支 `Ref2VA` 1080p 短片與 `BV1Njsh6FEBq`/`BV1svygzNEmJ`/`BV1ZByLzqEqM`/`BV1DuyfzjEt7` 現行換源版，累計 **138 個影片版本 · 12.88 GiB**，分布於 **21** 個主要公開 Release）、**80 支追蹤稿件**（含 `57` 支在線公開 BV 即時快照：**`45,733`** 粉絲、空間累計 **`3,585,713` 播放**與 **`246,492` 點讚**，Google Cloud 三片矩陣達 **`45,496` 播放**與 `5,030` 點讚＋收藏；`23` 支 `state == -50` 稿件保留前期公開快照），並嚴格排除 `12` 件預排未來稿件（`state == -40`）與未發本地專案。不含任何登入憑證、私訊、觀眾名單／得獎者個資或內部錢包／帳戶／訂單細節。
 
 ## 2026-11-23 晚間增量歸檔與公開指標更新
 

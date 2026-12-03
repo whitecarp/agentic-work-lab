@@ -2,11 +2,11 @@
 
 **繁體中文** · [English](README_EN.md)
 
-2026-11-23 · **115** 個影片版本 · **10.75 GiB**（分布於 **20** 個主要公開 Release）
+2026-12-04 · **138** 個影片版本 · **12.88 GiB**（分布於 **21** 個主要公開 Release）
 
-全部 115 個遠端附件的大小及 SHA-256 均與索引一致；版本數不等於集數。保留每筆採樣日期與 B站歷史狀態，不把已過的排期時間當作公開證明。完整實驗交付不等於使用者全片驗收。
+全部 138 個遠端附件的大小及 SHA-256 均與索引一致；版本數不等於集數。保留每筆採樣日期與 B站歷史狀態，不把已過的排期時間當作公開證明。完整實驗交付不等於使用者全片驗收。
 
-[校驗清單](SHA256SUMS.txt) · [完整索引](manifest.json) · [本輪研究與限制](../docs/updates/2026-11-23.md)
+[校驗清單](SHA256SUMS.txt) · [完整索引](manifest.json) · [本輪研究與限制](../docs/updates/2026-12-04.md)
 
 | 檔案 | 作品 | 已記錄的 B站狀態 | MiB |
 |---|---|---|---:|
@@ -125,7 +125,30 @@
 | [dressup-opacity-20261121-v3-resubmit.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-11-23-evening/dressup-opacity-20261121-v3-resubmit.mp4) | 【大肥魚】不透明度 50% / 30%？滑鼠別再往左拉了！（`v3_resubmit` 純洗指紋換源現行版 · 9:16 豎版） | 已公開（`BV1svygzNEmJ` · `cid: 43847060244`） | 49.49 |
 | [aigo-ep13b-20261123.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-11-23-evening/aigo-ep13b-20261123.mp4) | 《AiGO!!!!! × Ai Mujica》第 13 話後篇 硅基のMúsica（全季完結穹頂聖歌 MV #8 · 16:9 橫版母帶） | 已公開（`BV1b2ynzqELL`） | 704.90 |
 | [grok-junko-cos-20261123.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-11-23-evening/grok-junko-cos-20261123.mp4) | 《Grok 娘破漫 Cos 江之島盾子！》四重人格高能變裝 × 黑白撞色比基尼（9:16 60fps 豎版母帶） | 已公開（`BV1xBy5zUEUM`） | 119.00 |
+| [skating-troika-ai-girls-v10-resubmit-20261124.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-catchup/skating-troika-ai-girls-v10-resubmit-20261124.mp4) | 當 AI 娘化身花滑三套娃！GPT 白龍蟹步 × 大肥魚 × Claude 娘真人轉繪（`v10_Resubmit` 純洗指紋換源現行版） | 已公開（`BV1Njsh6FEBq` · `cid: 43878321900`） | 66.45 |
+| [dressup-opacity-20261121-v4-resubmit.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-catchup/dressup-opacity-20261121-v4-resubmit.mp4) | 【大肥魚】不透明度 50% / 30%？滑鼠別再往左拉了！（`v4_resubmit` 純洗指紋換源現行版 · 9:16 豎版） | 已公開（`BV1svygzNEmJ` · `cid: 43878646461`） | 55.94 |
+| [twin-wolves-glm-gemini-cos-v7-resubmit-20261203.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-catchup/twin-wolves-glm-gemini-cos-v7-resubmit-20261203.mp4) | 《敘拉古雙狼 × GLM 娘 & Gemini 娘》（`v7_resubmit` 洗指紋換源現行版 · 9:16 60fps 豎版） | 已公開（`BV1ZByLzqEqM` · `cid: 44132861687`） | 120.60 |
+| [aigo-engage-op-4k60-v3-resubmit-20261126.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-catchup/aigo-engage-op-4k60-v3-resubmit-20261126.mp4) | 《異界聖火 ENGAGE · 雙星會師戰記》獨立爆肝自製戰棋 RPG 片頭動畫 OP（4K 60fps `v3_resubmit` 現行母帶） | 已公開（`BV1P1yqzVEdP` · `cid: 43943988535`） | 481.27 |
+| [gpt-kafka-cos-20261125.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-catchup/gpt-kafka-cos-20261125.mp4) | 《GPT 白龍娘雨夜 Cos 卡芙卡！》落地窗擦霧高能變裝（9:16 60fps 豎版母帶） | 已公開（`BV1x8yJz8Epd`） | 89.85 |
+| [dp-furina-cos-20261126.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-catchup/dp-furina-cos-20261126.mp4) | 《大肥魚 Cos 芙寧娜！》歌劇院偷吃蛋糕 × 踏水高能變裝（9:16 60fps 豎版母帶） | 已公開（`BV1oBymzoEgS`） | 139.37 |
+| [kimi-elyms-cos-20261127.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-catchup/kimi-elyms-cos-20261127.mp4) | 《Kimi 娘 Cos 曳爾沐！》手機來電敲屏 × Y2K 變裝卡點（9:16 60fps 豎版母帶） | 已公開（`BV1XRyQzaEKS`） | 188.23 |
+| [gemini-42k-giveaway-20261127.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-catchup/gemini-42k-giveaway-20261127.mp4) | 【粉絲抽獎】42,000 粉雙子娘專場：加抽季度超級大會員！快來領取你的專屬 Ai 娘（16:9 橫版母帶） | 已公開（`BV19U1WzdE9S`） | 29.02 |
+| [whalegirl-chocolate-cat-20261127.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-catchup/whalegirl-chocolate-cat-20261127.mp4) | 《大肥魚居家版〈巧克力小猫〉！》白毛絨開衫鯨魚耳貓爪舞（Ref2VA 1080p 豎版母帶） | 已公開（`BV1UP14zWEzh`） | 18.46 |
+| [qwen-changli-cos-20261128.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-catchup/qwen-changli-cos-20261128.mp4) | 《Qwen 娘 Cos 長離！》離火浴凰變裝「桂枝寧芙」高燃卡點（9:16 60fps 豎版母帶） | 已公開（`BV1FCy9zUEVD`） | 183.63 |
+| [claude-temp-20-dressup-20261128.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-catchup/claude-temp-20-dressup-20261128.mp4) | 《把 Claude 的 Temperature 拉到 2.0 會怎樣？》四套穿搭一路升溫（9:16 60fps 豎版母帶） | 已公開（`BV1mT14zHEpt`） | 40.49 |
+| [mistral-navia-cos-20261129.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-catchup/mistral-navia-cos-20261129.mp4) | 《Mistral 娘 × 娜維婭》法式傘一轉直切陽光遊艇高定（9:16 60fps 豎版母帶） | 已公開（`BV142yXzoEyk`） | 167.08 |
+| [qwen-44k-giveaway-20261129.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-catchup/qwen-44k-giveaway-20261129.mp4) | 【粉絲抽獎】44,000 粉千問娘專場：加抽季度超級大會員！防機器人唯一編號票根升級（16:9 橫版母帶） | 已公開（`BV1eG15z8E3A`） | 34.41 |
+| [gemini-mcqueen-cos-20261129.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-catchup/gemini-mcqueen-cos-20261129.mp4) | 《Gemini 娘變裝目白麥昆！》草地圍場一躍登台偶像打歌裝（9:16 60fps 豎版母帶） | 已公開（`BV1cp14zGEVq`） | 85.00 |
+| [llama-shorekeeper-cos-20261130.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-catchup/llama-shorekeeper-cos-20261130.mp4) | 《Llama 娘 × 守岸人》凌晨兩點琴鍵一觸直切黑海岸星穹高定（9:16 60fps 豎版母帶） | 已公開（`BV1rsyoztEzd`） | 93.31 |
+| [gpt-silver-crown-ref2va-20261130.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-catchup/gpt-silver-crown-ref2va-20261130.mp4) | 《GPT 白龍挑戰戴超級銀飾頭冠！》民族風反差 Ref2VA 豎版短片（1080p24） | 已公開（`BV17414zzEUR`） | 24.30 |
+| [gpt-40k-draw-result-20261130.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-catchup/gpt-40k-draw-result-20261130.mp4) | 【開獎公示】40,000 粉大獎 Codex Pro 100 揭曉！全程一鏡到底去敏錄屏核驗 | 已公開（`BV1xz1XzxELB`） | 14.80 |
+| [whalegirl-body-slider-20261201.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-catchup/whalegirl-body-slider-20261201.mp4) | 《給大肥魚裝了個身材調節器》參數滑桿互動變身短片（9:16 60fps 豎版母帶） | 已公開（`BV17E1FzFEZe`） | 49.49 |
+| [whalegirl-blackpearl-ref2va-20261201.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-catchup/whalegirl-blackpearl-ref2va-20261201.mp4) | 《大肥魚 × 黑珍珠禮服！》鯨魚耳配珍珠抹胸近景眼神殺（Ref2VA 1080p 豎版母帶） | 已公開（`BV1k714zyEVq`） | 22.76 |
+| [glm-janedoe-cos-v4-resubmit-20261203.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-catchup/glm-janedoe-cos-v4-resubmit-20261203.mp4) | 《GLM 娘 × 簡·杜》審訊室直切 2.5「漪光夜曲」天台踏水（`v4_resubmit` 洗指紋換源現行版） | 已公開（`BV1DuyfzjEt7` · `cid: 44132863655`） | 91.35 |
+| [claude-skyline-dance-ref2va-20261202.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-catchup/claude-skyline-dance-ref2va-20261202.mp4) | 《Claude 天台夜景黑緊身衣卡點舞！》向日葵髮飾一鏡炫酷（Ref2VA 1080p 豎版母帶） | 已公開（`BV1Fr1xzgE4R`） | 18.80 |
+| [gemini-shalle-cos-20261203.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-catchup/gemini-shalle-cos-20261203.mp4) | 《Gemini 娘 Cos 藍色星原夏兒！》天馬騎士 × 聖誕星夜巡禮（9:16 60fps 豎版母帶） | 已公開（`BV1671wzBENc`） | 141.33 |
+| [grok-hallway-groove-ref2va-20261203.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-catchup/grok-hallway-groove-ref2va-20261203.mp4) | 《Grok 娘格紋襯衫牛仔短褲元氣律動！》居家玄關一鏡搖擺（Ref2VA 1080p 豎版母帶） | 已公開（`BV1nz1xzrEdy`） | 16.03 |
 
-GitHub 存檔公開不更改 B站排期（如預排等待定時公開之未來活動變裝短片 `state == -40`、未公開或僅自己可見之稿件如 `BV138yxz9E42` `state == -50` 與 11-23 轉為僅自己可見之 `BV14zyxzmEio` `state == -50`、未審核未公開本地實驗片、已被同日取代之換源前舊指紋版本與已嵌入成片之附屬子切片均待 B站正式公開後再行處理；過去已公開歸檔維持 append-only）；技術檢查與全片主觀觀看／聆聽分開記錄。歷史人工影片原檔不在本機，仍提供其[數據與平台連結](../data/human-led-history.csv)。
+GitHub 存檔公開不更改 B站排期（如處於預排定時待機之未來公開稿件 `12` 件 `state == -40`、未公開或僅自己可見之稿件如 `BV138yxz9E42` `state == -50` 與 11-23 轉為僅自己可見之 `BV14zyxzmEio` `state == -50`、未審核未公開本地實驗片、已被同日取代之換源前舊指紋版本與已嵌入成片之附屬子切片均待 B站正式公開後再行處理；過去已公開歸檔維持 append-only）；技術檢查與全片主觀觀看／聆聽分開記錄。歷史人工影片原檔不在本機，仍提供其[數據與平台連結](../data/human-led-history.csv)。
 
 [返回實驗室](../README.md)
