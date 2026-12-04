@@ -2,9 +2,9 @@
 
 **繁體中文** · [English](README_EN.md)
 
-2026-12-04 · **138** 個影片版本 · **12.88 GiB**（分布於 **21** 個主要公開 Release）
+2026-12-04 晚間 · **144** 個影片版本 · **15.08 GiB**（分布於 **22** 個主要公開 Release）
 
-全部 138 個遠端附件的大小及 SHA-256 均與索引一致；版本數不等於集數。保留每筆採樣日期與 B站歷史狀態，不把已過的排期時間當作公開證明。完整實驗交付不等於使用者全片驗收。
+全部 144 個遠端附件的大小及 SHA-256 均與索引一致；版本數不等於集數。保留每筆採樣日期與 B站歷史狀態，不把已過的排期時間當作公開證明。完整實驗交付不等於使用者全片驗收。
 
 [校驗清單](SHA256SUMS.txt) · [完整索引](manifest.json) · [本輪研究與限制](../docs/updates/2026-12-04.md)
 
@@ -148,7 +148,13 @@
 | [claude-skyline-dance-ref2va-20261202.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-catchup/claude-skyline-dance-ref2va-20261202.mp4) | 《Claude 天台夜景黑緊身衣卡點舞！》向日葵髮飾一鏡炫酷（Ref2VA 1080p 豎版母帶） | 已公開（`BV1Fr1xzgE4R`） | 18.80 |
 | [gemini-shalle-cos-20261203.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-catchup/gemini-shalle-cos-20261203.mp4) | 《Gemini 娘 Cos 藍色星原夏兒！》天馬騎士 × 聖誕星夜巡禮（9:16 60fps 豎版母帶） | 已公開（`BV1671wzBENc`） | 141.33 |
 | [grok-hallway-groove-ref2va-20261203.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-catchup/grok-hallway-groove-ref2va-20261203.mp4) | 《Grok 娘格紋襯衫牛仔短褲元氣律動！》居家玄關一鏡搖擺（Ref2VA 1080p 豎版母帶） | 已公開（`BV1nz1xzrEdy`） | 16.03 |
+| [danganronpa-x-ep01-ja-4k-20261204.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-evening/danganronpa-x-ep01-ja-4k-20261204.mp4) | 《彈丸論破X：絕望的大模型》EP01 最晚離開檔案室的人（上）（日配 4K 母帶） | 已公開（`BV1VtkmzmEL8`） | 1390.23 |
+| [danganronpa-x-ep01-zh-4k-20261204.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-evening/danganronpa-x-ep01-zh-4k-20261204.mp4) | 《彈丸論破X：絕望的大模型》EP01 最晚離開檔案室的人（上）（中配 4K 母帶） | 已公開（`BV1BEkmz9EHr`） | 646.11 |
+| [whalegirl-cantarella-cos-20261204.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-evening/whalegirl-cantarella-cos-20261204.mp4) | 《大肥魚 Cos 坎特蕾拉！》緋紅幽蓮 × 幻海垂簾變裝卡點（9:16 60fps 豎版母帶） | 已公開（`BV17vyizcEzw`） | 121.32 |
+| [danganronpa-x-ep01-highlight-ja-9x16-20261204.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-evening/danganronpa-x-ep01-highlight-ja-9x16-20261204.mp4) | 《彈丸論破X》學級裁判高光切片：大肥魚拍案論破！（日配 9:16 豎版母帶） | 已公開（`BV1MzkmzgEGM`） | 63.52 |
+| [qwen-yaeyao-shrine-dance-ref2va-20261204.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-evening/qwen-yaeyao-shrine-dance-ref2va-20261204.mp4) | 《千問娘紅白巫女服跳〈八重搖〉！》紫髮麻花辮一鏡神樂舞（Ref2VA 1080p 豎版母帶） | 已公開（`BV1Jk1xzzECE`） | 24.15 |
+| [gemini-42k-draw-result-20261204.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-evening/gemini-42k-draw-result-20261204.mp4) | 【開獎公示】42000 粉雙子娘專場季度超級大會員揭曉！一鏡到底去敏錄屏核驗 | 已公開（`BV1hXkWzVEgv`） | 12.42 |
 
-GitHub 存檔公開不更改 B站排期（如處於預排定時待機之未來公開稿件 `12` 件 `state == -40`、未公開或僅自己可見之稿件如 `BV138yxz9E42` `state == -50` 與 11-23 轉為僅自己可見之 `BV14zyxzmEio` `state == -50`、未審核未公開本地實驗片、已被同日取代之換源前舊指紋版本與已嵌入成片之附屬子切片均待 B站正式公開後再行處理；過去已公開歸檔維持 append-only）；技術檢查與全片主觀觀看／聆聽分開記錄。歷史人工影片原檔不在本機，仍提供其[數據與平台連結](../data/human-led-history.csv)。
+GitHub 存檔公開不更改 B站排期（如處於預排定時待機之未來公開稿件 `9` 件 `state == -40`、未公開或僅自己可見之稿件如 `BV138yxz9E42` `state == -50` 與 11-23 轉為僅自己可見之 `BV14zyxzmEio` `state == -50`、未審核未公開本地實驗片、已被同日取代之換源前舊指紋版本與已嵌入成片之附屬子切片均待 B站正式公開後再行處理；過去已公開歸檔維持 append-only）；技術檢查與全片主觀觀看／聆聽分開記錄。歷史人工影片原檔不在本機，仍提供其[數據與平台連結](../data/human-led-history.csv)。
 
 [返回實驗室](../README.md)

@@ -2,9 +2,9 @@
 
 [繁體中文](README.md) · **English**
 
-2026-12-04 · **138** video versions · **12.88 GiB** (across **21** primary public Releases)
+2026-12-04 Evening · **144** video versions · **15.08 GiB** (across **22** primary public Releases)
 
-All 138 remote sizes and SHA-256 digests match the manifest. Versions are not episode counts. Original sample dates and historical Bilibili states remain in the index; old scheduled times are not treated as proof of publication. Complete experimental exports are not claims of full user acceptance.
+All 144 remote sizes and SHA-256 digests match the manifest. Versions are not episode counts. Original sample dates and historical Bilibili states remain in the index; old scheduled times are not treated as proof of publication. Complete experimental exports are not claims of full user acceptance.
 
 [Checksums](SHA256SUMS.txt) · [Manifest](manifest.json) · [New research and limits](../docs/updates/2026-12-04_EN.md)
 
@@ -148,7 +148,13 @@ All 138 remote sizes and SHA-256 digests match the manifest. Versions are not ep
 | [claude-skyline-dance-ref2va-20261202.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-catchup/claude-skyline-dance-ref2va-20261202.mp4) | Claude Midnight Skyline Black Bodysuit Beat-Sync Dance! Ref2VA 1080p Vertical Master | published (`BV1Fr1xzgE4R`) | 18.80 |
 | [gemini-shalle-cos-20261203.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-catchup/gemini-shalle-cos-20261203.mp4) | Gemini-chan Cosplays Charle! Pegasus Knight × Starlit Christmas Gala Transition (9:16 60fps) | published (`BV1671wzBENc`) | 141.33 |
 | [grok-hallway-groove-ref2va-20261203.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-catchup/grok-hallway-groove-ref2va-20261203.mp4) | Grok-chan Plaid Shirt & Denim Shorts Entryway Groove! Ref2VA 1080p One-Take Master | published (`BV1nz1xzrEdy`) | 16.03 |
+| [danganronpa-x-ep01-ja-4k-20261204.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-evening/danganronpa-x-ep01-ja-4k-20261204.mp4) | Danganronpa X: Despair of Large Models EP01 Part A (Japanese Dub 4K Master) | published (`BV1VtkmzmEL8`) | 1390.23 |
+| [danganronpa-x-ep01-zh-4k-20261204.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-evening/danganronpa-x-ep01-zh-4k-20261204.mp4) | Danganronpa X: Despair of Large Models EP01 Part A (Chinese Dub 4K Master) | published (`BV1BEkmz9EHr`) | 646.11 |
+| [whalegirl-cantarella-cos-20261204.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-evening/whalegirl-cantarella-cos-20261204.mp4) | WhaleGirl Cosplays Cantarella! Crimson Lotus × Abyssal Veil Transition (9:16 60fps) | published (`BV17vyizcEzw`) | 121.32 |
+| [danganronpa-x-ep01-highlight-ja-9x16-20261204.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-evening/danganronpa-x-ep01-highlight-ja-9x16-20261204.mp4) | Danganronpa X Class Trial Highlight: WhaleGirl Counter-Argument! (JA Dub 9:16) | published (`BV1MzkmzgEGM`) | 63.52 |
+| [qwen-yaeyao-shrine-dance-ref2va-20261204.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-evening/qwen-yaeyao-shrine-dance-ref2va-20261204.mp4) | Qwen-chan in Miko Attire Dances 'Yae Groove'! One-Take Shrine Short (Ref2VA 1080p) | published (`BV1Jk1xzzECE`) | 24.15 |
+| [gemini-42k-draw-result-20261204.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-04-evening/gemini-42k-draw-result-20261204.mp4) | 42K Follower Milestone Draw Verification: Uncut Privacy-Masked Recording | published (`BV1hXkWzVEgv`) | 12.42 |
 
-GitHub archival publication does not change Bilibili schedules (`12` scheduled upcoming uploads at `state == -40`, non-public `state == -50` items such as `BV138yxz9E42` and Nov 23 owner-hidden `BV14zyxzmEio`, unreviewed/unreleased local projects, superseded pre-replace cuts, and embedded component subclips remain strictly excluded until verified `state == 0` on Bilibili; previously published Release assets remain append-only). Technical checks are distinct from full subjective viewing/listening. Historical human-led originals are not available locally; their [data and platform links](../data/human-led-history.csv) remain available.
+GitHub archival publication does not change Bilibili schedules (`9` scheduled upcoming uploads at `state == -40`, non-public `state == -50` items such as `BV138yxz9E42` and Nov 23 owner-hidden `BV14zyxzmEio`, unreviewed/unreleased local projects, superseded pre-replace cuts, and embedded component subclips remain strictly excluded until verified `state == 0` on Bilibili; previously published Release assets remain append-only). Technical checks are distinct from full subjective viewing/listening. Historical human-led originals are not available locally; their [data and platform links](../data/human-led-history.csv) remain available.
 
 [Back to the lab](../README_EN.md)
