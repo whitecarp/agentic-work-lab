@@ -2,11 +2,11 @@
 
 [繁體中文](README.md) · **English**
 
-2026-12-05 Evening · **149** video versions · **17.47 GiB** (across **23** primary public Releases)
+2026-12-06 Evening · **153** video versions · **19.04 GiB** (across **24** primary public Releases)
 
-All 149 remote sizes and SHA-256 digests match the manifest. Versions are not episode counts. Original sample dates and historical Bilibili states remain in the index; old scheduled times are not treated as proof of publication. Complete experimental exports are not claims of full user acceptance.
+All 153 remote sizes and SHA-256 digests match the manifest. Versions are not episode counts. Original sample dates and historical Bilibili states remain in the index; old scheduled times are not treated as proof of publication. Complete experimental exports are not claims of full user acceptance.
 
-[Checksums](SHA256SUMS.txt) · [Manifest](manifest.json) · [New research and limits](../docs/updates/2026-12-05_EN.md)
+[Checksums](SHA256SUMS.txt) · [Manifest](manifest.json) · [New research and limits](../docs/updates/2026-12-06_EN.md)
 
 | File | Work | Recorded Bilibili state | MiB |
 |---|---|---|---:|
@@ -159,6 +159,10 @@ All 149 remote sizes and SHA-256 digests match the manifest. Versions are not ep
 | [danganronpa-x-ep02-zh-4k-20261205.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-05-evening/danganronpa-x-ep02-zh-4k-20261205.mp4) | Danganronpa X: Despair of Large Models EP02 Part B (Chinese Dub 4K Master) | published (`BV1ZjkszdE1y`) | 1065.79 |
 | [grok-sparkle-cos-20261205.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-05-evening/grok-sparkle-cos-20261205.mp4) | Grok-chan Cosplays Sparkle! Fox Mask Raise × Spotlight Beat-Sync Kimono Transition (9:16 60fps) | published (`BV1EYyizaE2W`) | 68.78 |
 | [gemini-gokuraku-idol-dance-ref2va-20261205.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-05-evening/gemini-gokuraku-idol-dance-ref2va-20261205.mp4) | Gemini-chan in Blue-White Idol Outfit Dances 'Gokuraku Jodo'! One-Take Short (Ref2VA 1080p) | published (`BV1QZ1xztECg`) | 17.60 |
+| [glm-acheron-cos-20261206.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-06-evening/glm-acheron-cos-20261206.mp4) | GLM-chan Cosplays Acheron! Katana Draw × Purple Lightning Beat-Sync Transition (9:16 60fps) | published (`BV1wey6zEEfY`) | 76.72 |
+| [danganronpa-x-ep03-zh-4k-20261206.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-06-evening/danganronpa-x-ep03-zh-4k-20261206.mp4) | Danganronpa X: Despair of Large Models EP03 Part A (Chinese Dub 4K Master) | published (`BV13SCTzNE7T`) | 714.19 |
+| [danganronpa-x-ep03-ja-4k-20261206.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-06-evening/danganronpa-x-ep03-ja-4k-20261206.mp4) | Danganronpa X: Despair of Large Models EP03 Part A (Japanese Dub 4K Master) | published (`BV1DDCTzYEiU`) | 809.01 |
+| [kimi-daoma-colonnade-ref2va-20261206.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-06-evening/kimi-daoma-colonnade-ref2va-20261206.mp4) | Kimi-chan in Black Evening Gown Colonnade Turn Dance! One-Take Short (Ref2VA 1080p) | published (`BV1Sw14zREzF`) | 12.37 |
 
 GitHub archival publication does not change Bilibili schedules (`10` scheduled upcoming uploads at `state == -40`, non-public `state == -50` items such as `BV138yxz9E42` and Nov 23 owner-hidden `BV14zyxzmEio`, unreviewed/unreleased local projects, superseded pre-replace cuts, and embedded component subclips remain strictly excluded until verified `state == 0` on Bilibili; previously published Release assets remain append-only). Technical checks are distinct from full subjective viewing/listening. Historical human-led originals are not available locally; their [data and platform links](../data/human-led-history.csv) remain available.
 

@@ -2,11 +2,11 @@
 
 **繁體中文** · [English](README_EN.md)
 
-2026-12-05 晚間 · **149** 個影片版本 · **17.47 GiB**（分布於 **23** 個主要公開 Release）
+2026-12-06 晚間 · **153** 個影片版本 · **19.04 GiB**（分布於 **24** 個主要公開 Release）
 
-全部 149 個遠端附件的大小及 SHA-256 均與索引一致；版本數不等於集數。保留每筆採樣日期與 B站歷史狀態，不把已過的排期時間當作公開證明。完整實驗交付不等於使用者全片驗收。
+全部 153 個遠端附件的大小及 SHA-256 均與索引一致；版本數不等於集數。保留每筆採樣日期與 B站歷史狀態，不把已過的排期時間當作公開證明。完整實驗交付不等於使用者全片驗收。
 
-[校驗清單](SHA256SUMS.txt) · [完整索引](manifest.json) · [本輪研究與限制](../docs/updates/2026-12-05.md)
+[校驗清單](SHA256SUMS.txt) · [完整索引](manifest.json) · [本輪研究與限制](../docs/updates/2026-12-06.md)
 
 | 檔案 | 作品 | 已記錄的 B站狀態 | MiB |
 |---|---|---|---:|
@@ -159,6 +159,10 @@
 | [danganronpa-x-ep02-zh-4k-20261205.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-05-evening/danganronpa-x-ep02-zh-4k-20261205.mp4) | 《彈丸論破X：絕望的大模型》EP02 最晚離開檔案室的人（下）（中配 4K 24fps 母帶） | 已公開（`BV1ZjkszdE1y`） | 1065.79 |
 | [grok-sparkle-cos-20261205.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-05-evening/grok-sparkle-cos-20261205.mp4) | 《Grok 娘 Cos 崩鐵花火！》狐狸面具一舉，聚光燈卡點直切歡愉和服（9:16 60fps 豎版母帶） | 已公開（`BV1EYyizaE2W`） | 68.78 |
 | [gemini-gokuraku-idol-dance-ref2va-20261205.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-05-evening/gemini-gokuraku-idol-dance-ref2va-20261205.mp4) | 《Gemini 娘藍白偶像服大跳〈極樂淨土〉！》異色瞳全身踩點一鏡不剪（Ref2VA 1080p 豎版母帶） | 已公開（`BV1QZ1xztECg`） | 17.60 |
+| [glm-acheron-cos-20261206.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-06-evening/glm-acheron-cos-20261206.mp4) | 《GLM 娘 Cos 崩鐵黃泉！》拔刀卡點紫雷炸場，彼岸花雨直切巡海遊俠（9:16 60fps 豎版母帶） | 已公開（`BV1wey6zEEfY`） | 76.72 |
+| [danganronpa-x-ep03-zh-4k-20261206.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-06-evening/danganronpa-x-ep03-zh-4k-20261206.mp4) | 《彈丸論破X：絕望的大模型》EP03 請不要翻譯這句話（上）（中配 4K 24fps 母帶） | 已公開（`BV13SCTzNE7T`） | 714.19 |
+| [danganronpa-x-ep03-ja-4k-20261206.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-06-evening/danganronpa-x-ep03-ja-4k-20261206.mp4) | 《彈丸論破X：絕望的大模型》EP03 請不要翻譯這句話（上）（日配 4K 24fps 母帶） | 已公開（`BV1DDCTzYEiU`） | 809.01 |
+| [kimi-daoma-colonnade-ref2va-20261206.mp4](https://github.com/whitecarp/agentic-work-lab/releases/download/update-2026-12-06-evening/kimi-daoma-colonnade-ref2va-20261206.mp4) | 《Kimi 娘純黑長裙歐式石柱轉身〈刀馬刀馬〉！》銀髮淡藍瞳一鏡高冷殺瘋（Ref2VA 1080p 豎版母帶） | 已公開（`BV1Sw14zREzF`） | 12.37 |
 
 GitHub 存檔公開不更改 B站排期（如處於預排定時待機之未來公開稿件 `10` 件 `state == -40`、未公開或僅自己可見之稿件如 `BV138yxz9E42` `state == -50` 與 11-23 轉為僅自己可見之 `BV14zyxzmEio` `state == -50`、未審核未公開本地實驗片、已被同日取代之換源前舊指紋版本與已嵌入成片之附屬子切片均待 B站正式公開後再行處理；過去已公開歸檔維持 append-only）；技術檢查與全片主觀觀看／聆聽分開記錄。歷史人工影片原檔不在本機，仍提供其[數據與平台連結](../data/human-led-history.csv)。
 
