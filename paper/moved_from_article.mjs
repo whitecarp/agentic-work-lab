@@ -596,7 +596,7 @@ export function movedTables(manifest) {
     </tr>
     <tr>
       <td>42, 43</td>
-      <td>After a safety stop the wrapper holds back first publishes only; that a test post already begun makes no further press without the account owner's word is the operator's rule (no safety stop was recorded; Table I.15). It tracks the remaining steps of a go-ahead in a local file on the site's computer: if that file is lost the wrapper refuses, and it cannot distinguish accidental loss from deliberate removal.</td>
+      <td>After a safety stop the wrapper holds back first publishes only; that a test post already begun makes no further press without the account owner's word is the operator's rule. No safety stop was recorded; the YouTube warning during the shakedown met the stated trigger of protocol section 14, and the next test publish was recorded within 48 hours (Table I.15; Section 6.6 of the manuscript). The wrapper tracks the remaining steps of a go-ahead in a local file on the site's computer: if that file is lost the wrapper refuses, and it cannot distinguish accidental loss from deliberate removal.</td>
     </tr>
     <tr class="subhead">
       <td colspan="2">Construct validity: the tool's records and read-back</td>

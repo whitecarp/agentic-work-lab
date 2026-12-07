@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T17:21:45.023Z",
+  "generatedAt": "2026-12-07T22:11:26.717Z",
   "author": "HuaiCheng Sheng",
   "affiliation": "Agentic Work Lab, Hangzhou Chengxin Holding Group Co., Ltd., Hangzhou, Zhejiang, China",
   "orcid": "0009-0003-2900-6377",
@@ -9,14 +9,14 @@
     {
       "file": "manuscript.pdf",
       "role": "Main manuscript (single-column A4 print of the HTML page), built by build_publication_pdf.mjs; the page count for the journal is that of the LaTeX build of main.tex",
-      "bytes": 865437,
-      "sha256": "4f4bbf60dba4b9b15f0b6d77fcb3b49a7d6dde51f0931bb52b841b90573db481"
+      "bytes": 865517,
+      "sha256": "3c15456a52fe727b705d948dc2a4cd0e78c7e3c0a1398e2924d121d80f87f84a"
     },
     {
       "file": "supplementary_material.pdf",
       "role": "Online supplementary material (Appendices A–J; Appendix J holds Supplementary Tables S1–S11, Supplementary Figures S1–S3, Supplementary Algorithm S1 and the unabridged text of Sections 3 to 6, 7.2, 7.3 and 8)",
-      "bytes": 12070238,
-      "sha256": "666b7aa62a1851ba1d05d174db95c19839c823844534b263a5b37f529b9d1326"
+      "bytes": 12070386,
+      "sha256": "3d9a48d0e1f7cd1c40a84857f8ede9dff0c9f9c7a507a44481ff9c464deb09e2"
     },
     {
       "file": "graphical_abstract.pdf",
@@ -93,8 +93,8 @@
     {
       "file": "main.tex",
       "role": "LaTeX source generated from the same HTML as manuscript.pdf (sync_main_tex.mjs)",
-      "bytes": 124931,
-      "sha256": "cfd819c2333405bd387f5347203853a3a1cb6ff64b4918b1365a865df35421b4"
+      "bytes": 125011,
+      "sha256": "2ee284b75debb693475b8f6ce37ca7c475697b6413645921c30f5477d5ae8725"
     },
     {
       "file": "references.bib",
