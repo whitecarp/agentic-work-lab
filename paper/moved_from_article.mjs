@@ -563,7 +563,7 @@ export function movedTables(manifest) {
   </tbody>
 </table>`,
     S11: `<table class="sci-table">
-  <caption>Table S11: Limits of single instruments, kinds of fault and platforms in round two, by class of validity. This table is part of Section 7.3 of the manuscript, whose text names several of these limits where a bound or a tested claim depends on them. The first column gives the number of each limit in the sealed protocol's list (section 17; Table I.15); a dash marks a limit that is not in that list.</caption>
+  <caption>Table S11: Limits of single instruments, kinds of fault and platforms in round two, by class of validity. This table is part of Section 7.3 of the manuscript, whose text names several of these limits where a bound or a tested claim depends on them. The first column gives the number of each limit in the sealed protocol's list (section 17; Table I.15); a dash marks a limit that is not in that list. Each row gives its limits in shortened form; their full wording is in the sealed protocol (I.1).</caption>
   <thead>
     <tr>
       <th style="width:7%;">No.</th>
@@ -596,7 +596,7 @@ export function movedTables(manifest) {
     </tr>
     <tr>
       <td>42, 43</td>
-      <td>After a safety stop the wrapper holds back first publishes only. It tracks the remaining steps of a go-ahead in a local file on the site's computer: if that file is lost the wrapper refuses, and it cannot distinguish accidental loss from deliberate removal.</td>
+      <td>After a safety stop the wrapper holds back first publishes only; that a test post already begun makes no further press without the account owner's word is the operator's rule (no safety stop was recorded; Table I.15). It tracks the remaining steps of a go-ahead in a local file on the site's computer: if that file is lost the wrapper refuses, and it cannot distinguish accidental loss from deliberate removal.</td>
     </tr>
     <tr class="subhead">
       <td colspan="2">Construct validity: the tool's records and read-back</td>
@@ -611,22 +611,18 @@ export function movedTables(manifest) {
     </tr>
     <tr>
       <td>28, 51</td>
-      <td>The tool's export is the tool's own summary, and its chain cannot be recomputed from it. Whether an edit stayed on the same post rests on the tool's own read-back, and the export holds no post id, so a reader cannot check it.</td>
+      <td>The tool's export is the tool's own summary, and its chain cannot be recomputed from it. Whether an edit stayed on the same post rests on the tool's own read-back, which reads the post by the id that the tool stored when it published; the export holds no post id, so a reader cannot check it, and the person's look shows only that one post is there, whether it is public and whether the changed words are shown.</td>
     </tr>
     <tr>
       <td>34, 40</td>
       <td>The tool's check of the secret behind its pseudonyms cannot see the loss of every trace of an earlier secret, or another valid secret put in its place. Its read-back is not a pure read on a plan with chapters or widgets, which test posts do not have.</td>
     </tr>
     <tr>
-      <td>30, 38</td>
-      <td>Stage words reach the wrapper about a quarter of a second after the stage, sometimes later, and a fault &ldquo;just after the final press&rdquo; means one after the tool reported that the click had returned. The tools are new and were built with AI help, and stage times are good to about a quarter of a second.</td>
-    </tr>
-    <tr>
       <td>31</td>
       <td>Wrong-post deletion is checked among the study's own test posts only, leaving posts outside the study covered solely by the owner's own notice; 9 deletes lacked such a neighbouring test post whose subsequent state was verified and are unmeasured (Table 7 of the manuscript).</td>
     </tr>
     <tr class="subhead">
-      <td colspan="2">Internal validity: the injected faults and the operator</td>
+      <td colspan="2">Internal validity: the injected faults, the operator and the correction of the script</td>
     </tr>
     <tr>
       <td>48</td>
@@ -635,6 +631,10 @@ export function movedTables(manifest) {
     <tr>
       <td>7, 9</td>
       <td>The faults that end a process are built for Windows only and arrive somewhat later than the listed delay. The kinds of fault that end the browser at once can cost a sign-in and were to be dropped on a platform where that happened; none was dropped.</td>
+    </tr>
+    <tr>
+      <td>30, 38</td>
+      <td>Stage words reach the wrapper about a quarter of a second after the stage, sometimes later, and a fault &ldquo;just after the final press&rdquo; means one after the tool reported that the click had returned. The tools are new and were built with AI help, and stage times are good to about a quarter of a second.</td>
     </tr>
     <tr>
       <td>13, 52</td>
@@ -654,14 +654,18 @@ export function movedTables(manifest) {
     </tr>
     <tr>
       <td>&mdash;</td>
-      <td>No two commands of the tool were started at the same moment, because the gate admits one run at a time, so the tool's own lock was not tried in the field and rests on offline tests only; and no run on a wrong account was planned.</td>
+      <td>The frozen output prints 4 upload commands for each of the four Bilibili attempts, because the frozen script also counted the three read-backs, whose status reads are filed by the tool under the same action word; the corrected output excludes status reads and prints 1 for each attempt (Table I.3). This is the one point of the correction that moves a number towards what the protocol expects; it rests on an operation word recorded by the tool with each call, and the owner's look found each of the four posts once.</td>
     </tr>
     <tr class="subhead">
-      <td colspan="2">External validity: deletes on Douyin</td>
+      <td colspan="2">External validity: what was not run</td>
     </tr>
     <tr>
       <td>11, 12</td>
-      <td>The delete route that was extended for private Douyin posts is not in the study version, so no delete with its right code was issued on Douyin, and the try with another post's code that was planned there was not reached.</td>
+      <td>The delete route that was extended for private Douyin posts is not in the study version, which refuses a private Douyin delete outright; the tests of that route had run on made-up pages only. No delete with its right code was therefore issued on Douyin. The owner's look that settled this saw public works, and no private work stood on the page that day, so what a private card does there is inferred. The try with another post's code that was planned on Douyin was not reached.</td>
+    </tr>
+    <tr>
+      <td>&mdash;</td>
+      <td>No two commands of the tool were started at the same moment, because the gate admits one run at a time, so the tool's own lock was not tried in the field and rests on offline tests only; and no run on a wrong account was planned.</td>
     </tr>
     <tr class="subhead">
       <td colspan="2">Conclusion validity: the analysis script and its outputs</td>
@@ -669,10 +673,6 @@ export function movedTables(manifest) {
     <tr>
       <td>49</td>
       <td>The two computed policies assume that every resend after a post would have made a second post.</td>
-    </tr>
-    <tr>
-      <td>&mdash;</td>
-      <td>The frozen output prints 4 upload commands for each of the four Bilibili attempts, because the frozen script also counted the three read-backs, whose status reads are filed by the tool under the same action word; the corrected output excludes status reads and prints 1 for each attempt (Table I.3). This is the one point of the correction that moves a number towards what the protocol expects; it rests on an operation word recorded by the tool with each call, and the owner's look found each of the four posts once.</td>
     </tr>
     <tr>
       <td>&mdash;</td>
