@@ -7,13 +7,13 @@ from pathlib import Path
 
 P = Path('paper')
 TEXT = ('.tex', '.bib', '.md', '.svg')
-overleaf = ['main.tex', 'references.bib'] + [f'figures/fig{i}.pdf' for i in range(1, 6)]
+overleaf = ['main.tex', 'references.bib'] + [f'figures/fig{i}.pdf' for i in range(1, 3)]
 complete = overleaf + [
     'manuscript.pdf', 'supplementary_material.pdf',
     'graphical_abstract.pdf', 'graphical_abstract.svg',
     'highlights.pdf', 'highlights.md',
     'declarations_and_credit.pdf', 'declarations_and_credit.md',
-    'cover_letters_3_journals.pdf', 'cover_letters_3_journals.md',
+    'cover_letter_IST.pdf', 'cover_letter_IST.md',
 ]
 for name, files in [('SCI_Submission_Overleaf_Package.zip', overleaf),
                     ('SCI_Submission_Complete_Package.zip', complete)]:

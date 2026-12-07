@@ -2,8 +2,8 @@
 // so that the LaTeX source and manuscript.pdf carry the same text, tables, figures and citations.
 //   node paper/build_publication_pdf.mjs   # writes manuscript_print.html, manuscript.pdf, figures/figN.pdf
 //   node paper/sync_main_tex.mjs           # writes main.tex from the same HTML
-// Equations, algorithms, invariants and Proposition 1 come from hand-written LaTeX in tex_blocks/.
-// Tables 12 to 16 (round two) come from round2_tables/, where round2_tables.mjs writes each of them as LaTeX
+// Algorithms, invariants and Proposition 1 come from hand-written LaTeX in tex_blocks/.
+// Tables 6 to 8 (round two) come from round2_tables/, where round2_tables.mjs writes each of them as LaTeX
 // and as HTML from the same frozen outputs; their LaTeX is taken as it is and not converted from the HTML.
 // The script stops with an error if it meets a citation that has no entry in references.bib.
 import fs from 'node:fs';
@@ -19,16 +19,14 @@ const bibKeys = new Set([...bib.matchAll(/^@\w+\{([^,]+),/gm)].map(m => m[1]));
 
 // ---------- citations: (first surname, year) -> BibTeX key ----------
 const citeMap = {
-  adams2016: 'Adams2016', amershi2019: 'Amershi2019', bainbridge1983: 'Bainbridge1983', bass2015: 'Bass2015', berente2021: 'Berente2021',
-  bianchi2022: 'Bianchi2022', conforto2016: 'Conforto2016', cooper1990: 'Cooper1990', flyvbjerg2006: 'Flyvbjerg2006', 'garcia-molina1987': 'GarciaMolina1987',
-  gray1992: 'gray1992transaction', gregor2013: 'Gregor2013', helland2012: 'Helland2012', hevner2004: 'Hevner2004', holzmann2022: 'Holzmann2022',
-  hong2024: 'Hong2023MetaGPT', humble2010: 'Humble2010', kerzner2022: 'Kerzner2022', kleppmann2017: 'Kleppmann2017', leite2019: 'Leite2019',
-  muller2024: 'Muller2024', parasuraman2000: 'Parasuraman2000', peffers2007: 'Peffers2007', pmi2021: 'PMI2021', qian2024: 'Qian2024ChatDev',
-  raisch2021: 'Raisch2021', runeson2009: 'Runeson2009', saltzer1984: 'Saltzer1984', schneider1990: 'Schneider1990', sein2011: 'Sein2011',
-  shahin2017: 'Shahin2017', shinn2023: 'Shinn2023Reflexion', shneiderman2020: 'Shneiderman2020', too2014: 'Too2014', venable2016: 'Venable2016',
-  wang2024: 'Wang2024Agent', whyte2016: 'Whyte2016', wieringa2014: 'Wieringa2014', wieringa2015: 'Wieringa2015', wu2024: 'Wu2023AutoGen', yao2023: 'Yao2023ReAct',
-  bakhshi2026: 'Bakhshi2026', dacre2026: 'Dacre2026', getiryaman2025: 'GetirYaman2025', khoee2026: 'Khoee2026', liu2025: 'Liu2025',
-  liu2026: 'Liu2026', mcgrath2025: 'McGrath2025', papadonikolaki2026: 'Papadonikolaki2026', shin2026: 'Shin2026'
+  adams2016: 'Adams2016', amershi2019: 'Amershi2019', bainbridge1983: 'Bainbridge1983', bass2015: 'Bass2015', cooper1990: 'Cooper1990',
+  flyvbjerg2006: 'Flyvbjerg2006', 'garcia-molina1987': 'GarciaMolina1987', gray1992: 'gray1992transaction', gregor2013: 'Gregor2013',
+  helland2012: 'Helland2012', hevner2004: 'Hevner2004', hong2024: 'Hong2023MetaGPT', humble2010: 'Humble2010', kleppmann2017: 'Kleppmann2017',
+  leite2019: 'Leite2019', parasuraman2000: 'Parasuraman2000', peffers2007: 'Peffers2007', qian2024: 'Qian2024ChatDev', runeson2009: 'Runeson2009',
+  saltzer1984: 'Saltzer1984', schneider1990: 'Schneider1990', sein2011: 'Sein2011', shahin2017: 'Shahin2017', shinn2023: 'Shinn2023Reflexion',
+  shneiderman2020: 'Shneiderman2020', too2014: 'Too2014', venable2016: 'Venable2016', wang2024: 'Wang2024Agent', whyte2016: 'Whyte2016',
+  wieringa2014: 'Wieringa2014', wieringa2015: 'Wieringa2015', wu2024: 'Wu2023AutoGen', yao2023: 'Yao2023ReAct', bakhshi2026: 'Bakhshi2026',
+  getiryaman2025: 'GetirYaman2025', khoee2026: 'Khoee2026', liu2025: 'Liu2025', liu2026: 'Liu2026'
 };
 const cited = new Set();
 const keyFor = (names, year) => {
@@ -182,7 +180,7 @@ function generatedTable(el, n) {
 
 // ---------- assemble ----------
 const body = html.slice(html.indexOf('<body>') + 6, html.indexOf('</body>'));
-let tableNo = 0, figNo = 0;
+let tableNo = 0, figNo = 0, endMatter = false;
 const out = [];
 for (const el of children(body)) {
   const cls = attr(el.attrs, 'class');
@@ -192,19 +190,22 @@ for (const el of children(body)) {
     const p = el.inner.match(/<p[^>]*>([\s\S]*?)<\/p>/)[1];
     const parts = p.split(/<br\s*\/?>/).map(x => inline(x));
     const kw = inline(el.inner.match(/<div class="keywords">([\s\S]*?)<\/div>/)[1].replace(/<strong>Keywords:<\/strong>\s*/, ''));
-    out.push('\\begin{abstract}', '\\noindent', parts.join(' \\\\\n'), '', '\\vspace{0.5em}', '\\noindent', `\\textbf{Keywords:} ${kw}`, '\\end{abstract}', '', '\\newpage');
+    out.push('\\begin{abstract}', '\\noindent', parts.join(' \\\\\n'), '', '\\vspace{0.5em}', '\\noindent', `\\textbf{Keywords:} ${kw}`, '\\end{abstract}');
     continue;
   }
   if (cls === 'highlights-box') {
     const items = [...el.inner.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(m => `    \\item ${inline(m[1])}`);
-    out.push('\\section*{Highlights}', '\\begin{itemize}[leftmargin=1.5em]', ...items, '\\end{itemize}', '', '\\newpage');
+    out.push('\\section*{Highlights}', '\\begin{itemize}[leftmargin=1.5em]', ...items, '\\end{itemize}');
     continue;
   }
   if (el.tag === 'h2') {
     const title = el.inner.trim();
     if (title === 'References') continue;
     const m = title.match(/^(\d+)\.\s+(.*)$/);
-    out.push('', m ? `\\section{${inline(m[2])}}\n\\label{sec:${m[1]}}` : `\\section*{${inline(title)}}`);
+    // The statements after the last numbered section are set like the reference list: footnote-size type, single line spacing.
+    if (!m && !endMatter) { endMatter = true; out.push('', '\\begingroup\\footnotesize\\setstretch{1.0}'); }
+    if (m && endMatter) throw new Error('A numbered section follows the statements: ' + title);
+    out.push('', m ? `\\section{${inline(m[2])}}\n\\label{sec:${m[1]}}` : `\\subsection*{${inline(title)}}`);
     continue;
   }
   if (el.tag === 'h3') {
@@ -241,6 +242,8 @@ const preamble = String.raw`\documentclass[11pt,a4paper]{article}
 % or edit this file and make the same change in build_publication_pdf.mjs.
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+% Times for the running text and the mathematics, at the same 11 pt size and one-and-a-half line spacing as before.
+\usepackage{mathptmx}
 \usepackage{geometry}
 \geometry{margin=1in}
 \usepackage{amsmath,amssymb,amsfonts,amsthm}
@@ -257,6 +260,28 @@ const preamble = String.raw`\documentclass[11pt,a4paper]{article}
 \usepackage{setspace}
 \onehalfspacing
 \setlength{\emergencystretch}{2em}
+% Compact lists, floats and reference list (the size and the line spacing of the running text are unchanged).
+\setlist{itemsep=0pt,parsep=0pt,topsep=3pt,partopsep=0pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+% A table or figure shares its page with text; it does not get a page of its own that is mostly empty.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\captionsetup{font=small,skip=4pt}
+% The statements after the conclusion and the reference list are set in footnote-size type with single line spacing.
+\renewcommand{\bibfont}{\footnotesize\setstretch{1.0}}
+\setlength{\bibsep}{2pt plus 0.3ex}
+% Less white space above and below a heading (the heading fonts are those of the article class).
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.0ex \@plus -.6ex \@minus -.2ex}{0.9ex \@plus .2ex}{\normalfont\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.6ex \@plus -.5ex \@minus -.2ex}{0.5ex \@plus .2ex}{\normalfont\large\bfseries}}
+\makeatother
 
 \hypersetup{
     colorlinks=true,
@@ -283,6 +308,6 @@ const preamble = String.raw`\documentclass[11pt,a4paper]{article}
 
 \maketitle
 `;
-const tex = preamble + '\n' + out.join('\n').replace(/\n{3,}/g, '\n\n') + '\n\n\\bibliographystyle{apalike}\n\\bibliography{references}\n\n\\end{document}\n';
+const tex = preamble + '\n' + out.join('\n').replace(/\n{3,}/g, '\n\n') + (endMatter ? '\n\n\\par\\endgroup' : '') + '\n\n\\bibliographystyle{apalike}\n\\bibliography{references}\n\n\\end{document}\n';
 fs.writeFileSync(path.join(here, 'main.tex'), tex);
 console.log(`main.tex written: ${tableNo} tables, ${figNo} figures, ${cited.size} cited references (references.bib has ${bibKeys.size}).`);

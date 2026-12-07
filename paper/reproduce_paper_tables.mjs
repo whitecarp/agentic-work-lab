@@ -1,7 +1,12 @@
-// Recomputes the figures in Tables 3, 4, 6, 7, 9 and 10, the heartbeat timings and the Lab test
-// record from fixed inputs, and compares them with paper/paper_metrics_summary.json as it is in this
-// checkout (the working file, which is the committed one only when the checkout is clean).
-// Table 8 and the earlier rows of Table 5 quote the cited records; they are not recomputed here.
+// Recomputes the figures in Tables 2 to 5 of the manuscript and in Supplementary Tables S4 and S5, the
+// heartbeat timings and the Lab test record from fixed inputs, and compares them with
+// paper/paper_metrics_summary.json as it is in this checkout (the working file, which is the committed one
+// only when the checkout is clean).
+// Supplementary Table S3 and the earlier rows of Supplementary Table S2 quote the cited records; they are
+// not recomputed here.
+// The keys of the summary and the names in this script keep the numbers that these tables had when the
+// summary was first written: table3 is now Table 2, table4 Table 3, table6 Table 4, table7 Table 5, table9
+// Supplementary Table S4 and table10 Supplementary Table S5. The summary file itself is unchanged.
 //
 // Run from anywhere:
 //   node paper/reproduce_paper_tables.mjs            prints the figures, then MATCH or MISMATCH
@@ -37,7 +42,7 @@ const pct = (a, b) => r2(a / b * 100);
 const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 const physicalLines = t => (t.length ? t.split('\n').length - (t.endsWith('\n') ? 1 : 0) : 0); // as `wc -l` counts them
 
-// ---------- Table 3: operational journal, tabulated by the evidence each record carries ----------
+// ---------- Table 2 (key table3): operational journal, tabulated by the evidence each record carries ----------
 const opsFile = readJson('data/operations-events.json');
 const ops = opsFile.records;
 const classNames = ['explicit_zero_write', 'zero_platform_calls', 'platform_call_without_write_field', 'platform_write', 'no_call_or_write_field'];
@@ -84,7 +89,7 @@ const table3 = {
 const run = readJson('data/scheduled-run-evidence.json');
 const heartbeat = { trigger: run.trigger, status: run.status, planned_at: run.planned_at, trigger_delay_ms: run.trigger_delay_ms, duration_ms: run.duration_ms, task_errors: run.task_errors.length, manual_test_triggered: run.manual_test_triggered, duplicate_run_started: run.duplicate_run_started, work_items: run.work_completed.length };
 
-// ---------- Tables 6 and 7: the 3 November release record ----------
+// ---------- Tables 4 and 5 (keys table6 and table7): the 3 November release record ----------
 const upd = readJson('data/production-update-2026-11-03.json');
 const ig = upd.instagram_timing_seconds;
 const pre = +(ig.source_plan_checks_outside_publish + ig.rehearsal_outside_publish + ig.auth_preflight_outside_publish).toFixed(3);
@@ -98,7 +103,7 @@ const table7 = {
 const film = upd.new_media[0];
 const table6 = { file: film.file, bytes: film.bytes, sha256: film.sha256, duration_seconds: film.duration_seconds, platforms: upd.film_platforms, bilibili_state_at_snapshot: film.bilibili_state_at_snapshot, state_verified_at: film.state_verified_at, local_read_discrepancy_resolved: film.validation.historical_local_read_discrepancy_resolved };
 
-// ---------- Table 9: media manifest ----------
+// ---------- Supplementary Table S4 (key table9): media manifest ----------
 const man = readJson('media/manifest.json');
 const sums = new Map(lab.read('media/SHA256SUMS.txt').trim().split(/\r?\n/).map(l => { const [h, f] = l.trim().split(/\s+\*?/); return [f.replace(/^\*/, ''), h]; }));
 const bytes = sum(man.items.map(i => i.bytes));
@@ -112,7 +117,7 @@ const table9 = {
   github_verified_at: man.github_verified_at
 };
 
-// ---------- Table 10: channel snapshot (descriptive only) ----------
+// ---------- Supplementary Table S5 (key table10): channel snapshot (descriptive only) ----------
 const snap = readJson('data/creator-video-snapshot.json');
 const metrics = ['views', 'likes', 'comments', 'favorites', 'coins', 'shares', 'danmaku'];
 const describe = rows => Object.fromEntries(metrics.map(m => { const a = rows.map(r => r[m]); return [m, { mean: r2(mean(a)), sd: r2(sd(a)), median: quantile(a, 0.5), q1: quantile(a, 0.25), q3: quantile(a, 0.75), min: Math.min(...a), max: Math.max(...a), sum: sum(a) }]; }));
@@ -136,7 +141,7 @@ const table10 = {
   day_one: { gpt_ep03_24h: readJson('data/episode03-24h-2026-10-28.json').metrics, whale_ep02_24h: readJson('data/whale-log02-24h-2026-10-29.json').metrics }
 };
 
-// ---------- Table 4: code and test volume of publishops-crosscast at a pinned commit ----------
+// ---------- Table 3 (key table4): code and test volume of publishops-crosscast at a pinned commit ----------
 // Test groups are assigned by filename, first matching rule wins; a file may exercise several concerns.
 const groupRules = [
   ['deletion_and_absence_readback', /^tests\/test_(work_delete|deletion)/],

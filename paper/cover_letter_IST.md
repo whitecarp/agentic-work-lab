@@ -1,0 +1,26 @@
+**Date:** December 2026
+**To:** The Editors-in-Chief, Information and Software Technology
+**Subject:** Submission of an original research article — "Governing Human–AI Collaborative Project Workflows in Multi-Platform Digital Delivery: A Design Science Study of Auditable Handoffs and Idempotent Release Operations"
+
+Dear Editor,
+
+Please consider the enclosed manuscript, "Governing Human–AI Collaborative Project Workflows in Multi-Platform Digital Delivery: A Design Science Study of Auditable Handoffs and Idempotent Release Operations", for publication in *Information and Software Technology*.
+
+Tool-using LLM agents increasingly perform release actions on external systems that can neither undo nor de-duplicate them. The web submission flows of consumer publishing platforms accept no idempotency key, so an agent that retries an unconfirmed submission can publish twice. This design science study builds and evaluates client-side controls for such non-idempotent actions, implemented in two open-source artifacts, Agentic Work Lab and PublishOps CrossCast: a write-ahead receipt that is saved as UNKNOWN before the single final press, after which a later run presses again only if the platform still shows an unsubmitted draft; a deterministic admission gate that returns a decision and never an action; release commands bound to the SHA-256 digests of the reviewed plan and media; and read-back from the platform with escalation to a person. Proposition 1 states the assumptions under which automated re-submission cannot occur.
+
+The evaluation has two rounds, which the manuscript reports side by side and never adds together. Round one rests on the records of nine days (26 October–3 November 2026) in one laboratory and on offline tests. A 69-record operational journal records one platform write and no replayed upload; when Douyin's programmatic read-back timed out after the single final press, the receipt stayed UNKNOWN, nothing was re-submitted, and the owner confirmed the work by phone. The release software evaluated in round one (PublishOps CrossCast, commit 75b7abc) carries 2,737 offline test functions.
+
+Round two is a field study on real accounts under a protocol that was sealed before its first run by a dated public commit, a tag and a seal record (pre-registered in that sense, not in a third-party registry), with planned faults on private test posts, an analysis script frozen before the counted runs and the account owner's own look at the platform as ground truth; its counted phase covers eleven days at one site (19–29 November 2026). None of the nine pre-registered claims was refuted: 0 duplicate posts followed a fault around the final press in 24 counted runs (one-sided 95% upper bound 11.8%), where on Douyin 10 of the 12 runs ended with nothing posted, and 0 of 42 repeat tries pressed again (6.9%; a press on a draft that the platform still shows is the stated exception and is not counted as pressing again).
+
+The manuscript keeps two further results apart from the tested claims and reports them as plainly. The frozen analysis script prints the verdict “observed failures”. That verdict rests on one integrity count, which the protocol names as the test of no claim: one command that left no code stamp (by captured output that is not published, a rejected argument). One post-close correction of the script, provided for by the protocol, changed no claim, no bound and not that verdict word. And a capability checklist fixed beforehand confirms four of its nineteen rows; ten of the other fifteen required a confirmed try at a second site, which was planned and did not start, so no data from it exists. The manuscript narrows each claim to the confirmed rows and keeps offline tests as the only support elsewhere.
+
+For readers of Information and Software Technology, the contribution is a software and release engineering one: a reusable client-side pattern for at-most-once actions against endpoints without idempotency keys, stated with its assumptions and mapped to code and tests; a way to evaluate agent tooling in the field with claims, refuting observations, planned faults and the analysis script fixed in advance; and a reproducible evidence package. Threats are reported by construct, internal, external and conclusion validity.
+
+The study remains a single-case design science evaluation at one site. The bounds of round two describe the scenarios that were run, not a rate for everyday use; they are wide and assume independent runs. The manuscript keeps human-led and AI-assisted cohorts apart rather than comparing them causally, and the code, the data, the sealed protocol, the frozen and the corrected analysis script and their outputs are public.
+
+The manuscript (8 tables, 2 figures, 2 algorithms, 38 references) has a structured abstract and is accompanied by highlights and by online supplementary material, which holds the detailed tables and the unabridged text of the sections that the manuscript condenses. It is original, has not been published previously, and is not under consideration elsewhere.
+
+Sincerely,
+HuaiCheng Sheng
+Agentic Work Lab, Hangzhou Chengxin Holding Group Co., Ltd., Hangzhou, Zhejiang, China
+E-mail: ZackSheng@gmail.com | ORCID: 0009-0003-2900-6377

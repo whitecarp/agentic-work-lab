@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-02T20:28:49.008Z",
+  "generatedAt": "2026-12-07T05:27:33.249Z",
   "author": "HuaiCheng Sheng",
   "affiliation": "Agentic Work Lab, Hangzhou Chengxin Holding Group Co., Ltd., Hangzhou, Zhejiang, China",
   "orcid": "0009-0003-2900-6377",
   "email": "ZackSheng@gmail.com",
-  "totalDeliverablesVerified": 20,
+  "totalDeliverablesVerified": 19,
   "deliverables": [
     {
       "file": "manuscript.pdf",
-      "role": "Main manuscript (36 pages, single-column A4), built by build_publication_pdf.mjs",
-      "bytes": 1739501,
-      "sha256": "fb38dacf8636ad12ab9fe31168be71f1696ab2a850ca1ec5838492b5e9ed4191"
+      "role": "Main manuscript (single-column A4 print of the HTML page), built by build_publication_pdf.mjs; the page count for the journal is that of the LaTeX build of main.tex",
+      "bytes": 859325,
+      "sha256": "16b545c8a607eaf46580c67d3302e13968dad42fb9cbcdfd98abc42f0cf7fd02"
     },
     {
       "file": "supplementary_material.pdf",
-      "role": "Online supplementary material (157 pages, Appendices A–I)",
-      "bytes": 12923960,
-      "sha256": "d9ff9a13817bf34a120aae5edaae6a0b3bf9fa31d79d142ef4ad4e98f01ecac1"
+      "role": "Online supplementary material (Appendices A–J; Appendix J holds Supplementary Tables S1–S11, Supplementary Figures S1–S3, Supplementary Algorithm S1 and the unabridged text of the condensed sections)",
+      "bytes": 12024507,
+      "sha256": "fde185757a9e7a7990ca6d019dc943c25855d18e29db86617a0b9fabdc6f2626"
     },
     {
       "file": "graphical_abstract.pdf",
@@ -33,36 +33,48 @@
     {
       "file": "highlights.pdf",
       "role": "Highlights (five bullets, each at most 85 characters)",
-      "bytes": 72340,
-      "sha256": "5b5bb27a34df28c1e61b9ffb8ab2e75e2786fb9ec876f9b6401d4e399398247d"
+      "bytes": 36653,
+      "sha256": "8bc4936bcf370eed4245909b62499318386099118f8b75bc840c31aa8b410408"
     },
     {
       "file": "highlights.md",
       "role": "Elsevier Research Highlights Markdown Source",
-      "bytes": 1296,
-      "sha256": "883ac61cbdba2c3440067911161a1c783c32aa99911d4a5fd26e9612c34de0c2"
+      "bytes": 1314,
+      "sha256": "ededc06eaa9720bb3f1f601a1c03f7588f630c323ff895be319f100df6fad1df"
     },
     {
       "file": "declarations_and_credit.pdf",
       "role": "CRediT Author Statement, Competing Interest, Funding & Code Metadata Table (C1–C9)",
-      "bytes": 192096,
-      "sha256": "be49bfa3b63cf00518f03c7ed13d8756afa977445a3f36be7f91dd4ac4b058b6"
+      "bytes": 115709,
+      "sha256": "9dbafe582797ec12aadfa5f7e57b09ff7638d8a08b01d974e3522009d87fa982"
     },
     {
       "file": "declarations_and_credit.md",
       "role": "Declarations & CRediT Source",
-      "bytes": 13060,
-      "sha256": "993ec20c198560e040fe0dd81fb3080b25d93ae5d208195d863df626debb5304"
+      "bytes": 11003,
+      "sha256": "2cb53363962a8cb795c05822c36fb74dd0ddb1dec4cda2c83837abebb229a5a4"
+    },
+    {
+      "file": "cover_letter_IST.pdf",
+      "role": "Cover letter for Information and Software Technology",
+      "bytes": 47111,
+      "sha256": "3b5639f0f2679ec889487d14e5f7e3a1812cc1191ee05f43499c26e4531c92e9"
+    },
+    {
+      "file": "cover_letter_IST.md",
+      "role": "Cover letter for Information and Software Technology, Markdown source",
+      "bytes": 5258,
+      "sha256": "39fc4472959a45e20e2103210ef1e51f7ed8468c58f491f75d7761f3ef3fb7b5"
     },
     {
       "file": "cover_letter.pdf",
-      "role": "Journal-neutral cover letter",
+      "role": "Journal-neutral cover letter (round one only; out of date, kept unchanged)",
       "bytes": 82017,
       "sha256": "14858596bffd163840d46e480dcb1fdd395b6286ebed0946aa70d8f027c14048"
     },
     {
       "file": "cover_letters_3_journals.pdf",
-      "role": "Cover letters for JSS, IEEE TEM and IJPM",
+      "role": "Cover letters written for three earlier target journals (out of date, kept unchanged)",
       "bytes": 114556,
       "sha256": "2f8a19e5d53be9d75d9d2f5e173ab2961c4cdf6bd070cd464aeaee2153086af1"
     },
@@ -81,44 +93,26 @@
     {
       "file": "main.tex",
       "role": "LaTeX source generated from the same HTML as manuscript.pdf (sync_main_tex.mjs)",
-      "bytes": 215139,
-      "sha256": "747eab990223309d462bfebc865c89f4621543fe4eaaa8fe901b4ab8e4f6314d"
+      "bytes": 123018,
+      "sha256": "aef270e29e29bf1e41aafab4eac0a37d510932c4e547d9fb2fe1177e3d5b3f2f"
     },
     {
       "file": "references.bib",
-      "role": "BibTeX references (50 entries, all cited; DOIs checked against Crossref)",
-      "bytes": 17554,
-      "sha256": "149d2a4cfd88a531c1f166bde854a0393890914d8fa1bcfcfaae599246ad1154"
+      "role": "BibTeX references (38 entries, all cited; DOIs checked against Crossref)",
+      "bytes": 13443,
+      "sha256": "8d01783b9adf2be44aba7d24b109f83c84e4a308b909f1c842e7189bd7f16aff"
     },
     {
       "file": "figures/fig1.pdf",
       "role": "Figure 1 for main.tex (exported from the manuscript SVG)",
-      "bytes": 70877,
-      "sha256": "92299ed7851128a8f35a8417f339c9248ea0c4ded6ea6e24b887e804374b8cea"
+      "bytes": 41684,
+      "sha256": "63c2d895e6e7c10b2fa9b3729acef15cfbd0e2fb1ab957cae302a4dc6a26a6d5"
     },
     {
       "file": "figures/fig2.pdf",
       "role": "Figure 2 for main.tex",
-      "bytes": 63203,
-      "sha256": "0fdf3128db8c6201015b937507ff108cadcf180c460da010944fb6877a2ec324"
-    },
-    {
-      "file": "figures/fig3.pdf",
-      "role": "Figure 3 for main.tex",
-      "bytes": 64221,
-      "sha256": "89d2e0afcb07c633cd2e491e356efd1cefa7aca6e653fb3d3e577b41b5aab4c8"
-    },
-    {
-      "file": "figures/fig4.pdf",
-      "role": "Figure 4 for main.tex",
-      "bytes": 57489,
-      "sha256": "848f2ee9d889c5204a7bef783ec6f8b3523556796fd286d0df832077492af64b"
-    },
-    {
-      "file": "figures/fig5.pdf",
-      "role": "Figure 5 for main.tex",
-      "bytes": 51367,
-      "sha256": "5db4b108287f2a3006329475c172a9959abc706b9d8365a41ec29c7ea844024a"
+      "bytes": 36902,
+      "sha256": "3e1b38da8d79c29b3317d715ffa8651419d7fe390e3beb7026d4735b8463d97d"
     },
     {
       "file": "paper_metrics_summary.json",

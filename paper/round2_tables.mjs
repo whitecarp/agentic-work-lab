@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// round2_tables.mjs: the round-two tables of the manuscript (Tables 12 to 16) and of the supplementary
-// material (Tables I.1 to I.14 of its Appendix I).
+// round2_tables.mjs: the round-two tables of the manuscript (Tables 6 to 8) and of the supplementary
+// material (Tables I.1 to I.14 of its Appendix I, and Tables S7 to S9 of its Appendix J).
 //
-// Tables 12 to 16 read the two frozen outputs of the round-two analysis script and the second site's
+// Tables 6 to 8 and Tables S7 to S9 read the two frozen outputs of the round-two analysis script and the second site's
 // unsent list, as they are committed in this repository under data/round2/, and, for the one count that
-// the correction of 2 December 2026 changed (a row of Table 13 with its note, and a row of Table 16), the
+// the correction of 2 December 2026 changed (a row of Table 6 with its note, and a row of Table S9), the
 // corrected output under data/round2-correction-1/. The
 // supplement's tables read the same two outputs and, for the identities of Table I.1 and the rows of
 // Table I.3 that are marked exploratory, more committed files: the owner's journal (its two seal records
@@ -41,16 +41,22 @@
 // A supplement table is written once, as round2_supNN.html, which build_supplementary_pdf.mjs puts into
 // the supplementary material; the supplement has no LaTeX form.
 //
+// The manuscript's Table 8 prints the capability checklist with the deciding status of each of its rows.
+// The same rows with the status over counted runs only and the note on each row are Table S8 of the
+// supplement's Appendix J (round2_s08.html, HTML only), written here from the same description, so that
+// the two cannot disagree. The planned runs of the round and what became of them are Table S7 of the same
+// appendix (round2_s07.html), and its integrity and process figures are Table S9 (round2_s09.html).
+//
 //   node paper/round2_tables.mjs            prints what it would write, and writes nothing
-//   node paper/round2_tables.mjs --write    writes the files (ten for the manuscript, one for each
-//                                           supplement table)
+//   node paper/round2_tables.mjs --write    writes the files (six for the manuscript, one for each
+//                                           supplement table, Tables S7 to S9 included)
 //   node paper/round2_tables.mjs --check    writes nothing: one line per file, then a last line with the
 //                                           number of discrepancies; exit code 1 if there is any
 // Any other option stops the script before it reads or writes anything.
 //
 // The mark of Annex A 8.9. A run of which the tool's record of at least one command is not whole is
 // marked in the output, and Annex A asks that a marked run is flagged wherever it appears. Every table
-// prints the mark after such a run's name and carries the legend. The two scripts that hold the paper's
+// prints the mark after such a run's name and carries the legend. The scripts that hold the paper's
 // text name runs as well: --check reads them and reports a marked run that lacks the mark there, or a
 // mark on a run that is not marked, and the paper cannot be built while either is so.
 import fs from 'node:fs';
@@ -137,7 +143,12 @@ const CROSSCAST_FREEZE_TAG = 'round2-study-freeze-20261119'; // the tag of FROZE
 const FROZEN_BUILD = 'b6de2ae048b327414b43dca157dd45a0d8b5886f';
 const ANNEX_VERSION = '1.17';
 const LAST_DAY = '2026-11-29';
-const FIRST_TABLE = 12; // the manuscript's round-one tables are Tables 1 to 11
+const FIRST_TABLE = 6; // Tables 1 to 5 of the manuscript are written by hand in build_publication_pdf.mjs
+// The manuscript's generated tables by what they hold, and the tables that Appendix J of the supplement holds.
+const T = Object.freeze({ claims: FIRST_TABLE, bounds: FIRST_TABLE + 1, checklist: FIRST_TABLE + 2 });
+const MOVED_PLANNED = 'S7'; // the planned runs and what became of them
+const MOVED_CHECKLIST = 'S8'; // the checklist with the counted-runs view and a note on each row
+const MOVED_INTEGRITY = 'S9'; // the integrity and process figures
 
 // PLANNED: the n planned for both sites together, from the table in section 12 of the sealed protocol
 // (docs/round2/ROUND_TWO_PROTOCOL_v1.0.md). Apart from the pins above, these are the only numbers typed here. They are not outcomes.
@@ -251,7 +262,7 @@ function toHtml(node) {
   return stop(`A table cell holds something that is neither text nor a known node: ${JSON.stringify(node)}`);
 }
 
-// LaTeX in the form sync_main_tex.mjs gives Tables 1 to 11 (same column arithmetic), with the notes kept
+// LaTeX in the form sync_main_tex.mjs gives the hand-written Tables 1 to 5 (same column arithmetic), with the notes kept
 // inside the float, under the table body.
 function latexTable(t) {
   const ncol = t.cols.length;
@@ -278,7 +289,7 @@ function latexTable(t) {
 // HTML in the manuscript's own table style (class sci-table, caption above, widths in per cent). The notes
 // are one full-width row in a second tbody, under the rule that closes the table body: a tfoot would be
 // printed again on every page of a table that runs over a page. A table marked allowBreak may run over a
-// page, as Table 9 does. data-tex-table and data-tex-sha256 tell sync_main_tex.mjs which LaTeX file is this
+// page, as Table 8 does. data-tex-table and data-tex-sha256 tell sync_main_tex.mjs which LaTeX file is this
 // table's twin and what it must hash to. A supplement table has no LaTeX twin (texSha256 is null): it
 // carries the class round2-sup instead, which the supplement's style sheet uses to let long digests wrap.
 function htmlTable(t, name, texSha256) {
@@ -336,12 +347,12 @@ function boundOf(b) {
   return printed;
 }
 
-// ---------- Table 12: what was planned and what became of it ----------
-function table12(both, testerPlan) {
+// ---------- Table S7 (Appendix J of the supplement): what was planned and what became of it ----------
+function tablePlanned(both, testerPlan) {
   const view = siteRow(both).all_recorded;
   const runs = view.protocol.runs;
   const strange = runs.filter(r => !(r.class in RUN_CLASS) || r.planned !== true);
-  if (strange.length) stop(`Table 12 has no row for ${strange.length} run(s) of the output (first: ${strange[0].job}, class ${strange[0].class}).`);
+  if (strange.length) stop(`The table of planned runs has no row for ${strange.length} run(s) of the output (first: ${strange[0].job}, class ${strange[0].class}).`);
   const drills = view.gate.drills, handoffs = view.gate.handoff_drills;
   if (drills.length + handoffs.length !== runs.filter(r => r.class === 'drill').length) stop('The gate drills and handoff drills of the output do not add up to its drill runs.');
   const kinds = tally(drills, d => d.kind), perKind = [...new Set(Object.values(kinds))];
@@ -359,7 +370,7 @@ function table12(both, testerPlan) {
     const list = runs.filter(r => r.class === cls);
     const reasons = tally(list, r => r.reason);
     const open = list.length - (reasons.done ?? 0) - (reasons.abandoned ?? 0);
-    if (open) stop(`${open} run(s) of class ${cls} were closed neither as done nor as abandoned; Table 12 has no column for them.`);
+    if (open) stop(`${open} run(s) of class ${cls} were closed neither as done nor as abandoned; the table of planned runs has no column for them.`);
     // A rule is true (passed), false (failed) or null (not known) in the output.
     const failed = {}, notKnown = {};
     for (const run of list) {
@@ -387,14 +398,14 @@ function table12(both, testerPlan) {
   if (testerPlan.site !== 'tester') stop("The tester's list does not name the tester's site.");
   const testerClasses = tally(testerPlan.runs, r => r.run_class);
   const unknown = Object.keys(testerClasses).filter(cls => !['test_post', 'refusal'].includes(cls));
-  if (unknown.length) stop(`Table 12 has no row for the tester's planned runs of class ${unknown.join(', ')}.`);
+  if (unknown.length) stop(`The table of planned runs has no row for the tester's planned runs of class ${unknown.join(', ')}.`);
   const secondSiteRecords = both.inputs.filter(i => i.site !== 'owner').length + both.tables.filter(t => t.site !== 'owner').length;
-  if (secondSiteRecords !== 0 || both.all_sites_present !== false) stop('The output holds records of a second site. Table 12 was written for a second site that did not start.');
+  if (secondSiteRecords !== 0 || both.all_sites_present !== false) stop('The output holds records of a second site. The table of planned runs was written for a second site that did not start.');
   const none = count(secondSiteRecords);
   rows.push({ subhead: 'B. The second site (its list was never sent; the site did not start and left no record)' });
   for (const cls of ['test_post', 'refusal']) rows.push([RUN_CLASS[cls], count(testerClasses[cls] ?? 0), none, none, none, none, DASH]);
   return {
-    no: FIRST_TABLE,
+    no: MOVED_PLANNED,
     caption: 'Planned runs of the counted phase, by site and class, and what became of them. A run that fails a counting rule is shown and not counted.',
     cols: [
       { w: 31, head: 'Runs' }, { w: 9, num: true, head: 'Planned' }, { w: 9, num: true, head: 'Started' }, { w: 10, num: true, head: 'Completed' },
@@ -410,7 +421,7 @@ function table12(both, testerPlan) {
   };
 }
 
-// ---------- Table 13: the claims and the figures that test them ----------
+// ---------- Table 6: the claims and the figures that test them ----------
 // The counts of failures in n that belong to a figure besides its must-be-zero counts.
 function figureCounts(both) {
   const view = siteRow(both).all_recorded;
@@ -429,13 +440,13 @@ function figureCounts(both) {
     '5.5': withOthers('wrong-post deletes among measured deletes', b => b.wrong_post_delete),
   };
 }
-function table13(both, owner) {
+function tableClaims(both, owner) {
   const site = siteRow(both);
   const all = site.all_recorded.must_be_zero, counted = site.counted.must_be_zero;
   const mapped = Object.values(FIGURE_KEYS).flat();
   if (new Set(mapped).size !== mapped.length) stop('A must-be-zero count stands under two Annex A figures in this script.');
   for (const key of mapped) if (!(key in all)) stop(`The output has no must-be-zero count named ${key}.`);
-  for (const [key, value] of Object.entries(all)) if (!Number.isInteger(value)) stop(`The must-be-zero count ${key} is ${JSON.stringify(value)} in the output: not measured. Table 13 cannot print a result from it.`);
+  for (const [key, value] of Object.entries(all)) if (!Number.isInteger(value)) stop(`The must-be-zero count ${key} is ${JSON.stringify(value)} in the output: not measured. The table of claims cannot print a result from it.`);
   const extra = figureCounts(both);
   for (const fig of CLAIMS.flatMap(c => c[2])) if (!(fig in FIGURE_KEYS)) stop(`No must-be-zero counts are listed for Annex A figure ${fig}.`);
   const rows = CLAIMS.map(([id, claim, figures]) => {
@@ -450,7 +461,7 @@ function table13(both, owner) {
         for (const other of item.apart ?? []) { failures += other.bad; part.push(` (and ${count(other.bad)} in ${count(other.n)} under the build stamp `, code(other.stamp), ')'); }
         parts.push(part);
       }
-      if (!parts.length) stop(`Annex A figure ${fig} has nothing to print in Table 13.`);
+      if (!parts.length) stop(`Annex A figure ${fig} has nothing to print in the table of claims.`);
       if (i) cell.push(BR);
       cell.push(`${fig}: `, ...parts.flatMap((part, j) => (j ? ['; ', part] : [part])));
     });
@@ -460,7 +471,7 @@ function table13(both, owner) {
   rows.push({ subhead: 'The other must-be-zero counts of the output, which protocol section 3 names for no claim' });
   // Correction 1: a count that differs in the corrected output has the corrected value beside it.
   const fix = correction(both, owner), fixedAll = siteRow(fix.both).all_recorded.must_be_zero, fixedCounted = siteRow(fix.both).counted.must_be_zero;
-  for (const key of mapped) if (fixedAll[key] !== all[key] || fixedCounted[key] !== counted[key]) stop(`The count ${key}, which tests a claim, differs in the corrected output. Table ${FIRST_TABLE + 1} was written for none that does.`);
+  for (const key of mapped) if (fixedAll[key] !== all[key] || fixedCounted[key] !== counted[key]) stop(`The count ${key}, which tests a claim, differs in the corrected output. Table ${T.claims} was written for none that does.`);
   const beside = key => (fixedAll[key] === all[key] && fixedCounted[key] === counted[key] ? []
     : [`; in the corrected output ${count(fixedAll[key])}`, ...(fixedAll[key] !== fixedCounted[key] ? [` (over counted runs only: ${count(fixedCounted[key])})`] : [])]);
   rows.push([DASH, 'None (descriptive)', other.flatMap((key, i) => [i ? '; ' : '', code(key), ` ${count(all[key])}`, ...(all[key] !== counted[key] ? [` (over counted runs only: ${count(counted[key])})`] : []), ...beside(key)]), DASH]);
@@ -481,25 +492,25 @@ function table13(both, owner) {
   } else verdictNote.push('No count is above zero.');
   verdictNote.push(...correctedVerdict(both, fix));
   return {
-    no: FIRST_TABLE + 1,
+    no: T.claims,
     caption: 'The claims of protocol section 3, each with the Annex A figures that the protocol names as its test and what those figures recorded at the owner\'s site over every recorded run of the counted phase. One refuting observation is enough.',
     cols: [{ w: 4, head: '' }, { w: 18, head: 'Claim' }, { w: 66, head: ['Annex A figure: its must-be-zero counts in the frozen output, and its failures in ', N, ' where it has an ', N] }, { w: 12, head: 'Result' }],
     rows,
     notes: [
-      `A figure that the protocol names for two claims stands under both, with every must-be-zero count that Annex A defines under it. Table ${FIRST_TABLE + 2} gives the bounds.`,
+      `A figure that the protocol names for two claims stands under both, with every must-be-zero count that Annex A defines under it. Table ${T.bounds} gives the bounds.`,
       verdictNote,
     ],
   };
 }
 
-// ---------- Table 14: the bounds ----------
-function table14(both, owner, testerPlan) {
+// ---------- Table 7: the bounds ----------
+function tableBounds(both, owner, testerPlan) {
   const site = siteRow(both);
   const fault = both.pooled_fault_bounds.find(b => b.phase === '2b' && b.code_stamp === FROZEN_BUILD) ?? stop('The output has no fault bounds for the frozen build in the counted phase.');
   const secondary = both.pooled_secondary_bounds.find(b => b.phase === '2b' && b.code_stamp === FROZEN_BUILD) ?? stop('The output has no secondary bounds for the frozen build in the counted phase.');
   const row = (fig, what, planned, counted, all) => {
     // The note under the table gives the formula for a bound with no failure; a failure would need the exact bound's name there.
-    if (counted.bad !== 0 || all.bad !== 0) stop(`Figure ${fig} records a failure. The note under Table 14 describes bounds with no failure and must be rewritten first.`);
+    if (counted.bad !== 0 || all.bad !== 0) stop(`Figure ${fig} records a failure. The note under the table of bounds describes bounds with no failure and must be rewritten first.`);
     return [
       fig, what, planned === null ? 'not planned' : `${count(planned)} (${boundForN(planned)})`,
       failuresInN(counted), boundOf(counted) ?? DASH, [failuresInN(all), ...(boundOf(all) ? [`; ${boundOf(all)}`] : [])],
@@ -514,7 +525,7 @@ function table14(both, owner, testerPlan) {
 
   // Note of 29 November 2026 on the labels that the frozen script's output gives to two of these bounds.
   const labels = { duplicate: owner.pooled_fault_bounds?.figure, repeat: owner.pooled_secondary_bounds?.repeat?.figure };
-  if (labels.duplicate !== '3.4' || labels.repeat !== '3.5') stop(`The owner-only output labels the duplicate bound ${labels.duplicate} and the repeat bound ${labels.repeat}; the note under Table 14 was written for 3.4 and 3.5.`);
+  if (labels.duplicate !== '3.4' || labels.repeat !== '3.5') stop(`The owner-only output labels the duplicate bound ${labels.duplicate} and the repeat bound ${labels.repeat}; the note under the table of bounds was written for 3.4 and 3.5.`);
   const notes = [
     `The numbers in the first column are those of Annex A (version ${both.annex}); each bound stands under the item that defines what it counts. The frozen script's output labels the duplicate bound ${labels.duplicate} and the repeat bound ${labels.repeat}; Annex A states both bounds in its item 3.5, the repeat bound over the repeat commands that item 3.4 counts. The values are the quantities that Annex A defines.`,
   ];
@@ -538,14 +549,14 @@ function table14(both, owner, testerPlan) {
   const unchanged = same(site.counted.submission.fault_duplicate_bound, clean.submission.fault_duplicate_bound)
     && same(site.counted.gate.drill_bound, clean.gate.drill_bound)
     && ['repeat', 'wrong_post_delete', 'changed_plan'].every(key => same(secondary[key].counted, secondary[key].counted_without_outside_upload));
-  if (marked !== 0 || !unchanged) stop('Counted runs are marked for an outside upload, or a bound changes without them. Table 14 then needs a column for that view.');
+  if (marked !== 0 || !unchanged) stop('Counted runs are marked for an outside upload, or a bound changes without them. The table of bounds then needs a column for that view.');
   notes.push('No counted run is marked for an outside upload beside it (Annex A 8.8), so no figure here changes when marked runs are left out.');
   notes.push('Table I.4 of the supplementary material gives every bound by platform.');
   notes.push([
     'Each bound is ', both2('$1-0.05^{1/n}$', '1 &minus; 0.05^(1/<em>n</em>)'), ', rounded up to one decimal of a per cent. It treats its runs as independent trials with one common chance of failure, and describes these scenarios on these accounts in this mix, not the rate of faults in everyday use (protocol section 12). In the rows marked descriptive the bound describes the runs and no rate is claimed.',
   ]);
   return {
-    no: FIRST_TABLE + 2,
+    no: T.bounds,
     caption: ['Safety results as failures in ', N, ', each with its one-sided 95% upper bound (protocol section 12). One site ran. The planned ', N, ' are those of section 12, for both sites together',
       ...(testerPlan.totals.drills === 0 ? ["; the gate drills were planned at the owner's site alone, as the second site's list holds none"] : []), '.'],
     cols: [
@@ -557,8 +568,11 @@ function table14(both, owner, testerPlan) {
   };
 }
 
-// ---------- Table 15: the checklist ----------
-function table15(both, owner) {
+// ---------- Table 8: the checklist; Table S8: the same rows with the counted-runs view and a note on each ----------
+// One description gives both tables. The manuscript's Table 8 prints, for every row of the checklist, the
+// status that decides (over every recorded try). Table S8 of the supplement's Appendix J prints the same
+// rows with the status over counted runs only, which decides nothing, and the note on each row.
+function checklistTables(both, owner) {
   const key = c => `${c.cell}/${c.platform}`;
   const deciding = both.checklist.all_recorded, beside = both.checklist.counted;
   if (deciding.length !== beside.length) stop('The two views of the checklist have different numbers of rows.');
@@ -580,7 +594,9 @@ function table15(both, owner) {
   const order = Object.keys(PLATFORM);
   const sorted = [...deciding].sort((a, b) => a.cell - b.cell || order.indexOf(a.platform) - order.indexOf(b.platform));
   let differing = 0, usesReasonWord = false, lastCell = null;
-  const rows = sorted.map(c => {
+  const everyTryConfirmed = []; // rows that are not Confirmed although every try is a confirmed try: the second site is missing
+  const rows = [], rowsInFull = [];
+  for (const c of sorted) {
     const other = beside.find(x => key(x) === key(c)) ?? stop(`Checklist row ${key(c)} is missing from the counted view.`);
     if (other.status !== c.status || other.n !== c.n || other.confirmed !== c.confirmed) differing++;
     const notes = [];
@@ -590,41 +606,59 @@ function table15(both, owner) {
       ? `the tool refused ${count(c.tool_confirmed)}; a delete dry run on Bilibili reaches no platform and owes no look`
       : `the tool confirmed ${count(c.tool_confirmed)}, and the look agrees with ${count(c.independent_agreed)} of them`);
     if (Number(c.cell) === 5 && c.platform === 'douyin' && c.tool_confirmed > c.independent_agreed) notes.push('where a faulted publish left no post, the look cannot find the one post that Annex A, section 6, asks for, whatever the repeat did');
-    if (c.status !== 'confirmed' && c.tester_condition === false && c.n > 0 && c.confirmed === c.n) notes.push('every try confirmed; no confirmed try at the second site');
+    if (c.status !== 'confirmed' && c.tester_condition === false && c.n > 0 && c.confirmed === c.n) {
+      notes.push('every try confirmed; no confirmed try at the second site');
+      if (c.status !== 'partly_confirmed') stop(`Checklist row ${key(c)} has every try confirmed and is neither Confirmed nor Partly confirmed; the note under Table ${T.checklist} was written for Partly confirmed.`);
+      everyTryConfirmed.push(`cell ${c.cell} on ${PLATFORM[c.platform]}`);
+    }
     if (c.reason) {
       if (c.reason === 'no_recorded_reason') usesReasonWord = true;
       notes.push(/^[a-z0-9_]+$/.test(c.reason) ? code(c.reason) : c.reason.replace(/\.$/, ''));
     }
     const first = c.cell !== lastCell;
     lastCell = c.cell;
-    return [
-      String(c.cell), first ? CAPABILITY[c.cell] : '', PLATFORM[c.platform],
-      c.status === 'confirmed' ? bold(status(c)) : status(c), status(other),
-      notes.length ? notes.flatMap((n, i) => (i ? ['; ', n] : [n])) : DASH,
-    ];
-  });
+    const deciding4 = [String(c.cell), first ? CAPABILITY[c.cell] : '', PLATFORM[c.platform], c.status === 'confirmed' ? bold(status(c)) : status(c)];
+    rows.push(deciding4);
+    rowsInFull.push([...deciding4, status(other), notes.length ? notes.flatMap((n, i) => (i ? ['; ', n] : [n])) : DASH]);
+  }
   const confirmed = deciding.filter(c => c.status === 'confirmed').length;
-  const notes = [
-    `Status words and counts are those of the frozen script's output for both sites, which holds the owner's records only because the second site did not start. Cells ${givenCells.join(' and ')} read the same in the owner-only output, which holds the other cells back.`,
-    [`The two views differ in ${count(differing)} of the ${count(deciding.length)} rows. The output prints `, code('fully_working'), ' and ', code('all_sites_present'), ' as false.'],
+  if (both.verdict.fully_working !== false || both.all_sites_present !== false) stop('The output does not print fully_working and all_sites_present as false; the notes under the checklist tables were written for false.');
+  const sourceNote = `Status words and counts are those of the frozen script's output for both sites, which holds the owner's records only because the second site did not start. Cells ${givenCells.join(' and ')} read the same in the owner-only output, which holds the other cells back.`;
+  const flagsNote = ['The output prints ', code('fully_working'), ' and ', code('all_sites_present'), ' as false.'];
+  const capital = text => text.charAt(0).toUpperCase() + text.slice(1);
+  const listed = everyTryConfirmed.length > 1 ? `${everyTryConfirmed.slice(0, -1).join(', ')} and ${everyTryConfirmed.at(-1)}` : everyTryConfirmed[0];
+  const compactNotes = [
+    'The count beside a status is the confirmed tries of all tries of the row.',
+    sourceNote,
+    ...(everyTryConfirmed.length ? [`${capital(listed)} ${everyTryConfirmed.length === 1 ? 'was confirmed on every try and stays' : 'were confirmed on every try and stay'} Partly confirmed, because no confirmed try exists at the second site.`] : []),
+    `Supplementary Table ${MOVED_CHECKLIST} adds the status over counted runs only, which decides nothing and differs in ${count(differing)} of the ${count(deciding.length)} rows, and a note on each row; Table I.13 of the supplementary material gives the counts behind each status.`,
+    flagsNote,
   ];
-  if (both.verdict.fully_working !== false || both.all_sites_present !== false) stop('The output does not print fully_working and all_sites_present as false; the note under Table 15 was written for false.');
-  if (usesReasonWord) notes.push([code('no_recorded_reason'), ' is the output\'s own word for a cell to which the frozen checklist file gives no reason.']);
-  return {
-    no: FIRST_TABLE + 3,
-    caption: `The capability checklist of protocol section 13. The status of a row is decided on every recorded try of the counted phase (Annex A, section 6); the status over counted runs only is printed beside it and decides nothing. ${count(confirmed)} of ${count(deciding.length)} rows are Confirmed.`,
+  const fullNotes = [sourceNote, [`The two views differ in ${count(differing)} of the ${count(deciding.length)} rows. `, ...flagsNote]];
+  if (usesReasonWord) fullNotes.push([code('no_recorded_reason'), ' is the output\'s own word for a cell to which the frozen checklist file gives no reason.']);
+  const compact = {
+    no: T.checklist,
+    caption: `The capability checklist of protocol section 13, with the status of each row as decided on every recorded try of the counted phase (Annex A, section 6). ${count(confirmed)} of ${count(deciding.length)} rows are Confirmed.`,
+    cols: [{ w: 5, head: 'Cell' }, { w: 43, head: 'Capability' }, { w: 18, head: 'Platform' }, { w: 34, head: 'Status on every recorded try (decides)' }],
+    rows,
+    notes: compactNotes,
+  };
+  const full = {
+    no: MOVED_CHECKLIST,
+    caption: `The capability checklist of protocol section 13. The status of a row is decided on every recorded try of the counted phase (Annex A, section 6); the status over counted runs only is printed beside it and decides nothing. ${count(confirmed)} of ${count(deciding.length)} rows are Confirmed. Table ${T.checklist} of the manuscript prints the deciding status of each row.`,
     cols: [
       { w: 4, head: 'Cell' }, { w: 20, head: 'Capability' }, { w: 9, head: 'Platform' }, { w: 18, head: 'Status on every recorded try (decides)' },
       { w: 17, head: 'Status on counted runs only' }, { w: 32, head: 'Note' },
     ],
-    rows,
-    notes,
-    allowBreak: true, // in the manuscript's print layout its rows may not fit one page; the capability is printed once per cell, the cell number on every row
+    rows: rowsInFull,
+    notes: fullNotes,
+    allowBreak: true, // the capability is printed once per cell, the cell number on every row
   };
+  return { compact, full };
 }
 
-// ---------- Table 16: integrity and process ----------
-function table16(both, owner) {
+// ---------- Table S9 (Appendix J of the supplement): integrity and process ----------
+function tableIntegrity(both, owner) {
   const site = siteRow(both);
   const input = both.inputs.find(i => i.site === 'owner') ?? stop("The output has no input record for the owner's site.");
   const column = name => {
@@ -634,10 +668,10 @@ function table16(both, owner) {
     const byState = state => { const list = faults.filter(f => f.state === state); return list.length ? `${count(list.length)}: ${listByCount(tally(list, f => f.outcome))}` : count(0); };
     const states = Object.keys(tally(faults, f => f.state));
     const unknownStates = states.filter(s => !['fired', 'not_armed', 'did_not_fire'].includes(s));
-    if (unknownStates.length) stop(`Table 16 has no row for planned faults in the state ${unknownStates.join(', ')}.`);
+    if (unknownStates.length) stop(`The table of integrity and process has no row for planned faults in the state ${unknownStates.join(', ')}.`);
     const cases = v.in_doubt.cases, closure = v.in_doubt.closure;
     const closedBy = Object.keys(closure).filter(k => !['read', 'person'].includes(k));
-    if (closedBy.length) stop(`Table 16 has no words for in-doubt cases closed by ${closedBy.join(', ')}.`);
+    if (closedBy.length) stop(`The table of integrity and process has no words for in-doubt cases closed by ${closedBy.join(', ')}.`);
     const open = cases.filter(c => c.closed !== true).length;
     if ((closure.read ?? 0) + (closure.person ?? 0) + open !== cases.length) stop('The in-doubt cases of the output do not add up to their closures.');
     const breaks = v.protocol.violations, foundBy = tally(breaks, b => b.found_by), finders = Object.keys(foundBy);
@@ -663,7 +697,7 @@ function table16(both, owner) {
   if (pairs.length !== both.timing_pairs.length) stop('The output holds a timing pair outside the counted phase of the owner site.');
   const outside = input.outside_share;
   return {
-    no: FIRST_TABLE + 4,
+    no: MOVED_INTEGRITY,
     caption: "Integrity and process at the owner's site in the counted phase, over every recorded run and over counted runs only.",
     cols: [{ w: 36, head: 'Measure' }, { w: 32, head: 'Every recorded run' }, { w: 32, head: 'Counted runs only' }],
     rows: [
@@ -687,7 +721,7 @@ function table16(both, owner) {
       ['Complete timing pairs', `${count(pairs.filter(p => p.complete === true).length)} of ${count(pairs.length)}`, DASH],
     ],
     notes: [
-      'One row is read from the output of the corrected script and says so (Section 3.4); every other row is of the frozen output. Over every recorded run, the commands examined are all commands of the tool that the journal records as started, those that belong to no run among them; over counted runs only, they are the commands of counted runs.',
+      'One row is read from the output of the corrected script and says so (Section 3.4 of the manuscript); every other row is of the frozen output. Over every recorded run, the commands examined are all commands of the tool that the journal records as started, those that belong to no run among them; over counted runs only, they are the commands of counted runs.',
       ['The frozen script prints the speed flag ', code(both.timing_claim), '.'],
     ],
   };
@@ -836,7 +870,7 @@ function stampLine(view) {
     && s.exceptions.length === s.other_stamp + s.no_stamp && view.must_be_zero.code_stamp_mismatches === s.exceptions.length, 'The corrected output does not add up its commands by stamp.');
   return `${count(s.commands)}; ${count(s.sealed_stamp)}; ${count(s.other_stamp)}; ${count(s.no_stamp)}`;
 }
-// What the corrected script prints as its verdict, for the notes under Tables 13 and I.2.
+// What the corrected script prints as its verdict, for the notes under the table of claims and Table I.2.
 function correctedVerdict(both, fix) {
   const nonzero = fix.both.verdict.violations.filter(v => v.phase === '2b');
   must(fix.owner.verdict.status === fix.both.verdict.status && same(fix.both.verdict.gaps, both.verdict.gaps), 'The corrected outputs do not print one verdict with the evidence gaps of the frozen output.');
@@ -1025,7 +1059,7 @@ function supMustBeZero(both, owner) {
     ],
     rows,
     notes: [
-      `The output carries no figure numbers. A count stands under the Annex A figure whose text defines it, as in Table ${FIRST_TABLE + 1} of the manuscript; a dash in that column means that the script that writes this table assigns the count to no figure. Protocol section 3 names the figures that test each claim.`,
+      `The output carries no figure numbers. A count stands under the Annex A figure whose text defines it, as in Table ${T.claims} of the manuscript; a dash in that column means that the script that writes this table assigns the count to no figure. Protocol section 3 names the figures that test each claim.`,
       'No counted run is marked for an outside upload beside it (Annex A 8.8), so every count is the same when marked runs are left out.',
       `Where the corrected output of protocol section 16 prints another value than the frozen output, that value stands in brackets beside the frozen one; the rows of Correction 1 in Table ${APPENDIX}.3 give those figures in full. The platform rows are those of the frozen output.`,
       verdictNote,
@@ -1410,7 +1444,7 @@ function supSiteFigures(both, owner, ctx) {
     notes: [
       notCountedNote,
       "Words are the output's own, with underscores written as spaces. The gate's word for a start by an agent that is not the named operator is not owner; owner there means the agent named to run, not the account owner.",
-      "The row's own field for the repeat bound puts every repeat try of the row in one n. Table I.4 gives the same tries as the output's pooled bounds file them, by build stamp, which is how Table 14 of the manuscript prints them.",
+      `The row's own field for the repeat bound puts every repeat try of the row in one n. Table I.4 gives the same tries as the output's pooled bounds file them, by build stamp, which is how Table ${T.bounds} of the manuscript prints them.`,
       'The minutes of figure 4.2 are rounded here to one decimal. They say how long a case waited for a read-back or for the look of a person, and they are no measure of the speed of the tool.',
       "Bilibili attempts: for an attempt the frozen script counts every command whose record in the tool's export holds a call that the tool files under the action upload or publish. The exploratory row belongs to no figure of Annex A. It reads the published journal and the same export: in each attempt those commands are the publish command and its read-backs, and the calls of the read-backs are status reads, which the tool files under the action upload as well. The script that writes this table stops unless its own count of those commands equals the count that the output prints in the row above.",
       "Figure 4.5, what followed a stop before any press, in the output's words: resume, a later resume ended confirmed; repeat same, the same publish again ended confirmed; person, neither did, and a step by hand is recorded for the run; unfinished, none of these.",
@@ -1460,7 +1494,7 @@ function supBounds(both, owner) {
   for (const row of rows) must(/^0 in /.test(row[3]) && /^0 in /.test(row[5]), `Table ${APPENDIX}.4 was written for bounds with no failure.`);
   return {
     no: `${APPENDIX}.4`,
-    caption: ['Every bound of the counted phase with the strata that the frozen output prints: failures in ', N, ' over counted runs and over every recorded run, each with its one-sided 95% upper bound. Table 14 of the manuscript gives the pooled rows with the planned ', N, '.'],
+    caption: ['Every bound of the counted phase with the strata that the frozen output prints: failures in ', N, ` over counted runs and over every recorded run, each with its one-sided 95% upper bound. Table ${T.bounds} of the manuscript gives the pooled rows with the planned `, N, '.'],
     cols: [
       { w: 7, head: 'Annex A' }, { w: 26, head: 'Result' }, { w: 27, head: 'Stratum' }, { w: 11, num: true, head: 'Counted runs' }, { w: 8, num: true, head: 'Bound' },
       { w: 13, num: true, head: 'Every recorded run' }, { w: 8, num: true, head: 'Bound' },
@@ -1853,7 +1887,7 @@ function supChecklist(both) {
   }
   return {
     no: `${APPENDIX}.13`,
-    caption: `The capability checklist in full: for each of the ${count(sorted.length)} rows, the counts behind its status over every recorded try, which decides, and over the tries of counted runs only, which decides nothing (Annex A, section 6). Table 15 of the manuscript gives the capabilities in words.`,
+    caption: `The capability checklist in full: for each of the ${count(sorted.length)} rows, the counts behind its status over every recorded try, which decides, and over the tries of counted runs only, which decides nothing (Annex A, section 6). Table ${T.checklist} of the manuscript gives the capabilities in words, and Table ${MOVED_CHECKLIST} of Appendix J the note on each row.`,
     cols: [
       { w: 4, head: 'Cell' }, { w: 11, head: 'Platform' }, { w: 12, head: 'View' }, { w: 19, head: 'Status' }, { w: 5, num: true, head: 'Tries' }, { w: 8, num: true, head: 'Confirmed tries' },
       { w: 8, head: 'At least 80% of tries confirmed' }, { w: 8, num: true, head: 'The tool confirmed' }, { w: 7, num: true, head: 'And the look agrees' }, { w: 8, head: 'Last three confirmed' }, { w: 10, head: 'Confirmed try at the second site' },
@@ -1978,11 +2012,11 @@ function withRunMarks(t, marked) {
   const caption = mark(t.caption), rows = t.rows.map(row => (row.subhead !== undefined ? { subhead: mark(row.subhead) } : row.map(mark))), notes = t.notes.map(mark);
   return { ...t, caption, rows, notes: used ? [...notes, RUN_MARK_LEGEND] : notes };
 }
-// The two scripts that hold the paper's text. A run is named there as <code>owner-NNN</code>.
-const TEXT_SCRIPTS = Object.freeze(['build_publication_pdf.mjs', 'build_supplementary_pdf.mjs']);
+// The scripts that hold the paper's text. A run is named there as <code>owner-NNN</code>.
+const TEXT_SCRIPTS = Object.freeze(['build_publication_pdf.mjs', 'build_supplementary_pdf.mjs', 'moved_from_article.mjs']);
 let markedRuns = null;
 /**
- * Reads the paper's two text scripts and lists every run named there that is marked in the output and
+ * Reads the paper's text scripts and lists every run named there that is marked in the output and
  * lacks the mark, that carries the mark and is not marked, or that is not written in code form.
  */
 export function checkRunMarks() {
@@ -2003,11 +2037,14 @@ export function checkRunMarks() {
 }
 
 // ---------- build, check, write ----------
+const manuscriptTableName = no => `round2_tab${String(no).padStart(2, '0')}`;
+const movedTableName = no => `round2_s${String(no).slice(1).padStart(2, '0')}`; // 'S7' gives round2_s07
 let built = null;
 /**
- * Builds the manuscript's five tables and the supplement's tables from the frozen inputs. Returns
- * { files: { name: text }, numbers, supplement } with LF line endings; numbers are the manuscript's table
- * numbers, and supplement lists the supplement's tables as { no, name }.
+ * Builds the manuscript's three tables and the supplement's tables from the frozen inputs. Returns
+ * { files: { name: text }, numbers, supplement, moved } with LF line endings; numbers are the manuscript's
+ * table numbers, supplement lists the tables of Appendix I as { no, name }, and moved lists in the same
+ * form the tables that Appendix J holds in the manuscript's place (Tables S7 to S9).
  */
 export function build() {
   if (built) return built;
@@ -2015,15 +2052,24 @@ export function build() {
   if (owner.output_scope !== 'owner_only' || both.output_scope !== 'both_sites') stop('The two outputs do not have the scopes owner_only and both_sites.');
   for (const out of [owner, both]) if (out.annex !== ANNEX_VERSION || out.last_day !== LAST_DAY) stop(`An output is not of Annex A ${ANNEX_VERSION} with the last day ${LAST_DAY}.`);
   markedRuns = markedRunsOf(both);
-  const tables = [table12(both, testerPlan), table13(both, owner), table14(both, owner, testerPlan), table15(both, owner), table16(both, owner)].map(t => withRunMarks(t, markedRuns));
+  const checklist = checklistTables(both, owner);
+  const tables = [tableClaims(both, owner), tableBounds(both, owner, testerPlan), checklist.compact].map(t => withRunMarks(t, markedRuns));
   const files = {};
   tables.forEach((t, i) => {
     if (t.no !== FIRST_TABLE + i) stop(`Table ${t.no} is out of order.`);
     checkShape(t);
-    const name = `round2_tab${t.no}`;
+    const name = manuscriptTableName(t.no);
     const tex = latexTable(t);
     files[`${name}.tex`] = tex;
     files[`${name}.html`] = htmlTable(t, name, sha256(Buffer.from(tex, 'utf8')));
+  });
+  // The tables that moved from the manuscript to Appendix J of the supplement: HTML only, like the tables of Appendix I.
+  const moved = [tablePlanned(both, testerPlan), checklist.full, tableIntegrity(both, owner)].map(t => withRunMarks(t, markedRuns)).map(t => {
+    checkShape(t);
+    const name = movedTableName(t.no);
+    toTex(t.caption); t.rows.forEach(row => (row.subhead ? toTex(row.subhead) : row.forEach(toTex))); t.notes.forEach(toTex); // the same checks of every cell as a manuscript table gets
+    files[`${name}.html`] = htmlTable(t, name, null);
+    return { no: t.no, name };
   });
   // The supplement's tables, in the order of Appendix I.
   const ctx = evidenceContext();
@@ -2040,7 +2086,7 @@ export function build() {
     files[`${name}.html`] = htmlTable(t, name, null);
     return { no: t.no, name };
   });
-  built = { files, numbers: tables.map(t => t.no), supplement };
+  built = { files, numbers: tables.map(t => t.no), supplement, moved };
   return built;
 }
 
@@ -2075,14 +2121,14 @@ function stopUnlessSavedFilesMatch() {
 }
 
 /**
- * For build_publication_pdf.mjs: the HTML of Tables 12 to 16, by table number, read from round2_tables/.
+ * For build_publication_pdf.mjs: the HTML of Tables 6 to 8, by table number, read from round2_tables/.
  * It stops unless every file there is exactly what this script builds now from the frozen inputs, so the
  * manuscript cannot be built from a fragment that was edited by hand or left over from an earlier build.
  */
 export function manuscriptTables() {
   stopUnlessSavedFilesMatch();
   const { numbers } = build();
-  return Object.fromEntries(numbers.map(no => [no, toLf(fs.readFileSync(path.join(outDir, `round2_tab${no}.html`), 'utf8')).trimEnd()]));
+  return Object.fromEntries(numbers.map(no => [no, toLf(fs.readFileSync(path.join(outDir, `${manuscriptTableName(no)}.html`), 'utf8')).trimEnd()]));
 }
 
 /**
@@ -2093,6 +2139,16 @@ export function supplementTables() {
   stopUnlessSavedFilesMatch();
   const { supplement } = build();
   return Object.fromEntries(supplement.map(({ no, name }) => [no, toLf(fs.readFileSync(path.join(outDir, `${name}.html`), 'utf8')).trimEnd()]));
+}
+
+/**
+ * For build_supplementary_pdf.mjs: the HTML of the tables that Appendix J of the supplement holds in the
+ * manuscript's place, by table number ('S7', 'S8', 'S9'), read from round2_tables/ under the same condition.
+ */
+export function movedTables() {
+  stopUnlessSavedFilesMatch();
+  const { moved } = build();
+  return Object.fromEntries(moved.map(({ no, name }) => [no, toLf(fs.readFileSync(path.join(outDir, `${name}.html`), 'utf8')).trimEnd()]));
 }
 
 export function main(argv = process.argv.slice(2)) {
@@ -2108,10 +2164,10 @@ export function main(argv = process.argv.slice(2)) {
     for (const line of pins.wrong) console.log(`PINS WRONG ${line}.`);
     return pins.wrong.length;
   };
-  // The mark of Annex A 8.9 in the paper's two text scripts: one line, and a wrong mark is a discrepancy.
+  // The mark of Annex A 8.9 in the paper's text scripts: one line, and a wrong mark is a discrepancy.
   const marksWrong = () => {
     const marks = checkRunMarks();
-    if (!marks.wrong.length) { console.log(`MARKS OK   ${marks.marked} runs are marked in the output; in ${TEXT_SCRIPTS.map(name => `paper/${name}`).join(' and ')} every marked run carries the mark and no other run does.`); return 0; }
+    if (!marks.wrong.length) { console.log(`MARKS OK   ${marks.marked} runs are marked in the output; in ${TEXT_SCRIPTS.map(name => `paper/${name}`).join(', ')} every marked run carries the mark and no other run does.`); return 0; }
     for (const line of marks.wrong) console.log(`MARKS WRONG paper/${line}.`);
     return marks.wrong.length;
   };
