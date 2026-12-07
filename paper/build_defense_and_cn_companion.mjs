@@ -48,6 +48,7 @@ if (fs.existsSync(htmlPath)) {
       .replace(/<em>([\s\S]*?)<\/em>/gi, '*$1*')
       .replace(/<code>([\s\S]*?)<\/code>/gi, '`$1`')
       .replace(/<br\s*\/?>/gi, '\n')
+      .replace(/(?<=[0-9)])<sup>([\s\S]*?)<\/sup>/gi, '^($1)') // an exponent stays readable: 0.05^(1/n)
       .replace(/&mdash;/g, '—')
       .replace(/&ndash;/g, '–')
       .replace(/&minus;/g, '−')

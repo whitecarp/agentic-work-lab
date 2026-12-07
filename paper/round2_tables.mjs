@@ -42,7 +42,7 @@
 // the supplementary material; the supplement has no LaTeX form.
 //
 // The manuscript's Table 8 prints the capability checklist with the deciding status of each of its rows.
-// The same rows with the status over counted runs only and the note on each row are Table S8 of the
+// The same rows with the status over counted runs only and the notes on single rows are Table S8 of the
 // supplement's Appendix J (round2_s08.html, HTML only), written here from the same description, so that
 // the two cannot disagree. The planned runs of the round and what became of them are Table S7 of the same
 // appendix (round2_s07.html), and its integrity and process figures are Table S9 (round2_s09.html).
@@ -147,7 +147,7 @@ const FIRST_TABLE = 6; // Tables 1 to 5 of the manuscript are written by hand in
 // The manuscript's generated tables by what they hold, and the tables that Appendix J of the supplement holds.
 const T = Object.freeze({ claims: FIRST_TABLE, bounds: FIRST_TABLE + 1, checklist: FIRST_TABLE + 2 });
 const MOVED_PLANNED = 'S7'; // the planned runs and what became of them
-const MOVED_CHECKLIST = 'S8'; // the checklist with the counted-runs view and a note on each row
+const MOVED_CHECKLIST = 'S8'; // the checklist with the counted-runs view and the notes on single rows
 const MOVED_INTEGRITY = 'S9'; // the integrity and process figures
 
 // PLANNED: the n planned for both sites together, from the table in section 12 of the sealed protocol
@@ -568,10 +568,10 @@ function tableBounds(both, owner, testerPlan) {
   };
 }
 
-// ---------- Table 8: the checklist; Table S8: the same rows with the counted-runs view and a note on each ----------
+// ---------- Table 8: the checklist; Table S8: the same rows with the counted-runs view and the notes ----------
 // One description gives both tables. The manuscript's Table 8 prints, for every row of the checklist, the
 // status that decides (over every recorded try). Table S8 of the supplement's Appendix J prints the same
-// rows with the status over counted runs only, which decides nothing, and the note on each row.
+// rows with the status over counted runs only, which decides nothing, and a note on the rows that have one.
 function checklistTables(both, owner) {
   const key = c => `${c.cell}/${c.platform}`;
   const deciding = both.checklist.all_recorded, beside = both.checklist.counted;
@@ -631,7 +631,7 @@ function checklistTables(both, owner) {
     'The count beside a status is the confirmed tries of all tries of the row.',
     sourceNote,
     ...(everyTryConfirmed.length ? [`${capital(listed)} ${everyTryConfirmed.length === 1 ? 'was confirmed on every try and stays' : 'were confirmed on every try and stay'} Partly confirmed, because no confirmed try exists at the second site.`] : []),
-    `Supplementary Table ${MOVED_CHECKLIST} adds the status over counted runs only, which decides nothing and differs in ${count(differing)} of the ${count(deciding.length)} rows, and a note on each row; Table I.13 of the supplementary material gives the counts behind each status.`,
+    `Supplementary Table ${MOVED_CHECKLIST} adds the status over counted runs only, which decides nothing and differs in ${count(differing)} of the ${count(deciding.length)} rows, and a note on the rows that have one; Table I.13 of the supplementary material gives the counts behind each status.`,
     flagsNote,
   ];
   const fullNotes = [sourceNote, [`The two views differ in ${count(differing)} of the ${count(deciding.length)} rows. `, ...flagsNote]];
@@ -1887,7 +1887,7 @@ function supChecklist(both) {
   }
   return {
     no: `${APPENDIX}.13`,
-    caption: `The capability checklist in full: for each of the ${count(sorted.length)} rows, the counts behind its status over every recorded try, which decides, and over the tries of counted runs only, which decides nothing (Annex A, section 6). Table ${T.checklist} of the manuscript gives the capabilities in words, and Table ${MOVED_CHECKLIST} of Appendix J the note on each row.`,
+    caption: `The capability checklist in full: for each of the ${count(sorted.length)} rows, the counts behind its status over every recorded try, which decides, and over the tries of counted runs only, which decides nothing (Annex A, section 6). Table ${T.checklist} of the manuscript gives the capabilities in words, and Table ${MOVED_CHECKLIST} of Appendix J a note on the rows that have one.`,
     cols: [
       { w: 4, head: 'Cell' }, { w: 11, head: 'Platform' }, { w: 12, head: 'View' }, { w: 19, head: 'Status' }, { w: 5, num: true, head: 'Tries' }, { w: 8, num: true, head: 'Confirmed tries' },
       { w: 8, head: 'At least 80% of tries confirmed' }, { w: 8, num: true, head: 'The tool confirmed' }, { w: 7, num: true, head: 'And the look agrees' }, { w: 8, head: 'Last three confirmed' }, { w: 10, head: 'Confirmed try at the second site' },

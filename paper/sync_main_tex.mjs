@@ -276,7 +276,7 @@ const preamble = String.raw`\documentclass[11pt,a4paper]{article}
 \captionsetup{font=small,skip=4pt}
 % The statements after the conclusion and the reference list are set in footnote-size type with single line spacing.
 \renewcommand{\bibfont}{\footnotesize\setstretch{1.0}}
-\setlength{\bibsep}{2pt plus 0.3ex}
+\setlength{\bibsep}{0pt plus 0.3ex}
 % Less white space above and below a heading (the heading fonts are those of the article class).
 \makeatletter
 \renewcommand\section{\@startsection{section}{1}{\z@}{-2.0ex \@plus -.6ex \@minus -.2ex}{0.9ex \@plus .2ex}{\normalfont\Large\bfseries}}
