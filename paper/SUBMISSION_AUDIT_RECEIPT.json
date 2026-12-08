@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-08T09:29:15.293Z",
+  "generatedAt": "2026-12-08T10:02:56.973Z",
   "author": "HuaiCheng Sheng",
   "affiliation": "Agentic Work Lab, Hangzhou Chengxin Holding Group Co., Ltd., Hangzhou, Zhejiang, China",
   "orcid": "0009-0003-2900-6377",
   "email": "ZackSheng@gmail.com",
-  "totalDeliverablesVerified": 19,
+  "totalDeliverablesVerified": 20,
   "journalLimits": {
     "journal": "Information and Software Technology",
     "wordCount": {
       "formula": "(running text + text of the algorithms + reference list) + 200 x (tables + figures)",
-      "runningTextAndAlgorithmWords": 11159,
+      "runningTextAndAlgorithmWords": 11157,
       "referenceListWords": 1049,
       "references": 38,
       "tables": 8,
       "figures": 2,
       "algorithms": 2,
       "wordsPerTableOrFigure": 200,
-      "total": 14208,
+      "total": 14206,
       "limitSetHere": 14300,
       "journalLimit": 15000
     },
@@ -36,14 +36,14 @@
     {
       "file": "manuscript.pdf",
       "role": "Main manuscript (single-column A4 print of the HTML page), built by build_publication_pdf.mjs; the page count for the journal is that of the LaTeX build of main.tex",
-      "bytes": 816248,
-      "sha256": "63fd93c3152324375d3c875394ab489d625b034bc509dba879f5867ce2e004b7"
+      "bytes": 978212,
+      "sha256": "32bc372d9c2bad1fb632234f84eb11df8f598d8da0852727781de7746e4cfcf5"
     },
     {
       "file": "supplementary_material.pdf",
       "role": "Online supplementary material (Appendices A–J; Appendix J holds Supplementary Tables S1–S11, Supplementary Figures S1–S3, Supplementary Algorithm S1 and the unabridged text of Sections 3 to 6, 7.2, 7.3 and 8 and of four end statements)",
-      "bytes": 12086265,
-      "sha256": "77bac6d2a766194f7707d42367e58aa822edd34ba3444c2ad623f4010f75cdd5"
+      "bytes": 13950815,
+      "sha256": "e44a48e0a5c1b42ff2913295fec5014dba5c2fb4276da34e3db640c2a92abeba"
     },
     {
       "file": "graphical_abstract.pdf",
@@ -54,44 +54,50 @@
     {
       "file": "graphical_abstract.svg",
       "role": "Graphical Abstract Vector Source (1328x531 SVG)",
-      "bytes": 6015,
-      "sha256": "91f689db94c4c046d2ed2783934d569deda1d0e24f3169e8a9f3cd4d5c9cf8ad"
+      "bytes": 6074,
+      "sha256": "9ad1919150055fe839f7c5b66d905ae7d9954a9e48152b575044255e4ac770e3"
     },
     {
       "file": "highlights.pdf",
       "role": "Highlights (five bullets, each at most 85 characters)",
-      "bytes": 36642,
-      "sha256": "4102743bb9b953cd85bc9ea996b1cbfa789600107f3f24890b8006a67580a308"
+      "bytes": 72358,
+      "sha256": "1d3c07144a3a6362729908540f547996160f58e6e5a07e6d85ffc506966b738b"
     },
     {
       "file": "highlights.md",
       "role": "Elsevier Research Highlights Markdown Source",
-      "bytes": 1314,
-      "sha256": "ededc06eaa9720bb3f1f601a1c03f7588f630c323ff895be319f100df6fad1df"
+      "bytes": 1332,
+      "sha256": "1a758dee515a3cfbc0b8d419bac5f74f6436d8b7e882a0b55877cb346c5a2198"
+    },
+    {
+      "file": "highlights.docx",
+      "role": "Editable Word Highlights for Elsevier Editorial Manager (five bullets, each at most 85 characters)",
+      "bytes": 2546,
+      "sha256": "b77f9666c87b3f3398effd58bd8c89758ad968d1344da2631ff031c49706bcc2"
     },
     {
       "file": "declarations_and_credit.pdf",
       "role": "CRediT Author Statement, Competing Interest, Funding & Code Metadata Table (C1–C9)",
-      "bytes": 99921,
-      "sha256": "85ed6b52e7de52a8268c7503f37e4adc0f1248dc6553fd1dd115d26290b1d9ce"
+      "bytes": 155291,
+      "sha256": "c0b34bd4b79a62fd5d8fd9ac617d40481ff85707654fd61377ccaa962149ef86"
     },
     {
       "file": "declarations_and_credit.md",
       "role": "Declarations & CRediT Source",
-      "bytes": 7325,
-      "sha256": "8705dad6283911319f393b93e22df3feb117c7c9786e0207649e89b35ee7aeb1"
+      "bytes": 7372,
+      "sha256": "031c7db5877110b1a92594efcf10abede4ea101acdbdc5af698b99b95035d51b"
     },
     {
       "file": "cover_letter_IST.pdf",
       "role": "Cover letter for Information and Software Technology",
-      "bytes": 47434,
-      "sha256": "72fef33ff5f821165f061bdbb06fdcf0285d3bae01330c9764828a6552ea83dc"
+      "bytes": 94089,
+      "sha256": "5c775f983a356c47cec5ab7ae8fa8028b22ed59dd17987fb6db461302be063ac"
     },
     {
       "file": "cover_letter_IST.md",
       "role": "Cover letter for Information and Software Technology, Markdown source",
-      "bytes": 5412,
-      "sha256": "53b22a1299cf75f1ceab1390b3205334b014e44ecaae20a3b9dd9381838d2459"
+      "bytes": 5438,
+      "sha256": "af9ec6b7c839a8d22cc71eccbe8af70b3d3b5da1f8b4cdbbd178e010939fb874"
     },
     {
       "file": "cover_letter.pdf",
@@ -120,32 +126,32 @@
     {
       "file": "main.tex",
       "role": "LaTeX source generated from the same HTML as manuscript.pdf (sync_main_tex.mjs)",
-      "bytes": 110325,
-      "sha256": "3fea37d5dfad255f0483d6e4c9bb12cd443ed2bbe1ca7bb5ae6b08f2047005be"
+      "bytes": 110312,
+      "sha256": "6deaa03e89f0f1871da21da8dc4d90f7d00969630653b3d97b9a04444a024d38"
     },
     {
       "file": "references.bib",
       "role": "BibTeX references (38 entries, all cited; DOIs checked against Crossref)",
-      "bytes": 13443,
-      "sha256": "8d01783b9adf2be44aba7d24b109f83c84e4a308b909f1c842e7189bd7f16aff"
+      "bytes": 13817,
+      "sha256": "bda81df5508c9fa505c72e9e1f604b1e00c4b0e20e07bbb9c18354d175562b19"
     },
     {
       "file": "figures/fig1.pdf",
       "role": "Figure 1 for main.tex (exported from the manuscript SVG)",
-      "bytes": 41684,
-      "sha256": "63c2d895e6e7c10b2fa9b3729acef15cfbd0e2fb1ab957cae302a4dc6a26a6d5"
+      "bytes": 70877,
+      "sha256": "4b123fd384161e3e80fe2ff0f1a7b621d58185407865a6ac43a2a611188ab463"
     },
     {
       "file": "figures/fig2.pdf",
       "role": "Figure 2 for main.tex",
-      "bytes": 36902,
-      "sha256": "3e1b38da8d79c29b3317d715ffa8651419d7fe390e3beb7026d4735b8463d97d"
+      "bytes": 63203,
+      "sha256": "05204aedc736b629bda075a20aa6c53503d10ef74dcb964188748d00eec20687"
     },
     {
       "file": "paper_metrics_summary.json",
       "role": "Round-one figures (Tables 2 to 5, Supplementary Tables S4 and S5, heartbeat; keys keep the former table numbers, see the script's header), recomputed by reproduce_paper_tables.mjs",
-      "bytes": 14575,
-      "sha256": "b97dbe5a0f71fd92667ce51a206e6b2bfbd3619f57147d95fa7c4e9109ac0bf1"
+      "bytes": 15171,
+      "sha256": "f453e4e9efeacdd6e2350e6cfc7d94307b02656aecd4d97cc02f38a3305ec95a"
     }
   ]
 }

@@ -378,7 +378,7 @@ const htmlManuscript = `<!DOCTYPE html>
       <td>No</td>
     </tr>
     <tr class="total-row">
-      <td><strong>Agentic Work Lab &amp; CrossCast (This Study)</strong></td>
+      <td>Agentic Work Lab &amp; CrossCast (This Study)</td>
       <td>File-mediated state handoffs (GPT, Claude, DS)</td>
       <td>Deterministic <code>planRun</code> + OS lock</td>
       <td><code>--confirm</code> Plan Hash + Stream SHA-256</td>
@@ -410,7 +410,7 @@ const htmlManuscript = `<!DOCTYPE html>
 <p class="noindent">The round-one evaluation draws on records with different sampling windows, which are kept separate: the operational journal (69 records; 46 timestamped on 26 and 27 October; exported on 28 October); the scheduled heartbeat trace (28 October); the channel snapshot (55 records, 28 October); the release record of <em>I Watched It For You (v3)</em> (2&ndash;3 November); the media manifest (30 versions, checked on 3 November); and the <em>CrossCast</em> code at commit <code>75b7abc</code> (3 November, UTC&minus;6). The journal and the heartbeat (28 October, 12:37 UTC+8) predate the first public commit of the gate function (28 October, 16:47 UTC+8) and of any <em>CrossCast</em> code (29 October); they record the operating procedure that these artifacts encode, not runs of the published code. Both repositories, and the laboratory's line-up of AI tools, have changed since; every round-one figure and role description refers to these files and commits.</p>
 
 <h3>3.4 Round Two: A Sealed Field Protocol on Real Accounts</h3>
-<p class="noindent">Round two answers RQ4, because the round-one evidence is thin once it is described accurately: the operational journal predates the published code, no live run called the gate function, at-most-once submission rested on one five-platform release with one in-doubt case, and no delete had been tried on a real account. It tests the same four layers again, with records made as things happen, on one frozen version of the software. Its protocol and Annex A, which defines every figure the analysis computes, are published under <code>docs/round2</code> (Appendix I).</p>
+<p class="noindent">Round two answers RQ4, because the round-one evidence is thin once it is described accurately: the operational journal predates the published code, no live run called the gate function, at-most-once submission rested on one five-platform release with one in-doubt case, and no delete had been tried on a real account. It tests the same four layers again, with records made as things happen, on one frozen version of the software. Its protocol and Annex A, defining every computed figure, are published under <code>docs/round2</code> (supplementary Appendix I).</p>
 
 <p><strong>Claims.</strong> The protocol states nine claims, each with the one observation that refutes it; one such observation suffices, wherever in the counted phase it is recorded. They are three claims for the gate (1a to 1c), one for plan binding (2), two for the receipt (3a and 3b) and three for read-back, edit and delete (4a to 4c); Section 6.6 tabulates each beside its test, with three limits that the protocol stated beforehand. The Annex A figures that the protocol names as the test of each claim and the bounds described below are the confirmatory results; every other figure is descriptive.</p>
 

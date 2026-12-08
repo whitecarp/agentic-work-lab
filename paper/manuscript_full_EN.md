@@ -113,7 +113,7 @@ Reasoning-and-acting paradigms such as ReAct (Yao et al., 2023) and Reflexion (S
        No read-back verification
        No
 
-       **Agentic Work Lab & CrossCast (This Study)**
+       Agentic Work Lab & CrossCast (This Study)
        File-mediated state handoffs (GPT, Claude, DS)
        Deterministic `planRun` + OS lock
        `--confirm` Plan Hash + Stream SHA-256
@@ -150,7 +150,7 @@ The round-one evaluation draws on records with different sampling windows, which
 
 ### 3.4 Round Two: A Sealed Field Protocol on Real Accounts
 
-Round two answers RQ4, because the round-one evidence is thin once it is described accurately: the operational journal predates the published code, no live run called the gate function, at-most-once submission rested on one five-platform release with one in-doubt case, and no delete had been tried on a real account. It tests the same four layers again, with records made as things happen, on one frozen version of the software. Its protocol and Annex A, which defines every figure the analysis computes, are published under `docs/round2` (Appendix I).
+Round two answers RQ4, because the round-one evidence is thin once it is described accurately: the operational journal predates the published code, no live run called the gate function, at-most-once submission rested on one five-platform release with one in-doubt case, and no delete had been tried on a real account. It tests the same four layers again, with records made as things happen, on one frozen version of the software. Its protocol and Annex A, defining every computed figure, are published under `docs/round2` (supplementary Appendix I).
 
 **Claims.** The protocol states nine claims, each with the one observation that refutes it; one such observation suffices, wherever in the counted phase it is recorded. They are three claims for the gate (1a to 1c), one for plan binding (2), two for the receipt (3a and 3b) and three for read-back, edit and delete (4a to 4c); Section 6.6 tabulates each beside its test, with three limits that the protocol stated beforehand. The Annex A figures that the protocol names as the test of each claim and the bounds described below are the confirmatory results; every other figure is descriptive.
 

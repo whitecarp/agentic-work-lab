@@ -11,7 +11,7 @@ overleaf = ['main.tex', 'references.bib'] + [f'figures/fig{i}.pdf' for i in rang
 complete = overleaf + [
     'manuscript.pdf', 'supplementary_material.pdf',
     'graphical_abstract.pdf', 'graphical_abstract.svg',
-    'highlights.pdf', 'highlights.md',
+    'highlights.pdf', 'highlights.md', 'highlights.docx',
     'declarations_and_credit.pdf', 'declarations_and_credit.md',
     'cover_letter_IST.pdf', 'cover_letter_IST.md',
 ]

@@ -22,6 +22,7 @@ const requiredDeliverables = [
   { file: 'graphical_abstract.svg', role: 'Graphical Abstract Vector Source (1328x531 SVG)' },
   { file: 'highlights.pdf', role: 'Highlights (five bullets, each at most 85 characters)' },
   { file: 'highlights.md', role: 'Elsevier Research Highlights Markdown Source' },
+  { file: 'highlights.docx', role: 'Editable Word Highlights for Elsevier Editorial Manager (five bullets, each at most 85 characters)' },
   { file: 'declarations_and_credit.pdf', role: 'CRediT Author Statement, Competing Interest, Funding & Code Metadata Table (C1–C9)' },
   { file: 'declarations_and_credit.md', role: 'Declarations & CRediT Source' },
   { file: 'cover_letter_IST.pdf', role: 'Cover letter for Information and Software Technology' },
