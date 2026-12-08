@@ -3,14 +3,14 @@
   "packages": [
     {
       "file": "SCI_Submission_Overleaf_Package.zip",
-      "bytes": 134608,
-      "sha256": "92d8f803a39833acd710facf38671670d8380fa68dab573dea791f1584466535",
+      "bytes": 161300,
+      "sha256": "445a83a1a89ecb6ce257bbfe8d37672215397c014f978eb54a8e6eabc125bc58",
       "members": [
         {
           "name": "main.tex",
-          "bytes": 110501,
-          "crc32": "6b3b5496",
-          "sha256": "85875c5620f575299f4266011b28de5604843521a74868aded3ca7b168c0c641"
+          "bytes": 109903,
+          "crc32": "39b6f426",
+          "sha256": "ac9d4109b6480f23744d0850279f20bf07444a11532057fb33e27515b87a8d97"
         },
         {
           "name": "references.bib",
@@ -21,27 +21,27 @@
         {
           "name": "figures/fig1.pdf",
           "bytes": 70877,
-          "crc32": "0a00a477",
-          "sha256": "4b123fd384161e3e80fe2ff0f1a7b621d58185407865a6ac43a2a611188ab463"
+          "crc32": "a6e0b01c",
+          "sha256": "afc3d91b29d2a3a34d538e7e390b04ae369a05536e38e038f6fa8c67807c1555"
         },
         {
           "name": "figures/fig2.pdf",
-          "bytes": 37014,
-          "crc32": "811f0d5f",
-          "sha256": "952f7acb3ad2d64b652e3f1d999298c26442b1e4576c65cf1548a0dd733040af"
+          "bytes": 63407,
+          "crc32": "7bbf400c",
+          "sha256": "41da90b01f8daaa5c30f12ca22ea33673389229d010f3912ed60b98dfda3e496"
         }
       ]
     },
     {
       "file": "SCI_Submission_Complete_Package.zip",
-      "bytes": 4712026,
-      "sha256": "588a39f9c28e4ddf67fda9efe87f792d88ca8695549ad8bdf46b2ad9014cab82",
+      "bytes": 6030108,
+      "sha256": "a08d4417d1ee1333fc43cd66e40776ab6c3b2dada6caf28c5118c55374a17120",
       "members": [
         {
           "name": "main.tex",
-          "bytes": 110501,
-          "crc32": "6b3b5496",
-          "sha256": "85875c5620f575299f4266011b28de5604843521a74868aded3ca7b168c0c641"
+          "bytes": 109903,
+          "crc32": "39b6f426",
+          "sha256": "ac9d4109b6480f23744d0850279f20bf07444a11532057fb33e27515b87a8d97"
         },
         {
           "name": "references.bib",
@@ -52,32 +52,32 @@
         {
           "name": "figures/fig1.pdf",
           "bytes": 70877,
-          "crc32": "0a00a477",
-          "sha256": "4b123fd384161e3e80fe2ff0f1a7b621d58185407865a6ac43a2a611188ab463"
+          "crc32": "a6e0b01c",
+          "sha256": "afc3d91b29d2a3a34d538e7e390b04ae369a05536e38e038f6fa8c67807c1555"
         },
         {
           "name": "figures/fig2.pdf",
-          "bytes": 37014,
-          "crc32": "811f0d5f",
-          "sha256": "952f7acb3ad2d64b652e3f1d999298c26442b1e4576c65cf1548a0dd733040af"
+          "bytes": 63407,
+          "crc32": "7bbf400c",
+          "sha256": "41da90b01f8daaa5c30f12ca22ea33673389229d010f3912ed60b98dfda3e496"
         },
         {
           "name": "manuscript.pdf",
-          "bytes": 806758,
-          "crc32": "2c072d6d",
-          "sha256": "d137ff19ba3781f7bb72ab81680cbfbbd953a1196d0b16767618a9559ab15f1a"
+          "bytes": 976221,
+          "crc32": "17e4a0ff",
+          "sha256": "6441cc491201c2a9501dcaf9c8dcb590cd12abf9aff6e1b3064e9bc3b445f414"
         },
         {
           "name": "supplementary_material.pdf",
-          "bytes": 12093803,
-          "crc32": "7518efff",
-          "sha256": "52a4a52bdbd740dd6fb77dcc317ddd1e922e59dbeffb83e7f8fb47aa63c5230c"
+          "bytes": 13962334,
+          "crc32": "d40517dc",
+          "sha256": "94d3e356c58a0970272981185159438d7f3b0f44b090680944b06777dc937cbe"
         },
         {
           "name": "graphical_abstract.pdf",
-          "bytes": 42928,
-          "crc32": "8a9f6ff0",
-          "sha256": "6fb75d0565c1697e6cc7d8581f50112349ee05561f58e23a23ee0599f82d360a"
+          "bytes": 72069,
+          "crc32": "84351d44",
+          "sha256": "a340344622f7cc8950dd9c1b06ed7c35827b2669b8c2b0bd04bb75816efe002a"
         },
         {
           "name": "graphical_abstract.svg",
@@ -88,8 +88,8 @@
         {
           "name": "highlights.pdf",
           "bytes": 72358,
-          "crc32": "e4e9b6d6",
-          "sha256": "1d3c07144a3a6362729908540f547996160f58e6e5a07e6d85ffc506966b738b"
+          "crc32": "bdd34f1e",
+          "sha256": "1d2d4a0b4d8c7e5ec7a96a62cbd9fcfc503482522302d5766a358e1c0b4569a1"
         },
         {
           "name": "highlights.md",
@@ -105,9 +105,9 @@
         },
         {
           "name": "declarations_and_credit.pdf",
-          "bytes": 99963,
-          "crc32": "a4a0ceaf",
-          "sha256": "d7e3f6baf662e61fee230f5b42c0e482ff3caf29032d5d4a8bf5986ff1830753"
+          "bytes": 155350,
+          "crc32": "b902a2ce",
+          "sha256": "40b9b9fb8065a8af23d3dfeb7cd2eddc71c537b2dd85200c3b212b21e2fda3a6"
         },
         {
           "name": "declarations_and_credit.md",
@@ -117,15 +117,15 @@
         },
         {
           "name": "cover_letter_IST.pdf",
-          "bytes": 49379,
-          "crc32": "0c6dcfb4",
-          "sha256": "8fc1f02e123c5d591f626a599b0827c1186aad7d460d6516d818586a07c51be1"
+          "bytes": 96378,
+          "crc32": "c2e15a57",
+          "sha256": "6e18e1e9ca7321612da834df7a8f362af8cbdeba64211ef0b0a679effe3e6159"
         },
         {
           "name": "cover_letter_IST.md",
-          "bytes": 6668,
-          "crc32": "5cfa6a4d",
-          "sha256": "fed47a6084428a9cd49f6aa427b128378571b5fdcedf6aa1685555b424401623"
+          "bytes": 6664,
+          "crc32": "1c43a650",
+          "sha256": "542c72a386d5e7140f49463bfdda3762f1adc122d9bdc56258df8562f14370a8"
         }
       ]
     }
