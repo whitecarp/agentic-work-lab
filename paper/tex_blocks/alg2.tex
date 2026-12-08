@@ -11,7 +11,7 @@
 \If{$\text{Exists}(\text{path}) \land \neg\text{resume}$} \textbf{abort} \texttt{attempt\_exists} \Comment{never reset an attempt to upload again} \EndIf
 \If{$\text{resume} \land \text{Exists}(\text{path})$} $\mathcal{R}_p \gets \text{Load}(\text{path})$; require the same $H_{\text{media}}$ and $\text{acct}_p$, else \textbf{abort} \texttt{receipt\_conflict} \EndIf
 \If{$\text{resume} \land \neg\text{Exists}(\text{path})$ and the publication record shows media selected or a press attempted} \textbf{abort} \texttt{receipt\_missing} \EndIf
-\If{$\mathcal{R}_p.f_{\text{submit}} = \text{true} \land \neg\text{PlatformShowsUnsubmittedDraft}()$} \textbf{abort} \texttt{already\_submitted} \EndIf
+\If{$\mathcal{R}_p.f_{\text{submit}} = \text{true} \land \neg\text{PlatformShowsUnsubmittedDraft}(\mathcal{R}_p)$} \textbf{abort} \texttt{already\_submitted} \EndIf
 \State $\text{VerifySHA256}(P.\text{media}, P.\text{covers})$; select media; $\mathcal{R}_p.\text{media\_selected} \gets \text{true}$; $\text{PersistAtomically}(\mathcal{R}_p)$
 \State $\mathcal{R}_p.\sigma_p \gets \texttt{UNKNOWN}$; $\mathcal{R}_p.f_{\text{submit}} \gets \text{true}$; $\text{PersistAtomically}(\mathcal{R}_p)$ \Comment{before the click}
 \State $\text{PressFinalSubmitOnce}()$ \Comment{a single Share / Post / Publish press}

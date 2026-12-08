@@ -1,10 +1,10 @@
 \begin{algorithm}[htbp]
-\caption{Deterministic Sole-Operator \& Temporal Scheduling Gate (\texttt{planRun} \& \texttt{verifyScheduledRun})}
+\caption{Deterministic Sole-Operator \& Temporal Scheduling Gate (\texttt{planRun})}
 \label{alg:planrun}
 \footnotesize
 \begin{algorithmic}[1]
-\Require Context tuple $\mathcal{S} = (e, o, f_{\text{stop}}, f_{\text{run}}, t_{\text{now}}, \mathcal{J})$; run trace record $R$
-\Ensure Gate decision tuple $(\text{decision}, \text{reason}, \mathcal{D})$ and boolean verification result $v$
+\Require Context tuple $\mathcal{S} = (e, o, f_{\text{stop}}, f_{\text{run}}, t_{\text{now}}, \mathcal{J})$
+\Ensure Gate decision tuple $(\text{decision}, \text{reason}, \mathcal{D})$
 \State $t_{\text{cur}} \gets \text{ParseEpoch}(t_{\text{now}})$
 \If{$\neg \text{IsFinite}(t_{\text{cur}})$} \textbf{throw} \texttt{Error("Invalid current time")} \EndIf
 \If{$e = \varnothing \lor e \neq o$} \Return $(\texttt{"skip"}, \texttt{"not\_owner"}, \emptyset)$ \EndIf

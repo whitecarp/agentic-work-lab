@@ -1,16 +1,39 @@
+// Checks the submission files next to this script and records what it found in SUBMISSION_AUDIT_RECEIPT.json: every
+// deliverable with its size and SHA-256, the journal's limits (length, abstract, highlights) and the parity of the
+// texts that exist in more than one file.
+//
+//   node paper/verify_all_submission_artifacts.mjs           runs every check and writes the receipt
+//   node paper/verify_all_submission_artifacts.mjs --check   runs every check, writes nothing, and fails if the
+//                                                            receipt on disk does not say what the files say now
+//
+// Run it after the builders and before paper/reference_update/build_zips.py, which holds each member of the two
+// packages against this receipt and writes SUBMISSION_PACKAGE_HASHES.json.
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
+import zlib from 'zlib';
 import { fileURLToPath } from 'url';
 
-const paperDir = path.dirname(fileURLToPath(import.meta.url)); // hashes the files next to this script
+const paperDir = path.dirname(fileURLToPath(import.meta.url)); // checks the files next to this script
+
+const options = process.argv.slice(2);
+const checkOnly = options.includes('--check');
+const unknownOptions = options.filter(option => option !== '--check');
+if (unknownOptions.length) throw new Error(`Unknown option: ${unknownOptions.join(' ')}. The only option is --check.`);
+
+// A text file is read with LF line endings, whatever the checkout made of them.
+const readText = file => fs.readFileSync(path.join(paperDir, file), 'utf8').replace(/\r\n/g, '\n');
+
+// A text deliverable is hashed with LF line endings too: its entry is then the same on a checkout that turned the
+// line endings into CRLF, and it equals the hash of the member that build_zips.py stores in the packages.
+const TEXT_DELIVERABLE = /\.(?:tex|bib|md|svg|json)$/;
+const HASHING = 'SHA-256 of the file as stored; of a text deliverable (.tex, .bib, .md, .svg, .json), SHA-256 of the file with LF line endings. "bytes" is the length of what was hashed.';
 
 function sha256File(filePath) {
-  const hash = crypto.createHash('sha256');
-  const data = fs.readFileSync(filePath);
-  hash.update(data);
+  let data = fs.readFileSync(filePath);
+  if (TEXT_DELIVERABLE.test(filePath)) data = Buffer.from(data.toString('latin1').replace(/\r\n/g, '\n'), 'latin1');
   return {
-    sha256: hash.digest('hex'),
+    sha256: crypto.createHash('sha256').update(data).digest('hex'),
     bytes: data.length
   };
 }
@@ -58,20 +81,33 @@ for (const item of requiredDeliverables) {
 // 7 December 2026), checked on the files as built.
 //
 // Length. The guide allows a research paper 15,000 words; the references and the appendices of the submission
-// count, and each table and each figure counts as 200 words. This script holds the manuscript to 14,300, so that a
-// counter which reads a word differently still stays under the journal's limit:
+// count, and each table and each figure counts as 200 words. Two counts are made, and the receipt says of each what
+// it takes in.
+//
+// The first is the count that this script holds to 14,300, so that a counter which reads a word differently still
+// stays under the journal's limit:
 //
 //   (running text + text of the algorithms + reference list) + 200 x (tables + figures) <= 14,300
 //
 // Running text is main.tex from \begin{document} to the bibliography, counted as texcount counts "Words in text":
-// the abstract, the keywords, the end statements and the text of the two algorithms are in; headings, captions,
-// labels, citation commands, mathematics and everything inside a table or a figure environment are out (a table or
-// a figure is counted at the flat rate, with its caption and its notes). A word is a run of letters and digits
-// that may hold single hyphens, apostrophes and full stops: "at-most-once" is one word and "2,737" is two.
-// The reference list is every entry of references.bib that main.tex cites, worded as the apalike style prints it
-// and counted by the same rule. Compared with texcount 3.1.1 on main.tex and on the built reference list
-// (texcount -merge -incbib): the reference list comes out equal, and the running text higher by the nine words in
-// the titles of the two invariants and the proposition, which texcount skips.
+// the abstract, the keywords, the end statements and the text of the two algorithms are in; the title and the
+// author block, headings, captions, labels, citation commands, mathematics and everything inside a table or a
+// figure environment are out (a table or a figure is counted at the flat rate, with its caption and its notes).
+// A word is a run of letters and digits that may hold single hyphens, apostrophes and full stops: "at-most-once"
+// is one word and "2,737" is two. The reference list is every entry of references.bib that main.tex cites, worded
+// as the apalike style prints it and counted by the same rule. Compared with texcount 3.1.1 on main.tex and on
+// the built reference list (texcount -merge -incbib): the reference list comes out equal, and the running text
+// higher by the nine words in the titles of the two invariants and the proposition, which texcount skips.
+//
+// The second is the manuscript as printed: every word of manuscript_print.html, the page that manuscript.pdf is
+// printed from, outside its tables and its figures, which again count 200 each. It takes in what the first count
+// leaves out (the title and the author block, the section headings with their numbers, the citations in the text
+// and the mathematics as they are printed, the captions of the algorithms), and it counts the reference list as
+// that page prints it. The LaTeX build of main.tex prints a longer reference list (the apalike style names every
+// author), so the same total is also given with that list in place of the page's. The total of the page is held to
+// the journal's own 15,000. The other is reported, with a warning if it is higher: the LaTeX build prints a little
+// more again ("and" for "&" in a citation, the numbers of the algorithms' lines, a typographic apostrophe that a
+// counter may read as a break), which only a count of the built PDF shows.
 const IST_WORD_LIMIT = 15000;
 const IST_WORDS_PER_TABLE_OR_FIGURE = 200;
 const WORD_GATE = 14300;
@@ -189,30 +225,132 @@ function referenceList(tex, bib) {
   return { words, references: cited.length };
 }
 
-const mainTex = fs.readFileSync(path.join(paperDir, 'main.tex'), 'utf8');
+const mainTex = readText('main.tex');
 const text = runningText(mainTex);
-const references = referenceList(mainTex, fs.readFileSync(path.join(paperDir, 'references.bib'), 'utf8'));
+const references = referenceList(mainTex, readText('references.bib'));
 const istTotal = text.words + references.words + IST_WORDS_PER_TABLE_OR_FIGURE * (text.tables + text.figures);
 const istSum = `${text.words} (running text and algorithms) + ${references.words} (reference list, ${references.references} entries) + ${IST_WORDS_PER_TABLE_OR_FIGURE} x (${text.tables} tables + ${text.figures} figures) = ${istTotal}`;
 if (istTotal > WORD_GATE) {
   throw new Error(`Word count over the limit of ${WORD_GATE} that this script sets (the journal allows ${IST_WORD_LIMIT}): ${istSum}`);
 }
 
+// The manuscript as printed.
+//
+// The named character references that the pages use. One that is missing here stops the script, so that no text
+// is counted or compared wrongly.
+const ENTITIES = {
+  amp: '&', lt: '<', gt: '>', quot: '"', apos: '\'', nbsp: ' ', ndash: '–', mdash: '—', lsquo: '‘', rsquo: '’',
+  ldquo: '“', rdquo: '”', hellip: '…', minus: '−', times: '×', le: '≤', ge: '≥', ne: '≠',
+  larr: '←', rarr: '→', and: '∧', or: '∨', not: '¬', isin: '∈', cup: '∪', empty: '∅',
+  dagger: '†', sigma: 'σ', tau: 'τ', ouml: 'ö'
+};
+
+// The text of a piece of HTML: comments and tags out, character references read. A tag that marks words inside a
+// sentence leaves no space behind, so that a word which is partly in italics stays one word.
+function htmlText(html, file) {
+  const plain = html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<\/?(?:em|strong|code|sub|sup|span|a|i|b)(?:\s[^>]*)?>/g, '').replace(/<[^>]*>/g, ' ');
+  return plain.replace(/&(#[xX][0-9a-fA-F]+|#[0-9]+|[a-zA-Z][a-zA-Z0-9]*);/g, (whole, name) => {
+    if (name[0] === '#') return String.fromCodePoint(/^#[xX]/.test(name) ? parseInt(name.slice(2), 16) : parseInt(name.slice(1), 10));
+    if (!Object.prototype.hasOwnProperty.call(ENTITIES, name)) throw new Error(`${file}: the character reference ${whole} is not in the table ENTITIES of this script; add it there`);
+    return ENTITIES[name];
+  });
+}
+
+// Takes every element with the given tag and class out of the page, with all that it holds.
+function cutElements(page, tag, className, file) {
+  const open = new RegExp(`<${tag}(?=[\\s>])[^>]*\\sclass="(?:[^"]*\\s)?${className}(?:\\s[^"]*)?"[^>]*>`, 'g');
+  const edge = new RegExp(`<${tag}(?=[\\s>])|</${tag}>`, 'g');
+  const pieces = [];
+  let rest = '';
+  let last = 0;
+  let m;
+  while ((m = open.exec(page))) {
+    edge.lastIndex = m.index;
+    let depth = 0;
+    let end = -1;
+    let e;
+    while ((e = edge.exec(page))) {
+      depth += e[0][1] === '/' ? -1 : 1;
+      if (depth === 0) { end = edge.lastIndex; break; }
+    }
+    if (end < 0) throw new Error(`${file}: a <${tag} class="${className}"> is not closed`);
+    pieces.push(page.slice(m.index, end));
+    rest += `${page.slice(last, m.index)} `;
+    last = end;
+    open.lastIndex = end;
+  }
+  return { rest: rest + page.slice(last), pieces };
+}
+
+function printedManuscript(html, file) {
+  const from = html.search(/<body[\s>]/);
+  const to = html.lastIndexOf('</body>');
+  if (from < 0 || to < from) throw new Error(`${file}: <body> not found`);
+  let page = html.slice(from, to).replace(/<!--[\s\S]*?-->/g, ' ');
+  const take = (tag, className) => { const cut = cutElements(page, tag, className, file); page = cut.rest; return cut.pieces; };
+  const words = pieces => pieces.reduce((sum, piece) => sum + countWords(htmlText(piece, file)), 0);
+  const tables = take('table', 'sci-table');
+  const figures = take('div', 'figure-box');
+  if (/<(?:table|svg|img)[\s>]/.test(page)) throw new Error(`${file}: a table or a picture stands outside the elements that this script counts as tables (table.sci-table) and figures (div.figure-box)`);
+  const title = [...take('h1', 'paper-title'), ...take('div', 'author-block')];
+  const abstract = take('div', 'abstract-box');
+  const algorithms = take('div', 'algo-box');
+  const list = take('ol', 'ref-list');
+  if (title.length !== 2 || abstract.length !== 1 || list.length !== 1) throw new Error(`${file}: the title (h1.paper-title), the author block (div.author-block), the abstract (div.abstract-box) or the reference list (ol.ref-list) was not found once each`);
+  const headings = [];
+  page = page.replace(/<(h[1-6])(?=[\s>])[^>]*>[\s\S]*?<\/\1>/g, whole => { headings.push(whole); return ' '; });
+  const parts = {
+    titleAndAuthorBlockWords: words(title),
+    abstractAndKeywordWords: words(abstract),
+    headingWords: words(headings),
+    textWords: words([page]),
+    algorithmWords: words(algorithms),
+    referenceListWords: words(list)
+  };
+  return {
+    parts,
+    wordsOutsideTablesAndFigures: Object.values(parts).reduce((sum, n) => sum + n, 0),
+    wordsInsideTablesAndFigures: words(tables) + words(figures),
+    tables: tables.length,
+    figures: figures.length,
+    algorithms: algorithms.length,
+    references: (list[0].match(/<li[\s>]/g) || []).length
+  };
+}
+
+const printed = printedManuscript(readText('manuscript_print.html'), 'manuscript_print.html');
+for (const [what, inPage, inTex] of [['tables', printed.tables, text.tables], ['figures', printed.figures, text.figures], ['algorithms', printed.algorithms, text.algorithms], ['references', printed.references, references.references]]) {
+  if (inPage !== inTex) throw new Error(`manuscript_print.html has ${inPage} ${what} and main.tex has ${inTex}; rebuild both (build_publication_pdf.mjs, then sync_main_tex.mjs)`);
+}
+const printedTotal = printed.wordsOutsideTablesAndFigures + IST_WORDS_PER_TABLE_OR_FIGURE * (printed.tables + printed.figures);
+const printedTotalLatexList = printedTotal - printed.parts.referenceListWords + references.words;
+const printedSum = `${printed.wordsOutsideTablesAndFigures} (every printed word outside the tables and figures) + ${IST_WORDS_PER_TABLE_OR_FIGURE} x (${printed.tables} tables + ${printed.figures} figures) = ${printedTotal}; with the reference list of the LaTeX build (${references.words} words in place of ${printed.parts.referenceListWords}) ${printedTotalLatexList}`;
+if (printedTotal > IST_WORD_LIMIT) {
+  throw new Error(`The manuscript as printed is over the journal's limit of ${IST_WORD_LIMIT} words: ${printedSum}`);
+}
+if (printedTotalLatexList > IST_WORD_LIMIT) {
+  console.warn(`Warning: with the reference list of the LaTeX build the manuscript as printed has ${printedTotalLatexList} words; the journal allows ${IST_WORD_LIMIT}.`);
+}
+
 // Abstract. The guide asks for a structured abstract with exactly these five headings, in this order; the limit
-// applied to its length is 300 words. The headings are read in the three files that carry the abstract.
+// applied to its length is 300 words. The headings are read in the three files that carry the abstract, and the
+// three must hold the same words in the same order.
 const ABSTRACT_HEADINGS = ['Context', 'Objectives', 'Methods', 'Results', 'Conclusion'];
 const ABSTRACT_WORD_LIMIT = 300;
 const abstractSources = [
-  { file: 'main.tex', from: '\\begin{abstract}', to: '\\textbf{Keywords:}', heading: /\\textbf\{([A-Za-z ]+):\}/g },
-  { file: 'manuscript_print.html', from: '<div class="abstract-title">Abstract</div>', to: '<strong>Keywords:</strong>', heading: /<strong>([A-Za-z ]+):<\/strong>/g },
-  { file: 'manuscript_full_EN.md', from: '\n   Abstract\n', to: '**Keywords:**', heading: /\*\*([A-Za-z ]+):\*\*/g }
+  { file: 'main.tex', from: '\\begin{abstract}', to: '\\textbf{Keywords:}', heading: /\\textbf\{([A-Za-z ]+):\}/g,
+    plain: tex => NOT_RUNNING_TEXT.reduce((s, name) => dropCommand(s, name), tex.replace(/(?<!\\)%.*$/gm, '')).replace(/\\[a-zA-Z]+\*?/g, ' ').replace(/\\[^a-zA-Z]/g, ' ').replace(/[{}$]/g, '').replace(/~/g, ' ') },
+  { file: 'manuscript_print.html', from: '<div class="abstract-title">Abstract</div>', to: '<strong>Keywords:</strong>', heading: /<strong>([A-Za-z ]+):<\/strong>/g,
+    plain: html => htmlText(html, 'manuscript_print.html') },
+  { file: 'manuscript_full_EN.md', from: '\n   Abstract\n', to: '**Keywords:**', heading: /\*\*([A-Za-z ]+):\*\*/g,
+    plain: md => md.replace(/[*`]/g, '') }
 ];
 const abstractOf = source => {
-  const whole = fs.readFileSync(path.join(paperDir, source.file), 'utf8');
+  const whole = readText(source.file);
   const start = whole.indexOf(source.from);
   const end = start < 0 ? -1 : whole.indexOf(source.to, start + source.from.length);
   if (end < 0) throw new Error(`${source.file}: the abstract was not found`);
-  return whole.slice(start, end);
+  return whole.slice(start + source.from.length, end);
 };
 for (const source of abstractSources) {
   const found = [...abstractOf(source).matchAll(source.heading)].map(m => m[1]);
@@ -224,6 +362,94 @@ const abstractWords = runningText(`\\begin{document}${abstractOf(abstractSources
 if (abstractWords > ABSTRACT_WORD_LIMIT) {
   throw new Error(`main.tex: the abstract has ${abstractWords} words; the limit is ${ABSTRACT_WORD_LIMIT}`);
 }
+// The words of the abstract in each file, the marks of the file's format taken out and a typographic apostrophe
+// read as a plain one.
+const abstractWordList = source => source.plain(abstractOf(source)).replace(/[‘’]/g, '\'').match(WORD) || [];
+const abstractInTex = abstractWordList(abstractSources[0]);
+for (const source of abstractSources.slice(1)) {
+  const here = abstractWordList(source);
+  const at = abstractInTex.findIndex((word, i) => word !== here[i]);
+  const differsAt = at >= 0 ? at : (here.length > abstractInTex.length ? abstractInTex.length : -1);
+  if (differsAt >= 0) {
+    const around = words => `"${words.slice(Math.max(0, differsAt - 6), differsAt).join(' ')} [${words[differsAt] ?? 'the abstract ends'}] ${words.slice(differsAt + 1, differsAt + 5).join(' ')}"`;
+    throw new Error(`The abstract of ${source.file} differs from that of main.tex at word ${differsAt + 1}: ${around(here)} against ${around(abstractInTex)}. Rebuild the files from build_publication_pdf.mjs (sync_main_tex.mjs, build_defense_and_cn_companion.mjs).`);
+  }
+}
+
+// Highlights. Elsevier asks for three to five, each at most 85 characters with the spaces. The same bullets must
+// stand in the Markdown source, in the page that highlights.pdf is printed from and in the editable Word file, and
+// the table of the Markdown source must give each bullet with its true length.
+const HIGHLIGHT_LIMIT = 85;
+const squeeze = s => s.replace(/\s+/g, ' ').trim();
+
+// One member of a ZIP archive (a .docx is one), read through the directory at the end of the file.
+function zipMember(filePath, name) {
+  const file = path.basename(filePath);
+  const buf = fs.readFileSync(filePath);
+  const end = buf.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
+  if (end < 0) throw new Error(`${file}: not a ZIP archive`);
+  let at = buf.readUInt32LE(end + 16);
+  for (let n = buf.readUInt16LE(end + 10); n > 0; n -= 1) {
+    if (buf.readUInt32LE(at) !== 0x02014b50) throw new Error(`${file}: the directory of the archive is damaged`);
+    const method = buf.readUInt16LE(at + 10);
+    const packed = buf.readUInt32LE(at + 20);
+    const nameLength = buf.readUInt16LE(at + 28);
+    const local = buf.readUInt32LE(at + 42);
+    if (buf.toString('utf8', at + 46, at + 46 + nameLength) === name) {
+      const start = local + 30 + buf.readUInt16LE(local + 26) + buf.readUInt16LE(local + 28);
+      const data = buf.subarray(start, start + packed);
+      if (method === 0) return data;
+      if (method === 8) return zlib.inflateRawSync(data);
+      throw new Error(`${file}: ${name} is packed by method ${method}, which this script does not read`);
+    }
+    at += 46 + nameLength + buf.readUInt16LE(at + 30) + buf.readUInt16LE(at + 32);
+  }
+  throw new Error(`${file}: ${name} not found in the archive`);
+}
+
+// The paragraphs of a Word file that hold text, each as the text of its runs.
+function docxParagraphs(filePath) {
+  const xml = zipMember(filePath, 'word/document.xml').toString('utf8');
+  const xmlText = s => s.replace(/&(amp|lt|gt|quot|apos|#[xX][0-9a-fA-F]+|#[0-9]+);/g, (whole, name) => (name[0] === '#'
+    ? String.fromCodePoint(/^#[xX]/.test(name) ? parseInt(name.slice(2), 16) : parseInt(name.slice(1), 10))
+    : ENTITIES[name]));
+  const paragraphs = [];
+  let runs = '';
+  for (const m of xml.matchAll(/<w:t(?:\s[^>]*)?>([^<]*)<\/w:t>|<\/w:p>/g)) {
+    if (m[0] === '</w:p>') { paragraphs.push(squeeze(xmlText(runs))); runs = ''; } else runs += m[1];
+  }
+  return paragraphs.filter(Boolean);
+}
+
+const highlightsMd = readText('highlights.md');
+const highlightsPage = readText('highlights_print.html');
+const highlightsList = /<ul[\s>][\s\S]*?<\/ul>/.exec(highlightsPage);
+if (!highlightsList) throw new Error('highlights_print.html: the list of the highlights (<ul>) was not found');
+const highlightSources = [
+  { file: 'highlights.md', bullets: [...highlightsMd.matchAll(/^- (.+)$/gm)].map(m => squeeze(m[1])) },
+  { file: 'highlights_print.html', bullets: [...highlightsList[0].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map(m => squeeze(htmlText(m[1], 'highlights_print.html'))) },
+  { file: 'highlights.docx', bullets: docxParagraphs(path.join(paperDir, 'highlights.docx')) }
+];
+const highlights = highlightSources[0].bullets;
+if (highlights.length < 3 || highlights.length > 5) throw new Error(`highlights.md: Elsevier asks for 3 to 5 highlights; the file has ${highlights.length}`);
+for (const bullet of highlights) {
+  if ([...bullet].length > HIGHLIGHT_LIMIT) throw new Error(`highlights.md: a highlight has ${[...bullet].length} characters; the limit is ${HIGHLIGHT_LIMIT}: ${bullet}`);
+}
+for (const source of highlightSources.slice(1)) {
+  for (let i = 0; i < Math.max(highlights.length, source.bullets.length); i += 1) {
+    if (highlights[i] !== source.bullets[i]) {
+      throw new Error(`Highlight ${i + 1} of ${source.file} differs from that of highlights.md: "${source.bullets[i] ?? '(none)'}" against "${highlights[i] ?? '(none)'}". Run build_extra_sci_deliverables.mjs, then reference_update/build_highlights_docx.py.`);
+    }
+  }
+}
+const highlightRows = [...highlightsMd.matchAll(/^\|\s*(\d+)\s*\|\s*(.+?)\s*\|\s*(\d+)\s*\/\s*(\d+)\s*\|\s*$/gm)];
+if (highlightRows.length && highlightRows.length !== highlights.length) throw new Error(`highlights.md: the table has ${highlightRows.length} rows for ${highlights.length} highlights`);
+highlightRows.forEach((row, i) => {
+  if (squeeze(row[2]) !== highlights[i] || Number(row[3]) !== [...highlights[i]].length || Number(row[4]) !== HIGHLIGHT_LIMIT) {
+    throw new Error(`highlights.md: row ${i + 1} of the table (${squeeze(row[2])} | ${row[3]} / ${row[4]}) does not give highlight ${i + 1} with its length (${[...highlights[i]].length} / ${HIGHLIGHT_LIMIT})`);
+  }
+});
+const longestHighlight = Math.max(...highlights.map(bullet => [...bullet].length));
 
 const receipt = {
   generatedAt: new Date().toISOString(),
@@ -232,10 +458,13 @@ const receipt = {
   orcid: '0009-0003-2900-6377',
   email: 'ZackSheng@gmail.com',
   totalDeliverablesVerified: auditEntries.length,
+  hashing: HASHING,
   journalLimits: {
     journal: 'Information and Software Technology',
     wordCount: {
       formula: '(running text + text of the algorithms + reference list) + 200 x (tables + figures)',
+      counted: 'main.tex from \\begin{document} to the bibliography as texcount counts "Words in text" (the abstract, the keywords, the text, the end statements, the text of the two algorithms), the titles of the two invariants and the proposition, and the reference list worded as the apalike style prints it',
+      notCounted: 'the title and the author block, the section headings, the captions (those of the algorithms too), labels, the citations in the text and the mathematics; a table or a figure counts 200 words whatever it holds. The count "asPrinted" takes all of these in',
       runningTextAndAlgorithmWords: text.words,
       referenceListWords: references.words,
       references: references.references,
@@ -245,13 +474,59 @@ const receipt = {
       wordsPerTableOrFigure: IST_WORDS_PER_TABLE_OR_FIGURE,
       total: istTotal,
       limitSetHere: WORD_GATE,
-      journalLimit: IST_WORD_LIMIT
+      journalLimit: IST_WORD_LIMIT,
+      asPrinted: {
+        source: 'manuscript_print.html, the page that manuscript.pdf is printed from',
+        counted: 'every printed word outside the tables and the figures: the title and the author block, the abstract with its headings and the keywords, the section headings with their numbers, the text with its citations and its mathematics as printed, the two algorithms with their captions, the end statements and the reference list as the page prints it; each table and each figure at 200 words, whatever its caption, its body and its notes hold',
+        ...printed.parts,
+        wordsOutsideTablesAndFigures: printed.wordsOutsideTablesAndFigures,
+        tables: printed.tables,
+        figures: printed.figures,
+        wordsPerTableOrFigure: IST_WORDS_PER_TABLE_OR_FIGURE,
+        total: printedTotal,
+        referenceListWordsOfTheLatexBuild: references.words,
+        totalWithTheReferenceListOfTheLatexBuild: printedTotalLatexList,
+        journalLimit: IST_WORD_LIMIT,
+        wordsInsideTablesAndFigures: printed.wordsInsideTablesAndFigures
+      }
     },
-    abstract: { headings: ABSTRACT_HEADINGS, words: abstractWords, limit: ABSTRACT_WORD_LIMIT }
+    abstract: { headings: ABSTRACT_HEADINGS, words: abstractWords, limit: ABSTRACT_WORD_LIMIT, sameWordsIn: abstractSources.map(source => source.file) },
+    highlights: { count: highlights.length, longest: longestHighlight, limit: HIGHLIGHT_LIMIT, sameTextIn: highlightSources.map(source => source.file) }
   },
   deliverables: auditEntries
 };
 
-fs.writeFileSync(path.join(paperDir, 'SUBMISSION_AUDIT_RECEIPT.json'), JSON.stringify(receipt, null, 2), 'utf8');
-console.log(`Verified ${auditEntries.length} deliverables and wrote SUBMISSION_AUDIT_RECEIPT.json.`);
-console.log(`Word count for the journal: ${istSum}, limit set here ${WORD_GATE}, journal's limit ${IST_WORD_LIMIT}. Abstract: ${abstractWords} words, headings ${ABSTRACT_HEADINGS.join(' / ')}.`);
+// Every value of the receipt under a name that says where it stands, a deliverable under its file name.
+function flatten(value, name, out) {
+  if (Array.isArray(value)) value.forEach((item, i) => flatten(item, `${name}[${item && typeof item.file === 'string' ? item.file : i}]`, out));
+  else if (value && typeof value === 'object') for (const [key, item] of Object.entries(value)) flatten(item, name ? `${name}.${key}` : key, out);
+  else out.set(name, JSON.stringify(value));
+  return out;
+}
+
+const receiptPath = path.join(paperDir, 'SUBMISSION_AUDIT_RECEIPT.json');
+const summary = [
+  `Word count for the journal: ${istSum}, limit set here ${WORD_GATE}, journal's limit ${IST_WORD_LIMIT}.`,
+  `As printed (manuscript_print.html): ${printedSum}; journal's limit ${IST_WORD_LIMIT}.`,
+  `Abstract: ${abstractWords} words, headings ${ABSTRACT_HEADINGS.join(' / ')}, the same words in ${abstractSources.map(source => source.file).join(', ')}.`,
+  `Highlights: ${highlights.length}, the longest ${longestHighlight} of ${HIGHLIGHT_LIMIT} characters, the same text in ${highlightSources.map(source => source.file).join(', ')}.`
+];
+
+if (checkOnly) {
+  if (!fs.existsSync(receiptPath)) throw new Error('SUBMISSION_AUDIT_RECEIPT.json not found; run this script without --check to write it');
+  const onDisk = flatten(JSON.parse(fs.readFileSync(receiptPath, 'utf8')), '', new Map());
+  const fromFiles = flatten(receipt, '', new Map());
+  const differing = [...new Set([...onDisk.keys(), ...fromFiles.keys()])].filter(name => name !== 'generatedAt' && onDisk.get(name) !== fromFiles.get(name));
+  if (differing.length) {
+    console.error(`SUBMISSION_AUDIT_RECEIPT.json does not say what the files say now; ${differing.length} of its values differ:`);
+    for (const name of differing.slice(0, 40)) console.error(`  ${name}: the receipt has ${onDisk.get(name) ?? 'no such value'}, the files give ${fromFiles.get(name) ?? 'no such value'}`);
+    if (differing.length > 40) console.error(`  and ${differing.length - 40} more`);
+    console.error('Nothing was written. Run this script without --check to write the receipt, then reference_update/build_zips.py.');
+    process.exit(1);
+  }
+  console.log(`Checked ${auditEntries.length} deliverables: SUBMISSION_AUDIT_RECEIPT.json says what the files say now. Nothing was written.`);
+} else {
+  fs.writeFileSync(receiptPath, JSON.stringify(receipt, null, 2), 'utf8');
+  console.log(`Verified ${auditEntries.length} deliverables and wrote SUBMISSION_AUDIT_RECEIPT.json.`);
+}
+for (const line of summary) console.log(line);

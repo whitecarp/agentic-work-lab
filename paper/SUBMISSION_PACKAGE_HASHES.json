@@ -1,0 +1,133 @@
+{
+  "note": "Written by paper/reference_update/build_zips.py. The SHA-256 of a member is that of the file as stored in the archive, text members with LF line endings, and equals the entry of the same file in SUBMISSION_AUDIT_RECEIPT.json. The SHA-256 of an archive is that of the ZIP file as built, and another build of zlib may pack the same members into different bytes.",
+  "packages": [
+    {
+      "file": "SCI_Submission_Overleaf_Package.zip",
+      "bytes": 134608,
+      "sha256": "92d8f803a39833acd710facf38671670d8380fa68dab573dea791f1584466535",
+      "members": [
+        {
+          "name": "main.tex",
+          "bytes": 110501,
+          "crc32": "6b3b5496",
+          "sha256": "85875c5620f575299f4266011b28de5604843521a74868aded3ca7b168c0c641"
+        },
+        {
+          "name": "references.bib",
+          "bytes": 13443,
+          "crc32": "edeb8212",
+          "sha256": "8d01783b9adf2be44aba7d24b109f83c84e4a308b909f1c842e7189bd7f16aff"
+        },
+        {
+          "name": "figures/fig1.pdf",
+          "bytes": 70877,
+          "crc32": "0a00a477",
+          "sha256": "4b123fd384161e3e80fe2ff0f1a7b621d58185407865a6ac43a2a611188ab463"
+        },
+        {
+          "name": "figures/fig2.pdf",
+          "bytes": 37014,
+          "crc32": "811f0d5f",
+          "sha256": "952f7acb3ad2d64b652e3f1d999298c26442b1e4576c65cf1548a0dd733040af"
+        }
+      ]
+    },
+    {
+      "file": "SCI_Submission_Complete_Package.zip",
+      "bytes": 4712026,
+      "sha256": "588a39f9c28e4ddf67fda9efe87f792d88ca8695549ad8bdf46b2ad9014cab82",
+      "members": [
+        {
+          "name": "main.tex",
+          "bytes": 110501,
+          "crc32": "6b3b5496",
+          "sha256": "85875c5620f575299f4266011b28de5604843521a74868aded3ca7b168c0c641"
+        },
+        {
+          "name": "references.bib",
+          "bytes": 13443,
+          "crc32": "edeb8212",
+          "sha256": "8d01783b9adf2be44aba7d24b109f83c84e4a308b909f1c842e7189bd7f16aff"
+        },
+        {
+          "name": "figures/fig1.pdf",
+          "bytes": 70877,
+          "crc32": "0a00a477",
+          "sha256": "4b123fd384161e3e80fe2ff0f1a7b621d58185407865a6ac43a2a611188ab463"
+        },
+        {
+          "name": "figures/fig2.pdf",
+          "bytes": 37014,
+          "crc32": "811f0d5f",
+          "sha256": "952f7acb3ad2d64b652e3f1d999298c26442b1e4576c65cf1548a0dd733040af"
+        },
+        {
+          "name": "manuscript.pdf",
+          "bytes": 806758,
+          "crc32": "2c072d6d",
+          "sha256": "d137ff19ba3781f7bb72ab81680cbfbbd953a1196d0b16767618a9559ab15f1a"
+        },
+        {
+          "name": "supplementary_material.pdf",
+          "bytes": 12093803,
+          "crc32": "7518efff",
+          "sha256": "52a4a52bdbd740dd6fb77dcc317ddd1e922e59dbeffb83e7f8fb47aa63c5230c"
+        },
+        {
+          "name": "graphical_abstract.pdf",
+          "bytes": 42928,
+          "crc32": "8a9f6ff0",
+          "sha256": "6fb75d0565c1697e6cc7d8581f50112349ee05561f58e23a23ee0599f82d360a"
+        },
+        {
+          "name": "graphical_abstract.svg",
+          "bytes": 6025,
+          "crc32": "43c9cc49",
+          "sha256": "4db55b7bfd6a56d5cea7c26b4154e3338eae528ffc46ed9da4256499aa719ab8"
+        },
+        {
+          "name": "highlights.pdf",
+          "bytes": 72358,
+          "crc32": "e4e9b6d6",
+          "sha256": "1d3c07144a3a6362729908540f547996160f58e6e5a07e6d85ffc506966b738b"
+        },
+        {
+          "name": "highlights.md",
+          "bytes": 1314,
+          "crc32": "a82bac27",
+          "sha256": "ededc06eaa9720bb3f1f601a1c03f7588f630c323ff895be319f100df6fad1df"
+        },
+        {
+          "name": "highlights.docx",
+          "bytes": 2546,
+          "crc32": "816c80e4",
+          "sha256": "b77f9666c87b3f3398effd58bd8c89758ad968d1344da2631ff031c49706bcc2"
+        },
+        {
+          "name": "declarations_and_credit.pdf",
+          "bytes": 99963,
+          "crc32": "a4a0ceaf",
+          "sha256": "d7e3f6baf662e61fee230f5b42c0e482ff3caf29032d5d4a8bf5986ff1830753"
+        },
+        {
+          "name": "declarations_and_credit.md",
+          "bytes": 7325,
+          "crc32": "c65f0c9c",
+          "sha256": "43ff93ef4cf4ac056cd050a744abd882a4bda51d6e8eaddade2439fa4586b722"
+        },
+        {
+          "name": "cover_letter_IST.pdf",
+          "bytes": 49379,
+          "crc32": "0c6dcfb4",
+          "sha256": "8fc1f02e123c5d591f626a599b0827c1186aad7d460d6516d818586a07c51be1"
+        },
+        {
+          "name": "cover_letter_IST.md",
+          "bytes": 6668,
+          "crc32": "5cfa6a4d",
+          "sha256": "fed47a6084428a9cd49f6aa427b128378571b5fdcedf6aa1685555b424401623"
+        }
+      ]
+    }
+  ]
+}

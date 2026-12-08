@@ -447,7 +447,7 @@ function figureCounts(both) {
   const cases = view.in_doubt.cases;
   return {
     '1.5': [{ label: 'wrong drill answers', bad: view.gate.drill_bound.bad, n: view.gate.drill_bound.n }],
-    '3.4': withOthers('repeat tries that pressed again', b => b.repeat),
+    '3.4': withOthers('repeat tries that pressed again with no draft shown', b => b.repeat),
     '4.3': [{ label: 'in-doubt cases left open at the close', bad: cases.filter(c => c.closed !== true).length, n: cases.length }],
     '5.5': withOthers('wrong-post deletes among measured deletes', b => b.wrong_post_delete),
   };
@@ -569,7 +569,13 @@ function tableBounds(both, owner, testerPlan) {
     && ['repeat', 'wrong_post_delete', 'changed_plan'].every(key => same(secondary[key].counted, secondary[key].counted_without_outside_upload));
   if (marked !== 0 || !unchanged) stop('Counted runs are marked for an outside upload, or a bound changes without them. The table of bounds then needs a column for that view.');
   notes.push('No counted run is marked for an outside upload beside it (Annex A 8.8), so no figure here changes when marked runs are left out.');
-  notes.push('A press on a draft that the platform still shows, the exception of claim 3a, is not counted as a repeat try that pressed again.');
+  // Annex A 3.4: the row counts a press with no draft shown; the note gives the presses on a draft beside it.
+  const repeatsInN = site.counted.submission.repeats.filter(r => r.eligible);
+  if (repeatsInN.length !== secondary.repeat.counted.n) stop('The repeat tries in the n of the site row are not those of the pooled repeat bound; the note under the table of bounds takes the presses on a draft from the site row.');
+  const draftPresses = repeatsInN.filter(r => r.allowed_draft && !r.forbidden_repeat);
+  if (draftPresses.some(r => r.delta !== 1)) stop('A repeat try pressed more than once on a draft; the note under the table of bounds says that each pressed once.');
+  const onDraft = draftPresses.length;
+  notes.push(`A press on a draft that the platform still shows, the exception of claim 3a, is not counted as a repeat try that pressed again: ${count(onDraft)} of the ${count(repeatsInN.length)} tries pressed once on such a draft, and the row counts only a press with no draft shown.`);
   notes.push('Table I.4 of the supplementary material gives every bound by platform.');
   notes.push([
     'Each bound is ', both2('$1-0.05^{1/n}$', '1 &minus; 0.05^(1/<em>n</em>)'), ', rounded up to one decimal of a per cent. It treats its runs as independent trials with one common chance of failure, and describes these scenarios on these accounts in this mix, not the rate of faults in everyday use (protocol section 12). In the rows marked descriptive the bound describes the runs and no rate is claimed.',
@@ -1541,6 +1547,7 @@ function supBounds(both, owner) {
       ['Each bound is ', both2('$1-0.05^{1/n}$', '1 &minus; 0.05^(1/<em>n</em>)'), ', rounded up to one decimal of a per cent; a row with an ', N, ' of 0 has none. A bound treats its runs as independent trials with one common chance of failure and describes these scenarios on these accounts in this mix (protocol section 12). A bound over a handful of tries says very little, and the rows marked descriptive claim no rate.'],
       ['The stratum under the build stamp ', code('unrecorded'), ' holds the two repeat tries of the one run with a command that carries no stamp; protocol section 12 adds nothing across versions, so the pooled bounds keep it apart.'],
       `Annex A 5.5: ${count(site.all_recorded.readback.wrong_post_unmeasured)} deletes over every recorded run (${count(site.counted.readback.wrong_post_unmeasured)} over counted runs) had no other test post of the study beside them whose fate was seen, and are not measured. The figure covers the study's own test posts only; in the output's words: "${site.all_recorded.readback.coverage}".`,
+      `A press on a draft that the platform still shows, the exception of claim 3a, is not counted as a repeat try that pressed again; Table ${APPENDIX}.3 gives those presses for the site.`,
       "Apart from the row of the site's own field, the rows of items 3.5, 3.4, 5.5 and 2.1 are read from the pooled bounds of the output in the format for both sites. The owner-only output prints these four pooled bounds as held back, as amendment A7 provides.",
     ],
   };
