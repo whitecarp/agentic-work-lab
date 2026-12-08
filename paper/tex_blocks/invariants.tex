@@ -1,5 +1,5 @@
 \begin{invariant}[Media Integrity]
-Let $M = \{m_1, \dots, m_K\}$ be the release manifest, where each entry $m_i = (\text{fname}_i, B_i, H_i)$ gives a file name, an exact byte length $B_i$ and an expected SHA-256 digest $H_i$. An artifact $f_i$ passes the delivery check if and only if $\text{basename}(\text{fname}_i) = \text{fname}_i \land \text{size}(f_i) = B_i \land \text{SHA256}(f_i) = H_i$. Decode and frame checks are recorded separately in production receipts.
+Let $M = \{m_1, \dots, m_K\}$ be the release manifest, where each entry $m_i = (\text{fname}_i, B_i, H_i)$ gives a file name, an exact byte length $B_i$ and an expected SHA-256 digest $H_i$. An artifact $f_i$ passes the delivery check if and only if $\text{basename}(\text{fname}_i) = \text{fname}_i \land \text{size}(f_i) = B_i \land \text{SHA256}(f_i) = H_i$. Decode and frame checks are recorded separately (a zero-error full decode for five of the 30 deliveries; Section~J.4).
 \end{invariant}
 
 \begin{invariant}[Plan-Hash Confirmation Binding]

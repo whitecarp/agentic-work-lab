@@ -7,6 +7,8 @@
 - **Corresponding author e-mail:** `ZackSheng@gmail.com`
 - **ORCID:** `0009-0003-2900-6377` (https://orcid.org/0009-0003-2900-6377)
 
+The statements of sections 2 to 7 are those of the manuscript, word for word. The section numbers in them refer to the manuscript; Sections J.8 and J.10 are in its supplementary material.
+
 ## 2. CRediT author statement
 
 **HuaiCheng Sheng:** Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Resources, Data curation, Writing – original draft, Writing – review & editing, Visualization, Supervision, Project administration.
@@ -21,11 +23,11 @@ This research was supported by the internal research and engineering resources o
 
 ## 5. Ethics and data protection
 
-No ethics committee reviewed this study. The author chose this route on 10 November 2026, before the protocol of round two was sealed, and the protocol sets protections in place of a review (in full: Section J.10). Round one involved no participant other than the author. Round two ran on the author's own accounts, and every write on them had the author's own go-ahead; its test posts were private posts of plain test patterns, each removed at the end of its run, and nothing that a person typed and no cookies, tokens or sign-in files are published. The second site, planned with one consenting adult volunteer, did not start, and no data from it exists.
+No ethics committee reviewed this study. The author chose this route on 10 November 2026, before the protocol of round two was sealed, and the protocol sets protections in place of a review (listed in Section J.10, part of this statement). Round one involved no participant other than the author. Round two ran on the author's own accounts, and every write on them had the author's own go-ahead; its test posts were private posts of plain test patterns, each removed at the end of its run; its published journal holds nothing that a person typed, and no cookies, tokens or sign-in files are published. The second site, planned with one consenting adult volunteer, did not start, and no data from it exists.
 
 ## 6. Data and code availability
 
-The data and scripts are available at `https://github.com/whitecarp/agentic-work-lab` under the MIT licence (commit `91251e8eec69f8f181fcb702a4ad555a6f92000a`; archived at `https://doi.org/10.5281/zenodo.24758398`). The sources of this manuscript and of its supplementary material are on branch `paper/ist-submission` of the same repository, where the data, the sealed protocol, the frozen and the corrected analysis script and their outputs are those of the archived commit, unchanged. The software evaluated in round one is `https://github.com/whitecarp/publishops-crosscast` at commit `75b7abcdd97de3e6a0b11df70742ea275d2422f2` (MIT); the study version of round two is its commit `b6de2ae`, and the evidence of round two is at tag `round2-owner-close-20261129` (commit `c0d889d`). The captured output of commands, the secrets behind the pseudonyms and the account owner's own words, screenshots and working records are not published (unabridged, with the tags, the folders and the commands that verify each output: Section J.8).
+The data and scripts are available at `https://github.com/whitecarp/agentic-work-lab` under the MIT licence (commit `91251e8eec69f8f181fcb702a4ad555a6f92000a`; archived at `https://doi.org/10.5281/zenodo.24758398`). The sources of this manuscript and of its supplementary material are on branch `paper/ist-submission` of the same repository, where the data, the sealed protocol, the frozen and the corrected analysis script and their outputs are those of the archived commit, unchanged, and the evidence of round two is at that repository's tag `round2-owner-close-20261129` (commit `c0d889d`). The software evaluated in round one is `https://github.com/whitecarp/publishops-crosscast` at commit `75b7abcdd97de3e6a0b11df70742ea275d2422f2` (MIT); the study version of round two is its commit `b6de2ae`. The captured output of commands, the secrets behind the pseudonyms and the account owner's own words, screenshots and working records are not published (unabridged: Section J.8).
 
 ## 7. Declaration of generative AI and AI-assisted technologies in the manuscript preparation process
 

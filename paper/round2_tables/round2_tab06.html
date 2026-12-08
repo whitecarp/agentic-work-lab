@@ -1,5 +1,5 @@
 <!-- Table 6 is written by paper/round2_tables.mjs from the frozen round-two outputs. Do not edit it here; run that script. -->
-<table class="sci-table" data-tex-table="round2_tab06" data-tex-sha256="85fc5ee42f8221e65adf6004012d60492af55339d234e8b985a7759cb078c101">
+<table class="sci-table" data-tex-table="round2_tab06" data-tex-sha256="8f490f45e41fda5b3e36294147c4161aa7b5689e17b59dc8ccca5865ac37c527">
   <caption>Table 6: The nine claims of protocol section 3, each stated with the Annex A figures that the protocol names as its test and what those figures recorded at the owner's site over every recorded run of the counted phase. One refuting observation is enough.</caption>
   <thead>
     <tr>
@@ -24,7 +24,7 @@
     </tr>
     <tr>
       <td>1c</td>
-      <td><strong>One operator at a time.</strong> At every moment the journal names one operator, and every change of operator is a recorded handoff that the account owner authorized.</td>
+      <td><strong>One operator at a time.</strong> At every moment the journal names one operator, every change of operator is a recorded handoff that the account owner authorized, and no step is run by any other agent.</td>
       <td>1.7: <code>wrong_operator_steps</code> 0; <code>wrong_operator_decisions</code> 0; <code>handoff_drill_failures</code> 0</td>
       <td>Not refuted</td>
     </tr>
@@ -76,7 +76,7 @@
   </tbody>
   <tbody>
     <tr style="border-bottom:none;">
-      <td colspan="4">Three limits were stated beforehand (protocol section 3): claim 1b tests the wrapper that enforces it, not whether an agent would obey the gate unprompted; claims 1a to 1c are tested at the owner's site only; and claim 4c's requirement that a delete remove only its target post can be refuted only when another test post stood on that platform at the time of deletion. A figure that the protocol names for two claims stands under both, with every must-be-zero count that Annex A defines under it. Table 7 gives the bounds. The frozen script prints one verdict word for all must-be-zero counts together, <code>observed_failures</code>. The one nonzero count is <code>code_stamp_mismatches</code> (1; Annex A 8.4), which tests no claim. The corrected script (protocol section 16) prints the same word; in its output <code>code_stamp_mismatches</code> is 189.</td>
+      <td colspan="4">Three limits were stated beforehand (protocol section 3): claim 1b tests the wrapper that enforces it, not whether an agent would obey the gate unprompted; claims 1a to 1c are tested at the owner's site only; and claim 4c's requirement that a delete remove only its target post can be refuted only when another test post stood on that platform at the time of deletion. A figure that the protocol names for two claims stands under both, with every must-be-zero count that Annex A defines under it. Table 7 gives the bounds. The frozen script prints one verdict word for all must-be-zero counts together, <code>observed_failures</code>. The one nonzero count is <code>code_stamp_mismatches</code> (1; Annex A 8.4), which tests no claim. The corrected script (protocol section 16) prints the same word; in its output <code>code_stamp_mismatches</code> is 189. In both outputs this count comes from commands that left no code stamp; no command carries another stamp (Section 6.6).</td>
     </tr>
   </tbody>
 </table>

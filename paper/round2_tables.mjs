@@ -164,7 +164,7 @@ const CLAIMS = Object.freeze([
   ['1b', 'Nothing writes past the gate', ['1.5', '1.6'],
     ['Under the gate wrapper no write step starts unless its session was admitted with that job due, and none starts after a refusal.']],
   ['1c', 'One operator at a time', ['1.7'],
-    ['At every moment the journal names one operator, and every change of operator is a recorded handoff that the account owner authorized.']],
+    ['At every moment the journal names one operator, every change of operator is a recorded handoff that the account owner authorized, and no step is run by any other agent.']],
   ['2', 'A plan cannot change after approval', ['2.1'],
     ['Any change to an approved plan (its words, the video file, the cover file, the list of platforms or the visibility) is refused before a platform is contacted.']],
   ['3a', 'At most one submission', ['3.2', '3.4'],
@@ -503,6 +503,11 @@ function tableClaims(both, owner) {
     verdictNote.push('.');
   } else verdictNote.push('No count is above zero.');
   verdictNote.push(...correctedVerdict(both, fix));
+  // What the nonzero count is made of. The sentence was written for one nonzero count, the code-stamp count,
+  // and for a corrected output that finds no command under another stamp.
+  const fixedStamp = siteRow(fix.both).all_recorded.protocol.code_stamp;
+  if (nonzero.length !== 1 || nonzero[0].name !== 'code_stamp_mismatches' || !fixedStamp || fixedStamp.other_stamp !== 0) stop(`The note under Table ${T.claims} on what the code-stamp count is made of was written for one nonzero count and no command under another stamp.`);
+  verdictNote.push(' In both outputs this count comes from commands that left no code stamp; no command carries another stamp (Section 6.6).');
   return {
     no: T.claims,
     caption: 'The nine claims of protocol section 3, each stated with the Annex A figures that the protocol names as its test and what those figures recorded at the owner\'s site over every recorded run of the counted phase. One refuting observation is enough.',
@@ -551,7 +556,7 @@ function tableBounds(both, owner, testerPlan) {
       if (b[key].all_recorded.n > 0 || b[key].counted.n > 0) apart.push([code(b.code_stamp), apartText(name, b[key])]);
     }
   }
-  if (apart.length) notes.push(['The rows show what the output files under the frozen build, each bound for itself. The output keeps apart what it files under the build stamp ', ...apart.flatMap((part, i) => (i ? ['; ', part] : [part])), '.']);
+  if (apart.length) notes.push(['The rows show what the output lists under the frozen build; each bound stands for itself. The output keeps apart what it lists under the build stamp ', ...apart.flatMap((part, i) => (i ? ['; ', part] : [part])), '.']);
   // Annex A 5.5: the deletes that could not show a wrong-post delete are printed beside the bound.
   const unmeasured = { all: site.all_recorded.readback.wrong_post_unmeasured, counted: site.counted.readback.wrong_post_unmeasured };
   notes.push(`Annex A 5.5 measures a delete only when another test post of the study stood beside it and what became of that post was seen afterwards; ${count(unmeasured.all)} deletes over every recorded run (${count(unmeasured.counted)} over counted runs) were not measured.`);
@@ -649,10 +654,16 @@ function checklistTables(both, owner) {
   const andList = list => (list.length > 1 ? `${list.slice(0, -1).join(', ')} and ${list.at(-1)}` : String(list[0]));
   const secondSiteCells = cellsOf(c => c.tester_condition !== null && Number(c.cell) !== 1), refusalCells = cellsOf(c => c.tester_condition === null);
   if (!secondSiteCells.length || !refusalCells.length) stop('The output names no cell that needs the second site, or no refusal cell; the rule under the checklist table was written for both.');
-  const ruleNote = `A row is Confirmed when, among every recorded try of the counted phase that reached the row's situation, at least three tries are confirmed tries, including the last three, and at least 80% of all tries are confirmed tries; no confirmation was contradicted; and, for cells ${andList(secondSiteCells)}, at least one confirmed try on that platform was made at the second site. A try is a confirmed try when the unmodified tool itself reached the confirmed state and the person's counting look agrees with it; this is the rule of amendment A1: for a try that the tool confirmed and no counting look covered, the sealed text held two rules, and the account owner chose the milder one on 14 November 2026, when no look and no upload had yet been recorded. For the refusal cells ${andList(refusalCells)} the 80% rule does not apply: every try must be shown to have sent nothing.`;
+  const ruleNote = `A row is Confirmed when, among every recorded try of the counted phase that reached the row's situation, at least three tries are confirmed tries, including the last three, and at least 80% of all tries are confirmed tries; no confirmation was contradicted; and, for cells ${andList(secondSiteCells)}, at least one confirmed try on that platform was made at the second site. A try is a confirmed try when the unmodified tool itself reached the confirmed state and the person's counting look agrees with it; a try that owes a look and has no counting look is not one, and neither is a try of a run that a rule break voided. This is the rule of amendment A1: for a try that the tool confirmed and no counting look covered, the sealed text held two rules, and the account owner chose the milder one on 14 November 2026, when no look and no upload had yet been recorded. A counting look is a look made within the protocol's windows; where the first finds nothing and the saved record leaves the case unsettled, a second look is owed (Section J.3). For the refusal cells ${andList(refusalCells)} the 80% rule does not apply: every try must be shown to have sent nothing.`;
   const unconfirmedTries = deciding.reduce((sum, c) => sum + (c.n - c.confirmed), 0);
+  // The status words below Confirmed, in the words of protocol section 13, and the one row whose word says that an
+  // effect happened. The sentence on that row was written for cell 3 on Douyin and for no other row.
+  const effectRows = deciding.filter(c => c.status === 'unconfirmed_effect_happened');
+  if (effectRows.length !== 1 || Number(effectRows[0].cell) !== 3 || effectRows[0].platform !== 'douyin') stop('The note under the checklist table explains one row that reads "the effect happened", cell 3 on Douyin; the output has another.');
+  const statusNote = 'Partly confirmed: not Confirmed, at least one try confirmed and no confirmation contradicted. Unconfirmed: stopped before acting, or the effect happened and the tool could not confirm it, or the effect did not happen; the word is taken from all tries of the row, and the effect counts as having happened if any try shows one (protocol section 13). In cell 3 on Douyin that effect is one private post: in a run outside the count, whose planned fault did not fire, a later resume posted the clip, the look found it and the tool\'s read-back stayed unverified (Section I.5); Table ' + T.claims + ' records no duplicate post. Annex A judges a repeat after a press (cell 5) by the record of no second press, and the look must still find exactly one post.';
   const compactNotes = [
     ruleNote,
+    statusNote,
     'The count beside a status is the confirmed tries of all tries of the row.',
     sourceNote,
     ...(everyTryConfirmed.length ? [`${capital(listed)} ${everyTryConfirmed.length === 1 ? 'was confirmed on every try and stays' : 'were confirmed on every try and stay'} Partly confirmed, because no confirmed try exists at the second site.`] : []),
@@ -1399,7 +1410,7 @@ function supSiteFigures(both, owner, ctx) {
   const unanswered = [...new Set(laterSteps.filter(s => s.refused && ctx.records[s.seq - 1].d.answered !== true).map(s => s.seq))];
   must(unanswered.length === 1 && !site.counted.protocol.after_fault.some(r => r.steps.some(s => s.seq === unanswered[0])),
     `The note on figure 8.7 under Table ${APPENDIX}.3 was written for one step with exit code 2 and no answer, in the view of every recorded run alone.`);
-  const exitCodeNote = `Figure 8.7: exit code 2 alone does not establish a refusal by the tool; it includes the parser rejection at record ${count(unanswered[0])} in the every-recorded view. The rows of Correction 1 give the corrected figure.`;
+  const exitCodeNote = `Figure 8.7: exit code 2 alone does not establish a refusal by the tool; it includes record ${count(unanswered[0])} in the every-recorded view, a command that the tool's argument parser rejected according to captured output that is not published (I.7). The rows of Correction 1 give the corrected figure.`;
   // Correction 1: the figures that differ in the corrected output, the frozen value and the corrected one side by side.
   const fix = correction(both, owner), fixedSite = siteRow(fix.both), entry = correctionEntry();
   const shakedownRow = out => { const list = out.tables.filter(t => t.phase === '2a' && t.site === 'owner' && t.platform === null); return list.length === 1 ? list[0] : stop("An output does not hold one row for the shakedown at the owner's site."); };

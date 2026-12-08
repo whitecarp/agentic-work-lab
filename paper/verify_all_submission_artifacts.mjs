@@ -27,7 +27,7 @@ const requiredDeliverables = [
   { file: 'cover_letter_IST.pdf', role: 'Cover letter for Information and Software Technology' },
   { file: 'cover_letter_IST.md', role: 'Cover letter for Information and Software Technology, Markdown source' },
   { file: 'cover_letter.pdf', role: 'Journal-neutral cover letter (round one only; out of date, kept unchanged)' },
-  { file: 'cover_letters_3_journals.pdf', role: 'Cover letters written for three earlier target journals (out of date, kept unchanged)' },
+  { file: 'cover_letters_3_journals.pdf', role: 'Cover letters for JSS, IEEE TEM and IJPM (out of date, kept unchanged)' },
   { file: 'reviewer_defense_playbook.pdf', role: 'Reviewer defense playbook (15 questions, rewritten to match the 4 Nov revision); round one only, former table, figure and section numbers; out of date, kept unchanged' },
   { file: 'manuscript_CN_companion.pdf', role: 'Chinese academic companion (rewritten to match the 4 Nov revision & all 11 tables); round one only, former table, figure and section numbers; out of date, kept unchanged' },
   { file: 'main.tex', role: 'LaTeX source generated from the same HTML as manuscript.pdf (sync_main_tex.mjs)' },

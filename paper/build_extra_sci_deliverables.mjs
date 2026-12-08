@@ -1,6 +1,6 @@
 // Builds the submission extras next to this script: highlights, graphical abstract,
 // declarations with code metadata, the cover letter for Information and Software Technology (IST) and the
-// letters that were written for three earlier target journals (JSS, IEEE TEM, IJPM).
+// letters kept for three other journals (JSS, IEEE TEM, IJPM).
 // Every figure quoted here is one the manuscript reports. Those of round one are recomputed by
 // paper/reproduce_paper_tables.mjs. The results of round two that the highlights, the graphical abstract and the
 // IST letter quote stand in Tables 6 to 8 of the manuscript, which paper/round2_tables.mjs writes from the two
@@ -70,8 +70,8 @@ const statementHeadings = {
 const statements = {
   credit: `**HuaiCheng Sheng:** Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Resources, Data curation, Writing – original draft, Writing – review & editing, Visualization, Supervision, Project administration.`,
   funding: `This research was supported by the internal research and engineering resources of Agentic Work Lab, Hangzhou Chengxin Holding Group Co., Ltd., Hangzhou, Zhejiang, China, and received no specific grant from funding agencies in the public, commercial or not-for-profit sectors. Google Cloud promotional credits paid for video generation only after the evidence window of round one and for none of the study's test clips (in full: Section J.10). No vendor had any role in the study design, the data, the writing or the decision to submit.`,
-  ethics: `No ethics committee reviewed this study. The author chose this route on 10 November 2026, before the protocol of round two was sealed, and the protocol sets protections in place of a review (in full: Section J.10). Round one involved no participant other than the author. Round two ran on the author's own accounts, and every write on them had the author's own go-ahead; its test posts were private posts of plain test patterns, each removed at the end of its run, and nothing that a person typed and no cookies, tokens or sign-in files are published. The second site, planned with one consenting adult volunteer, did not start, and no data from it exists.`,
-  dataAndCode: `The data and scripts are available at \`https://github.com/whitecarp/agentic-work-lab\` under the MIT licence (commit \`91251e8eec69f8f181fcb702a4ad555a6f92000a\`; archived at \`https://doi.org/10.5281/zenodo.24758398\`). The sources of this manuscript and of its supplementary material are on branch \`paper/ist-submission\` of the same repository, where the data, the sealed protocol, the frozen and the corrected analysis script and their outputs are those of the archived commit, unchanged. The software evaluated in round one is \`https://github.com/whitecarp/publishops-crosscast\` at commit \`75b7abcdd97de3e6a0b11df70742ea275d2422f2\` (MIT); the study version of round two is its commit \`b6de2ae\`, and the evidence of round two is at tag \`round2-owner-close-20261129\` (commit \`c0d889d\`). The captured output of commands, the secrets behind the pseudonyms and the account owner's own words, screenshots and working records are not published (unabridged, with the tags, the folders and the commands that verify each output: Section J.8).`,
+  ethics: `No ethics committee reviewed this study. The author chose this route on 10 November 2026, before the protocol of round two was sealed, and the protocol sets protections in place of a review (listed in Section J.10, part of this statement). Round one involved no participant other than the author. Round two ran on the author's own accounts, and every write on them had the author's own go-ahead; its test posts were private posts of plain test patterns, each removed at the end of its run; its published journal holds nothing that a person typed, and no cookies, tokens or sign-in files are published. The second site, planned with one consenting adult volunteer, did not start, and no data from it exists.`,
+  dataAndCode: `The data and scripts are available at \`https://github.com/whitecarp/agentic-work-lab\` under the MIT licence (commit \`91251e8eec69f8f181fcb702a4ad555a6f92000a\`; archived at \`https://doi.org/10.5281/zenodo.24758398\`). The sources of this manuscript and of its supplementary material are on branch \`paper/ist-submission\` of the same repository, where the data, the sealed protocol, the frozen and the corrected analysis script and their outputs are those of the archived commit, unchanged, and the evidence of round two is at that repository's tag \`round2-owner-close-20261129\` (commit \`c0d889d\`). The software evaluated in round one is \`https://github.com/whitecarp/publishops-crosscast\` at commit \`75b7abcdd97de3e6a0b11df70742ea275d2422f2\` (MIT); the study version of round two is its commit \`b6de2ae\`. The captured output of commands, the secrets behind the pseudonyms and the account owner's own words, screenshots and working records are not published (unabridged: Section J.8).`,
   competingInterest: `The author is affiliated with Agentic Work Lab, Hangzhou Chengxin Holding Group Co., Ltd., and develops and maintains the open-source artifacts evaluated in this study (*Agentic Work Lab* and *PublishOps CrossCast*). The author plans to sell a separate add-on to *PublishOps CrossCast* (official-API publishing, operations reports and e-mail reminders); when this article was written and revised (November and December 2026) the add-on was not on sale and had produced no revenue, and nobody had been charged for *PublishOps CrossCast*. The add-on is not part of either evaluated version and is not needed to reproduce the study; favourable findings about the free tool could help its future sales. The author declares no other competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.`,
   generativeAi: `During the preparation of this work the author used Google Antigravity with Gemini models (Google) to produce the first draft of the manuscript text, tables and build scripts; Gemini (Google) to edit the prose of the revision that added round two; Claude through Claude Code (Anthropic) to check the reported figures against the data and code, to check and correct the reference list, to write the round-two protocol, the figure and table scripts and the LaTeX source, and to draft, restructure and condense the revisions; and Codex (OpenAI) to check every number of the revision that added round two against the frozen outputs. AI agents were also part of the studied system (Sections 3.3, 3.4 and 4.1). After using these tools, the author reviewed and edited the content as needed and takes full responsibility for the content of the published article. No AI tool is listed as an author (in full: Section J.10).`
 };
@@ -102,7 +102,7 @@ for (const h of highlights) if ([...h].length > 85) throw new Error(`Highlight o
 // They are typed here once, and the checks count them again in the manuscript's source.
 const istLetterDate = 'December 2026';
 const istLetterCounts = { tables: 8, figures: 2, algorithms: 2, references: 38 };
-// The JSS letter describes the longer version of the manuscript that it accompanied. It is kept word for word,
+// The JSS letter describes a longer version of the manuscript. It is kept word for word,
 // with its date and the counts of that version, and is no longer compared with the manuscript.
 const jssLetterDate = 'December 2026';
 const jssLetterCounts = { tables: 17, figures: 5, algorithms: 3, references: 50 };
@@ -174,7 +174,7 @@ ${highlights.map(h => `- ${h}`).join('\n')}
 ${highlights.map((h, i) => `| ${i + 1} | ${h} | ${[...h].length} / 85 |`).join('\n')}
 `;
 fs.writeFileSync(path.join(paperDir, 'highlights.md'), highlightsMd, 'utf8');
-fs.writeFileSync(path.join(paperDir, 'highlights_print.html'), `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${baseCss}</style></head><body>
+fs.writeFileSync(path.join(paperDir, 'highlights_print.html'), `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Highlights</title><style>${baseCss}</style></head><body>
 <h1>Highlights</h1>
 <p><strong>Manuscript:</strong> ${esc(title)}</p>
 <p><strong>Author:</strong> ${esc(authorLine)}</p>
@@ -251,6 +251,8 @@ const declarationsMd = `# Author Declarations, CRediT Statement and Code Metadat
 - **Corresponding author e-mail:** \`ZackSheng@gmail.com\`
 - **ORCID:** \`0009-0003-2900-6377\` (https://orcid.org/0009-0003-2900-6377)
 
+The statements of sections 2 to 7 are those of the manuscript, word for word. The section numbers in them refer to the manuscript; Sections J.8 and J.10 are in its supplementary material.
+
 ## 2. CRediT author statement
 
 ${statements.credit}
@@ -290,7 +292,7 @@ ${statements.generativeAi}
 `;
 fs.writeFileSync(path.join(paperDir, 'declarations_and_credit.md'), declarationsMd, 'utf8');
 const declRows = declarationsMd.match(/\| C\d[\s\S]*?\n(?=\n|$)/g).join('').trim().split('\n').map(r => r.split('|').slice(1, -1).map(c => c.trim()));
-fs.writeFileSync(path.join(paperDir, 'declarations_print.html'), `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${baseCss}</style></head><body>
+fs.writeFileSync(path.join(paperDir, 'declarations_print.html'), `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Author Declarations, CRediT Statement and Code Metadata</title><style>${baseCss}</style></head><body>
 <h1>Author Declarations, CRediT Statement and Code Metadata</h1>
 ${mdToHtml(declarationsMd.split(`## ${codeMetadataHeading}`)[0].replace(/^# .*\n/, ''))
   .replace(/^## (.*)$/gm, '<h2>$1</h2>').replace(/^- (.*)$/gm, '<li>$1</li>').replace(/(<li>[\s\S]*?<\/li>)(?!\n<li>)/g, '<ul>$1</ul>')
@@ -306,9 +308,9 @@ htmlToPdf(path.join(paperDir, 'declarations_print.html'), path.join(paperDir, 'd
 // 4. Cover letters
 // ---------------------------------------------------------------------------
 // The IST letter (section 6, below) is the letter of the present manuscript and the only one that is checked
-// against it. The three letters of this section were written for earlier target journals and are out of date:
-// they are left word for word as they were. The JSS letter covers both rounds and describes the longer version
-// of the manuscript that it accompanied; the IEEE TEM and IJPM letters and the journal-neutral letter
+// against it. The three letters of this section are for other journals and are out of date:
+// they are left word for word as they were. The JSS letter covers both rounds and describes a longer version
+// of the manuscript; the IEEE TEM and IJPM letters and the journal-neutral letter
 // (section 5) describe round one alone, with the paragraphs in `shared`, the date "November 2026" and, for the
 // neutral letter, the round-one pitch below.
 const shared = {
@@ -414,7 +416,7 @@ htmlToPdf(path.join(paperDir, 'cover_letter_print.html'), path.join(paperDir, 'c
 // source before the first file was written.
 const istLetter = { key: 'I', journal: 'Information and Software Technology', publisher: 'Elsevier', to: 'The Editors-in-Chief, Information and Software Technology',
   date: istLetterDate,
-  pitch: 'Tool-using LLM agents increasingly perform release actions on external systems that can neither undo nor de-duplicate them. The web submission flows of consumer publishing platforms accept no idempotency key, so an agent that retries an unconfirmed submission can publish twice. This design science study builds and evaluates client-side controls for such non-idempotent actions, implemented in two open-source artifacts, Agentic Work Lab and PublishOps CrossCast: a write-ahead receipt that is saved as UNKNOWN before the single final press, after which a later run presses again only if the platform still shows an unsubmitted draft; a deterministic admission gate that returns a decision and never an action; release commands bound to the SHA-256 digests of the reviewed plan and media; and read-back from the platform with escalation to a person. Proposition 1 states the assumptions under which automated re-submission cannot occur.',
+  pitch: 'Tool-using LLM agents increasingly perform release actions on external systems that can neither undo nor de-duplicate them. The web submission flows of consumer publishing platforms accept no idempotency key, so an agent that retries an unconfirmed submission can publish twice. This design science study builds and evaluates client-side controls for such non-idempotent actions, implemented in two open-source artifacts, Agentic Work Lab and PublishOps CrossCast: a write-ahead receipt that is saved as UNKNOWN before the single final press, after which a later run presses again only if the platform still shows an unsubmitted draft; a deterministic admission gate that returns a decision and never an action; release commands bound to the SHA-256 digests of the reviewed plan and media; and read-back from the platform with escalation to a person. Proposition 1 states the at-most-once guarantee, its assumptions and its one exception.',
   evidence: [
     'The evaluation has two rounds, which the manuscript reports side by side and never adds together. Round one rests on the records of nine days (26 October–3 November 2026) in one laboratory and on offline tests. A 69-record operational journal records one platform write and no replayed upload; when Douyin\'s programmatic read-back timed out after the single final press, the receipt stayed UNKNOWN, nothing was re-submitted, and the owner confirmed the work by phone. The release software evaluated in round one (PublishOps CrossCast, commit 75b7abc) carries 2,737 offline test functions.',
     'Round two is a field study on real accounts under a protocol that was sealed before its first run by a dated public commit, a tag and a seal record (pre-registered in that sense, not in a third-party registry), with planned faults on private test posts, an analysis script frozen before the counted runs and the account owner\'s own look at the platform as ground truth; its counted phase covers eleven days at one site (19–29 November 2026). None of the nine pre-registered claims was refuted: 0 duplicate posts followed a fault around the final press in 24 counted runs (one-sided 95% upper bound 11.8%), where on Douyin 10 of the 12 runs ended with nothing posted, and 0 of 42 repeat tries pressed again (6.9%; a press on a draft that the platform still shows is the stated exception and is not counted as pressing again).',
@@ -422,12 +424,12 @@ const istLetter = { key: 'I', journal: 'Information and Software Technology', pu
   ],
   fit: 'For readers of Information and Software Technology, the contribution is a software and release engineering one: a client-side pattern for at-most-once actions against endpoints without idempotency keys, stated with its assumptions and mapped to code and tests; a way to evaluate agent tooling in the field with claims, refuting observations, planned faults and the analysis script fixed in advance; and an open, recomputable evidence package. Threats are reported by construct, internal, external and conclusion validity.',
   honesty: 'The study remains a single-case design science evaluation at one site. The bounds of round two describe the scenarios that were run, not a rate for everyday use; they are wide and assume independent runs. The manuscript keeps human-led and AI-assisted cohorts apart rather than comparing them causally, and the code, the data, the sealed protocol, the frozen and the corrected analysis script and their outputs are public.',
-  close: `The manuscript (${istLetterCounts.tables} tables, ${istLetterCounts.figures} figures, ${istLetterCounts.algorithms} algorithms, ${istLetterCounts.references} references) has a structured abstract and is accompanied by highlights and by online supplementary material, which holds the detailed tables and the unabridged text of Sections 3 to 6, 7.2, 7.3 and 8. It is original, has not been published previously, and is not under consideration elsewhere.` };
+  close: `The manuscript (${istLetterCounts.tables} tables, ${istLetterCounts.figures} figures, ${istLetterCounts.algorithms} algorithms, ${istLetterCounts.references} references) has a structured abstract and is accompanied by highlights and by online supplementary material, which holds the detailed tables, the unabridged text of Sections 3 to 6, 7.2, 7.3 and 8 and the full statements on data, funding, ethics and generative AI. It is original, has not been published previously, and is not under consideration elsewhere.` };
 const istMd = letterMd(istLetter).replace(/^## Option [A-Z]: [^\n]+\n\n/, '');
 fs.writeFileSync(path.join(paperDir, 'cover_letter_IST.md'), istMd, 'utf8');
 {
   const tmpHtml = path.join(paperDir, 'cover_letter_IST_print.html');
-  fs.writeFileSync(tmpHtml, `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${baseCss}</style></head><body>
+  fs.writeFileSync(tmpHtml, `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Cover Letter</title><style>${baseCss}</style></head><body>
 <h1>Cover Letter — ${esc(istLetter.journal)}</h1>
 <p><strong>Date:</strong> ${esc(letterDate(istLetter))}<br><strong>To:</strong> ${esc(istLetter.to)}<br><strong>Subject:</strong> Submission of an original research article — &ldquo;${esc(title)}&rdquo;</p>
 <p>Dear Editor,</p>
@@ -439,4 +441,4 @@ ${letterBody(istLetter).map(p => `<p>${esc(p)}</p>`).join('\n')}
   fs.unlinkSync(tmpHtml);
 }
 
-console.log('Generated highlights, graphical abstract, declarations, the IST cover letter and the three earlier cover letters in', paperDir);
+console.log('Generated highlights, graphical abstract, declarations, the IST cover letter and the three other cover letters in', paperDir);

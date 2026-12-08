@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T00:16:48.497Z",
+  "generatedAt": "2026-12-08T09:29:15.293Z",
   "author": "HuaiCheng Sheng",
   "affiliation": "Agentic Work Lab, Hangzhou Chengxin Holding Group Co., Ltd., Hangzhou, Zhejiang, China",
   "orcid": "0009-0003-2900-6377",
@@ -9,14 +9,14 @@
     "journal": "Information and Software Technology",
     "wordCount": {
       "formula": "(running text + text of the algorithms + reference list) + 200 x (tables + figures)",
-      "runningTextAndAlgorithmWords": 11144,
+      "runningTextAndAlgorithmWords": 11159,
       "referenceListWords": 1049,
       "references": 38,
       "tables": 8,
       "figures": 2,
       "algorithms": 2,
       "wordsPerTableOrFigure": 200,
-      "total": 14193,
+      "total": 14208,
       "limitSetHere": 14300,
       "journalLimit": 15000
     },
@@ -28,7 +28,7 @@
         "Results",
         "Conclusion"
       ],
-      "words": 239,
+      "words": 240,
       "limit": 300
     }
   },
@@ -36,14 +36,14 @@
     {
       "file": "manuscript.pdf",
       "role": "Main manuscript (single-column A4 print of the HTML page), built by build_publication_pdf.mjs; the page count for the journal is that of the LaTeX build of main.tex",
-      "bytes": 814559,
-      "sha256": "f85ba68ad20a3e43fb58db4014c71fed5163b8f18a6219230847312578775af0"
+      "bytes": 816248,
+      "sha256": "63fd93c3152324375d3c875394ab489d625b034bc509dba879f5867ce2e004b7"
     },
     {
       "file": "supplementary_material.pdf",
       "role": "Online supplementary material (Appendices A–J; Appendix J holds Supplementary Tables S1–S11, Supplementary Figures S1–S3, Supplementary Algorithm S1 and the unabridged text of Sections 3 to 6, 7.2, 7.3 and 8 and of four end statements)",
-      "bytes": 12084867,
-      "sha256": "3d2e7db1e20ce8f998569dd489f374fb686b1c9b0a8951cbf74fdb78d4442cdf"
+      "bytes": 12086265,
+      "sha256": "77bac6d2a766194f7707d42367e58aa822edd34ba3444c2ad623f4010f75cdd5"
     },
     {
       "file": "graphical_abstract.pdf",
@@ -60,8 +60,8 @@
     {
       "file": "highlights.pdf",
       "role": "Highlights (five bullets, each at most 85 characters)",
-      "bytes": 36653,
-      "sha256": "8bc4936bcf370eed4245909b62499318386099118f8b75bc840c31aa8b410408"
+      "bytes": 36642,
+      "sha256": "4102743bb9b953cd85bc9ea996b1cbfa789600107f3f24890b8006a67580a308"
     },
     {
       "file": "highlights.md",
@@ -72,26 +72,26 @@
     {
       "file": "declarations_and_credit.pdf",
       "role": "CRediT Author Statement, Competing Interest, Funding & Code Metadata Table (C1–C9)",
-      "bytes": 99325,
-      "sha256": "fb0bb221e2e2e9e1f178ba15ec208ee4d28c4d4583d795e8f8ae8c33d930d908"
+      "bytes": 99921,
+      "sha256": "85ed6b52e7de52a8268c7503f37e4adc0f1248dc6553fd1dd115d26290b1d9ce"
     },
     {
       "file": "declarations_and_credit.md",
       "role": "Declarations & CRediT Source",
-      "bytes": 7137,
-      "sha256": "ef6d667fe226960d584ab6205e1a8effbbdb4c69e699bb74c7952dc1b6dc5ef1"
+      "bytes": 7325,
+      "sha256": "8705dad6283911319f393b93e22df3feb117c7c9786e0207649e89b35ee7aeb1"
     },
     {
       "file": "cover_letter_IST.pdf",
       "role": "Cover letter for Information and Software Technology",
-      "bytes": 47247,
-      "sha256": "882f09544881a77c316b43facd7fa39c0236676d5dbc58c8e2f18627460be007"
+      "bytes": 47434,
+      "sha256": "72fef33ff5f821165f061bdbb06fdcf0285d3bae01330c9764828a6552ea83dc"
     },
     {
       "file": "cover_letter_IST.md",
       "role": "Cover letter for Information and Software Technology, Markdown source",
-      "bytes": 5347,
-      "sha256": "4384d43addeb3b5866b866c1fe265e0994de4dc003055f76f03420bf85fa92c7"
+      "bytes": 5412,
+      "sha256": "53b22a1299cf75f1ceab1390b3205334b014e44ecaae20a3b9dd9381838d2459"
     },
     {
       "file": "cover_letter.pdf",
@@ -101,7 +101,7 @@
     },
     {
       "file": "cover_letters_3_journals.pdf",
-      "role": "Cover letters written for three earlier target journals (out of date, kept unchanged)",
+      "role": "Cover letters for JSS, IEEE TEM and IJPM (out of date, kept unchanged)",
       "bytes": 114556,
       "sha256": "2f8a19e5d53be9d75d9d2f5e173ab2961c4cdf6bd070cd464aeaee2153086af1"
     },
@@ -120,8 +120,8 @@
     {
       "file": "main.tex",
       "role": "LaTeX source generated from the same HTML as manuscript.pdf (sync_main_tex.mjs)",
-      "bytes": 109009,
-      "sha256": "ee2337526f1720033939e9a610a4ea8ad1a5182f7d932cf4cef0831a2dce59d0"
+      "bytes": 110325,
+      "sha256": "3fea37d5dfad255f0483d6e4c9bb12cd443ed2bbe1ca7bb5ae6b08f2047005be"
     },
     {
       "file": "references.bib",
