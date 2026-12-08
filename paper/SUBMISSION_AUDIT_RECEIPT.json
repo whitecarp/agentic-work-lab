@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T23:24:39.973Z",
+  "generatedAt": "2026-12-08T23:34:58.017Z",
   "author": "HuaiCheng Sheng",
   "affiliation": "Agentic Work Lab, Hangzhou Chengxin Holding Group Co., Ltd., Hangzhou, Zhejiang, China",
   "orcid": "0009-0003-2900-6377",
@@ -73,8 +73,8 @@
     {
       "file": "manuscript.pdf",
       "role": "Main manuscript (single-column A4 print of the HTML page), built by build_publication_pdf.mjs; the page count for the journal is that of the LaTeX build of main.tex",
-      "bytes": 805479,
-      "sha256": "90063f5be462749b29af383d0258cdcde33d12059d21e75401f8ec20a4db15a1"
+      "bytes": 976368,
+      "sha256": "c95540ded3f7e6f77a63ea8ae14ed43595c8859bacb4cbab8f14dae7fddc2e1a"
     },
     {
       "file": "supplementary_material.pdf",

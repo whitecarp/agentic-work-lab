@@ -3,8 +3,8 @@
   "packages": [
     {
       "file": "SCI_Submission_Overleaf_Package.zip",
-      "bytes": 160919,
-      "sha256": "424e4ae1dd568538b60ebd4def5f77cb7a9dd3580d82d0248e33804389b3122f",
+      "bytes": 161324,
+      "sha256": "e5d43b3a8e9c0b95c205da720d08ef3c5ffd8de0b381c4c793af99fd1054f9fd",
       "members": [
         {
           "name": "main.tex",
@@ -34,8 +34,8 @@
     },
     {
       "file": "SCI_Submission_Complete_Package.zip",
-      "bytes": 5890544,
-      "sha256": "ce760e6d348c01875b774fda7469479636e2080926233506ebecefc5d2a63cf7",
+      "bytes": 6030221,
+      "sha256": "78ffe2c8e126abee9e139ab9f40cfd10971e0ee71bfb64e6c23fa3ff5774162d",
       "members": [
         {
           "name": "main.tex",
@@ -63,9 +63,9 @@
         },
         {
           "name": "manuscript.pdf",
-          "bytes": 805479,
-          "crc32": "a527f7a8",
-          "sha256": "90063f5be462749b29af383d0258cdcde33d12059d21e75401f8ec20a4db15a1"
+          "bytes": 976368,
+          "crc32": "ee96ddd8",
+          "sha256": "c95540ded3f7e6f77a63ea8ae14ed43595c8859bacb4cbab8f14dae7fddc2e1a"
         },
         {
           "name": "supplementary_material.pdf",
