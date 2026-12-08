@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T21:46:50.620Z",
+  "generatedAt": "2026-12-08T23:24:39.973Z",
   "author": "HuaiCheng Sheng",
   "affiliation": "Agentic Work Lab, Hangzhou Chengxin Holding Group Co., Ltd., Hangzhou, Zhejiang, China",
   "orcid": "0009-0003-2900-6377",
@@ -12,32 +12,32 @@
       "formula": "(running text + text of the algorithms + reference list) + 200 x (tables + figures)",
       "counted": "main.tex from \\begin{document} to the bibliography as texcount counts \"Words in text\" (the abstract, the keywords, the text, the end statements, the text of the two algorithms), the titles of the two invariants and the proposition, and the reference list worded as the apalike style prints it",
       "notCounted": "the title and the author block, the section headings, the captions (those of the algorithms too), labels, the citations in the text and the mathematics; a table or a figure counts 200 words whatever it holds. The count \"asPrinted\" takes all of these in",
-      "runningTextAndAlgorithmWords": 10929,
+      "runningTextAndAlgorithmWords": 10947,
       "referenceListWords": 1049,
       "references": 38,
       "tables": 8,
       "figures": 2,
       "algorithms": 2,
       "wordsPerTableOrFigure": 200,
-      "total": 13978,
+      "total": 13996,
       "limitSetHere": 14300,
       "journalLimit": 15000,
       "asPrinted": {
         "source": "manuscript_print.html, the page that manuscript.pdf is printed from",
         "counted": "every printed word outside the tables and the figures: the title and the author block, the abstract with its headings and the keywords, the section headings with their numbers, the text with its citations and its mathematics as printed, the two algorithms with their captions, the end statements and the reference list as the page prints it; each table and each figure at 200 words, whatever its caption, its body and its notes hold",
         "titleAndAuthorBlockWords": 46,
-        "abstractAndKeywordWords": 281,
+        "abstractAndKeywordWords": 284,
         "headingWords": 225,
-        "textWords": 10758,
+        "textWords": 10773,
         "algorithmWords": 366,
         "referenceListWords": 893,
-        "wordsOutsideTablesAndFigures": 12569,
+        "wordsOutsideTablesAndFigures": 12587,
         "tables": 8,
         "figures": 2,
         "wordsPerTableOrFigure": 200,
-        "total": 14569,
+        "total": 14587,
         "referenceListWordsOfTheLatexBuild": 1049,
-        "totalWithTheReferenceListOfTheLatexBuild": 14725,
+        "totalWithTheReferenceListOfTheLatexBuild": 14743,
         "journalLimit": 15000,
         "wordsInsideTablesAndFigures": 3596
       }
@@ -50,7 +50,7 @@
         "Results",
         "Conclusion"
       ],
-      "words": 267,
+      "words": 270,
       "limit": 300,
       "sameWordsIn": [
         "main.tex",
@@ -73,8 +73,8 @@
     {
       "file": "manuscript.pdf",
       "role": "Main manuscript (single-column A4 print of the HTML page), built by build_publication_pdf.mjs; the page count for the journal is that of the LaTeX build of main.tex",
-      "bytes": 976221,
-      "sha256": "6441cc491201c2a9501dcaf9c8dcb590cd12abf9aff6e1b3064e9bc3b445f414"
+      "bytes": 805479,
+      "sha256": "90063f5be462749b29af383d0258cdcde33d12059d21e75401f8ec20a4db15a1"
     },
     {
       "file": "supplementary_material.pdf",
@@ -163,8 +163,8 @@
     {
       "file": "main.tex",
       "role": "LaTeX source generated from the same HTML as manuscript.pdf (sync_main_tex.mjs)",
-      "bytes": 109903,
-      "sha256": "ac9d4109b6480f23744d0850279f20bf07444a11532057fb33e27515b87a8d97"
+      "bytes": 109980,
+      "sha256": "70cd96a46e34e29532b2c20992584129e85837724f37caefaf53db880f0aaa26"
     },
     {
       "file": "references.bib",

@@ -3,14 +3,14 @@
   "packages": [
     {
       "file": "SCI_Submission_Overleaf_Package.zip",
-      "bytes": 161300,
-      "sha256": "445a83a1a89ecb6ce257bbfe8d37672215397c014f978eb54a8e6eabc125bc58",
+      "bytes": 160919,
+      "sha256": "424e4ae1dd568538b60ebd4def5f77cb7a9dd3580d82d0248e33804389b3122f",
       "members": [
         {
           "name": "main.tex",
-          "bytes": 109903,
-          "crc32": "39b6f426",
-          "sha256": "ac9d4109b6480f23744d0850279f20bf07444a11532057fb33e27515b87a8d97"
+          "bytes": 109980,
+          "crc32": "a285561c",
+          "sha256": "70cd96a46e34e29532b2c20992584129e85837724f37caefaf53db880f0aaa26"
         },
         {
           "name": "references.bib",
@@ -34,14 +34,14 @@
     },
     {
       "file": "SCI_Submission_Complete_Package.zip",
-      "bytes": 6030108,
-      "sha256": "a08d4417d1ee1333fc43cd66e40776ab6c3b2dada6caf28c5118c55374a17120",
+      "bytes": 5890544,
+      "sha256": "ce760e6d348c01875b774fda7469479636e2080926233506ebecefc5d2a63cf7",
       "members": [
         {
           "name": "main.tex",
-          "bytes": 109903,
-          "crc32": "39b6f426",
-          "sha256": "ac9d4109b6480f23744d0850279f20bf07444a11532057fb33e27515b87a8d97"
+          "bytes": 109980,
+          "crc32": "a285561c",
+          "sha256": "70cd96a46e34e29532b2c20992584129e85837724f37caefaf53db880f0aaa26"
         },
         {
           "name": "references.bib",
@@ -63,9 +63,9 @@
         },
         {
           "name": "manuscript.pdf",
-          "bytes": 976221,
-          "crc32": "17e4a0ff",
-          "sha256": "6441cc491201c2a9501dcaf9c8dcb590cd12abf9aff6e1b3064e9bc3b445f414"
+          "bytes": 805479,
+          "crc32": "a527f7a8",
+          "sha256": "90063f5be462749b29af383d0258cdcde33d12059d21e75401f8ec20a4db15a1"
         },
         {
           "name": "supplementary_material.pdf",
