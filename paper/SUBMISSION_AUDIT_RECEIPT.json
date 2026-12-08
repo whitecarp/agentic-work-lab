@@ -1,22 +1,49 @@
 {
-  "generatedAt": "2026-12-07T22:11:26.717Z",
+  "generatedAt": "2026-12-08T00:16:48.497Z",
   "author": "HuaiCheng Sheng",
   "affiliation": "Agentic Work Lab, Hangzhou Chengxin Holding Group Co., Ltd., Hangzhou, Zhejiang, China",
   "orcid": "0009-0003-2900-6377",
   "email": "ZackSheng@gmail.com",
   "totalDeliverablesVerified": 19,
+  "journalLimits": {
+    "journal": "Information and Software Technology",
+    "wordCount": {
+      "formula": "(running text + text of the algorithms + reference list) + 200 x (tables + figures)",
+      "runningTextAndAlgorithmWords": 11144,
+      "referenceListWords": 1049,
+      "references": 38,
+      "tables": 8,
+      "figures": 2,
+      "algorithms": 2,
+      "wordsPerTableOrFigure": 200,
+      "total": 14193,
+      "limitSetHere": 14300,
+      "journalLimit": 15000
+    },
+    "abstract": {
+      "headings": [
+        "Context",
+        "Objectives",
+        "Methods",
+        "Results",
+        "Conclusion"
+      ],
+      "words": 239,
+      "limit": 300
+    }
+  },
   "deliverables": [
     {
       "file": "manuscript.pdf",
       "role": "Main manuscript (single-column A4 print of the HTML page), built by build_publication_pdf.mjs; the page count for the journal is that of the LaTeX build of main.tex",
-      "bytes": 865517,
-      "sha256": "3c15456a52fe727b705d948dc2a4cd0e78c7e3c0a1398e2924d121d80f87f84a"
+      "bytes": 814559,
+      "sha256": "f85ba68ad20a3e43fb58db4014c71fed5163b8f18a6219230847312578775af0"
     },
     {
       "file": "supplementary_material.pdf",
-      "role": "Online supplementary material (Appendices A–J; Appendix J holds Supplementary Tables S1–S11, Supplementary Figures S1–S3, Supplementary Algorithm S1 and the unabridged text of Sections 3 to 6, 7.2, 7.3 and 8)",
-      "bytes": 12070386,
-      "sha256": "3d9a48d0e1f7cd1c40a84857f8ede9dff0c9f9c7a507a44481ff9c464deb09e2"
+      "role": "Online supplementary material (Appendices A–J; Appendix J holds Supplementary Tables S1–S11, Supplementary Figures S1–S3, Supplementary Algorithm S1 and the unabridged text of Sections 3 to 6, 7.2, 7.3 and 8 and of four end statements)",
+      "bytes": 12084867,
+      "sha256": "3d2e7db1e20ce8f998569dd489f374fb686b1c9b0a8951cbf74fdb78d4442cdf"
     },
     {
       "file": "graphical_abstract.pdf",
@@ -45,14 +72,14 @@
     {
       "file": "declarations_and_credit.pdf",
       "role": "CRediT Author Statement, Competing Interest, Funding & Code Metadata Table (C1–C9)",
-      "bytes": 114951,
-      "sha256": "10dd42f5f6079ceb282bd75385f26933d4b8b19f47176b341705c0cc475fdc1c"
+      "bytes": 99325,
+      "sha256": "fb0bb221e2e2e9e1f178ba15ec208ee4d28c4d4583d795e8f8ae8c33d930d908"
     },
     {
       "file": "declarations_and_credit.md",
       "role": "Declarations & CRediT Source",
-      "bytes": 10959,
-      "sha256": "f5a23935cad1a0064c4c39c3fc156780f1acc81f807b272e326f79a040918f79"
+      "bytes": 7137,
+      "sha256": "ef6d667fe226960d584ab6205e1a8effbbdb4c69e699bb74c7952dc1b6dc5ef1"
     },
     {
       "file": "cover_letter_IST.pdf",
@@ -80,21 +107,21 @@
     },
     {
       "file": "reviewer_defense_playbook.pdf",
-      "role": "Reviewer defense playbook (15 questions, rewritten to match the 4 Nov revision)",
+      "role": "Reviewer defense playbook (15 questions, rewritten to match the 4 Nov revision); round one only, former table, figure and section numbers; out of date, kept unchanged",
       "bytes": 1876835,
       "sha256": "38d8013c2a77849be168201cb2f81e21057fa0f3d69fcc91310c725e2da549f5"
     },
     {
       "file": "manuscript_CN_companion.pdf",
-      "role": "Chinese academic companion (rewritten to match the 4 Nov revision & all 11 tables)",
+      "role": "Chinese academic companion (rewritten to match the 4 Nov revision & all 11 tables); round one only, former table, figure and section numbers; out of date, kept unchanged",
       "bytes": 1812717,
       "sha256": "34cc1c6c36717524547cbd1e6069eb710f548486502344e3cca14f330597b921"
     },
     {
       "file": "main.tex",
       "role": "LaTeX source generated from the same HTML as manuscript.pdf (sync_main_tex.mjs)",
-      "bytes": 125011,
-      "sha256": "2ee284b75debb693475b8f6ce37ca7c475697b6413645921c30f5477d5ae8725"
+      "bytes": 109009,
+      "sha256": "ee2337526f1720033939e9a610a4ea8ad1a5182f7d932cf4cef0831a2dce59d0"
     },
     {
       "file": "references.bib",
@@ -116,7 +143,7 @@
     },
     {
       "file": "paper_metrics_summary.json",
-      "role": "Every reported figure, recomputed by reproduce_paper_tables.mjs",
+      "role": "Round-one figures (Tables 2 to 5, Supplementary Tables S4 and S5, heartbeat; keys keep the former table numbers, see the script's header), recomputed by reproduce_paper_tables.mjs",
       "bytes": 14575,
       "sha256": "b97dbe5a0f71fd92667ce51a206e6b2bfbd3619f57147d95fa7c4e9109ac0bf1"
     }

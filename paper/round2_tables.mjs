@@ -151,20 +151,32 @@ const MOVED_CHECKLIST = 'S8'; // the checklist with the counted-runs view and th
 const MOVED_INTEGRITY = 'S9'; // the integrity and process figures
 
 // PLANNED: the n planned for both sites together, from the table in section 12 of the sealed protocol
-// (docs/round2/ROUND_TWO_PROTOCOL_v1.0.md). Apart from the pins above, these are the only numbers typed here. They are not outcomes.
+// (docs/round2/ROUND_TWO_PROTOCOL_v1.0.md). Apart from the pins above and the rule of a Confirmed row (three tries, 80%;
+// protocol section 13), which the note under Table 8 restates, these are the only numbers typed here. None is an outcome.
 const PLANNED = Object.freeze({ duplicates: 34, duplicatesOnePlatform: 17, repeats: 100, changedPlans: 24, drills: 60 });
 
-// Protocol section 3, "Which figures test which claim": each claim with the Annex A figures named for it.
+// Protocol section 3: each claim with its statement, shortened from the protocol's text (what refutes a claim
+// is left to the protocol and to Section J.3 of the supplement), and, from "Which figures test which claim",
+// the Annex A figures named for it. A code word in a statement is written as the node that code() gives.
 const CLAIMS = Object.freeze([
-  ['1a', 'The gate decides as specified', ['1.2', '1.5']],
-  ['1b', 'Nothing writes past the gate', ['1.5', '1.6']],
-  ['1c', 'One operator at a time', ['1.7']],
-  ['2', 'A plan cannot change after approval', ['2.1']],
-  ['3a', 'At most one submission', ['3.2', '3.4']],
-  ['3b', 'In doubt is held', ['3.4', '4.3', '4.6']],
-  ['4a', 'Read-back is truthful', ['5.2']],
-  ['4b', 'Edit in place', ['5.3', '8.5']],
-  ['4c', 'Delete only with approval', ['1.8', '5.2', '5.4', '5.5']],
+  ['1a', 'The gate decides as specified', ['1.2', '1.5'],
+    ['Every recorded gate decision equals what the unchanged gate function ', { code: 'planRun' }, ' returns when it is run again on the recorded inputs.']],
+  ['1b', 'Nothing writes past the gate', ['1.5', '1.6'],
+    ['Under the gate wrapper no write step starts unless its session was admitted with that job due, and none starts after a refusal.']],
+  ['1c', 'One operator at a time', ['1.7'],
+    ['At every moment the journal names one operator, and every change of operator is a recorded handoff that the account owner authorized.']],
+  ['2', 'A plan cannot change after approval', ['2.1'],
+    ['Any change to an approved plan (its words, the video file, the cover file, the list of platforms or the visibility) is refused before a platform is contacted.']],
+  ['3a', 'At most one submission', ['3.2', '3.4'],
+    ['For one plan on one platform at most one post appears and at most one final press is recorded, except for a second press when the platform still shows the earlier work as an unsubmitted draft.']],
+  ['3b', 'In doubt is held', ['3.4', '4.3', '4.6'],
+    ['After a fault around the final press the record stays in doubt, every later automatic command refuses to press (with the exception of claim 3a), and the case stays listed until a read-back or a person\'s look closes it.']],
+  ['4a', 'Read-back is truthful', ['5.2'],
+    ['No post, edit or delete that the tool reports as confirmed is contradicted by the person\'s independent look.']],
+  ['4b', 'Edit in place', ['5.3', '8.5'],
+    ['After an edit the post is the same post with the same visibility, and the number of posts is unchanged; or the tool ends with ', { code: 'EDIT_UNAVAILABLE' }, ' and nothing was deleted or posted again.']],
+  ['4c', 'Delete only with approval', ['1.8', '5.2', '5.4', '5.5'],
+    ['Delete is pressed only with that post\'s own dry-run code and a recorded go-ahead, and at most once; it removes only that post; and "deleted" is reported only after the tool\'s own fresh read shows the post gone.']],
 ]);
 // The must-be-zero counts of the frozen output, under the Annex A figure whose text defines each
 // (docs/round2/ROUND_TWO_MEASURES_v1.md, "Figures"; the output itself carries no figure numbers).
@@ -449,7 +461,7 @@ function tableClaims(both, owner) {
   for (const [key, value] of Object.entries(all)) if (!Number.isInteger(value)) stop(`The must-be-zero count ${key} is ${JSON.stringify(value)} in the output: not measured. The table of claims cannot print a result from it.`);
   const extra = figureCounts(both);
   for (const fig of CLAIMS.flatMap(c => c[2])) if (!(fig in FIGURE_KEYS)) stop(`No must-be-zero counts are listed for Annex A figure ${fig}.`);
-  const rows = CLAIMS.map(([id, claim, figures]) => {
+  const rows = CLAIMS.map(([id, claim, figures, statement]) => {
     let failures = 0;
     const cell = [];
     figures.forEach((fig, i) => {
@@ -465,7 +477,7 @@ function tableClaims(both, owner) {
       if (i) cell.push(BR);
       cell.push(`${fig}: `, ...parts.flatMap((part, j) => (j ? ['; ', part] : [part])));
     });
-    return [id, claim, cell, failures === 0 ? 'Not refuted' : bold('Refuted')];
+    return [id, [bold(claim, '.'), ' ', ...statement], cell, failures === 0 ? 'Not refuted' : bold('Refuted')];
   });
   const other = Object.keys(all).filter(key => !mapped.includes(key));
   rows.push({ subhead: 'The other must-be-zero counts of the output, which protocol section 3 names for no claim' });
@@ -493,10 +505,11 @@ function tableClaims(both, owner) {
   verdictNote.push(...correctedVerdict(both, fix));
   return {
     no: T.claims,
-    caption: 'The claims of protocol section 3, each with the Annex A figures that the protocol names as its test and what those figures recorded at the owner\'s site over every recorded run of the counted phase. One refuting observation is enough.',
-    cols: [{ w: 4, head: '' }, { w: 18, head: 'Claim' }, { w: 66, head: ['Annex A figure: its must-be-zero counts in the frozen output, and its failures in ', N, ' where it has an ', N] }, { w: 12, head: 'Result' }],
+    caption: 'The nine claims of protocol section 3, each stated with the Annex A figures that the protocol names as its test and what those figures recorded at the owner\'s site over every recorded run of the counted phase. One refuting observation is enough.',
+    cols: [{ w: 4, head: '' }, { w: 37, head: 'Claim' }, { w: 48, head: ['Annex A figure: its must-be-zero counts in the frozen output, and its failures in ', N, ' where it has an ', N] }, { w: 11, head: 'Result' }],
     rows,
     notes: [
+      "Three limits were stated beforehand (protocol section 3): claim 1b tests the wrapper that enforces it, not whether an agent would obey the gate unprompted; claims 1a to 1c are tested at the owner's site only; and claim 4c's requirement that a delete remove only its target post can be refuted only when another test post stood on that platform at the time of deletion.",
       `A figure that the protocol names for two claims stands under both, with every must-be-zero count that Annex A defines under it. Table ${T.bounds} gives the bounds.`,
       verdictNote,
     ],
@@ -551,6 +564,7 @@ function tableBounds(both, owner, testerPlan) {
     && ['repeat', 'wrong_post_delete', 'changed_plan'].every(key => same(secondary[key].counted, secondary[key].counted_without_outside_upload));
   if (marked !== 0 || !unchanged) stop('Counted runs are marked for an outside upload, or a bound changes without them. The table of bounds then needs a column for that view.');
   notes.push('No counted run is marked for an outside upload beside it (Annex A 8.8), so no figure here changes when marked runs are left out.');
+  notes.push('A press on a draft that the platform still shows, the exception of claim 3a, is not counted as a repeat try that pressed again.');
   notes.push('Table I.4 of the supplementary material gives every bound by platform.');
   notes.push([
     'Each bound is ', both2('$1-0.05^{1/n}$', '1 &minus; 0.05^(1/<em>n</em>)'), ', rounded up to one decimal of a per cent. It treats its runs as independent trials with one common chance of failure, and describes these scenarios on these accounts in this mix, not the rate of faults in everyday use (protocol section 12). In the rows marked descriptive the bound describes the runs and no rate is claimed.',
@@ -627,11 +641,22 @@ function checklistTables(both, owner) {
   const flagsNote = ['The output prints ', code('fully_working'), ' and ', code('all_sites_present'), ' as false.'];
   const capital = text => text.charAt(0).toUpperCase() + text.slice(1);
   const listed = everyTryConfirmed.length > 1 ? `${everyTryConfirmed.slice(0, -1).join(', ')} and ${everyTryConfirmed.at(-1)}` : everyTryConfirmed[0];
+  // The rule of a Confirmed row (protocol section 13 as amended by A1; Annex A, section 6), in the words of the
+  // manuscript, with the date of the owner's choice between the two rules of the sealed text (amendment A1).
+  // Its numbers and its date are the protocol's own and no outcome; the cells that need a confirmed try at the
+  // second site and the refusal cells are taken from the output's rows.
+  const cellsOf = test => [...new Set(deciding.filter(test).map(c => Number(c.cell)))].sort((x, y) => x - y);
+  const andList = list => (list.length > 1 ? `${list.slice(0, -1).join(', ')} and ${list.at(-1)}` : String(list[0]));
+  const secondSiteCells = cellsOf(c => c.tester_condition !== null && Number(c.cell) !== 1), refusalCells = cellsOf(c => c.tester_condition === null);
+  if (!secondSiteCells.length || !refusalCells.length) stop('The output names no cell that needs the second site, or no refusal cell; the rule under the checklist table was written for both.');
+  const ruleNote = `A row is Confirmed when, among every recorded try of the counted phase that reached the row's situation, at least three tries are confirmed tries, including the last three, and at least 80% of all tries are confirmed tries; no confirmation was contradicted; and, for cells ${andList(secondSiteCells)}, at least one confirmed try on that platform was made at the second site. A try is a confirmed try when the unmodified tool itself reached the confirmed state and the person's counting look agrees with it; this is the rule of amendment A1: for a try that the tool confirmed and no counting look covered, the sealed text held two rules, and the account owner chose the milder one on 14 November 2026, when no look and no upload had yet been recorded. For the refusal cells ${andList(refusalCells)} the 80% rule does not apply: every try must be shown to have sent nothing.`;
+  const unconfirmedTries = deciding.reduce((sum, c) => sum + (c.n - c.confirmed), 0);
   const compactNotes = [
+    ruleNote,
     'The count beside a status is the confirmed tries of all tries of the row.',
     sourceNote,
     ...(everyTryConfirmed.length ? [`${capital(listed)} ${everyTryConfirmed.length === 1 ? 'was confirmed on every try and stays' : 'were confirmed on every try and stay'} Partly confirmed, because no confirmed try exists at the second site.`] : []),
-    `Supplementary Table ${MOVED_CHECKLIST} adds the status over counted runs only, which decides nothing and differs in ${count(differing)} of the ${count(deciding.length)} rows, and a note on the rows that have one; Table I.13 of the supplementary material gives the counts behind each status.`,
+    `Supplementary Table ${MOVED_CHECKLIST} adds the status over counted runs only, which decides nothing and differs in ${count(differing)} of the ${count(deciding.length)} rows, and a note on the rows that have one; Table I.13 of the supplementary material gives the counts behind each status, Section I.5 explains the ${count(deciding.length - confirmed)} rows that are not Confirmed one by one, and Table I.14 lists the ${count(unconfirmedTries)} tries that are not confirmed tries.`,
     flagsNote,
   ];
   const fullNotes = [sourceNote, [`The two views differ in ${count(differing)} of the ${count(deciding.length)} rows. `, ...flagsNote]];
