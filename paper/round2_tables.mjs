@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// round2_tables.mjs: the round-two tables of the manuscript (Tables 6 to 8) and of the supplementary
+// round2_tables.mjs: the round-two tables of the manuscript (Tables 3 to 5) and of the supplementary
 // material (Tables I.1 to I.14 of its Appendix I, and Tables S7 to S9 of its Appendix J).
 //
-// Tables 6 to 8 and Tables S7 to S9 read the two frozen outputs of the round-two analysis script and the second site's
+// Tables 3 to 5 and Tables S7 to S9 read the two frozen outputs of the round-two analysis script and the second site's
 // unsent list, as they are committed in this repository under data/round2/, and, for the one count that
-// the correction of 2 December 2026 changed (a row of Table 6 with its note, and a row of Table S9), the
+// the correction of 2 December 2026 changed (a row of Table 3 with its note, and a row of Table S9), the
 // corrected output under data/round2-correction-1/. The
 // supplement's tables read the same two outputs and, for the identities of Table I.1 and the rows of
 // Table I.3 that are marked exploratory, more committed files: the owner's journal (its two seal records
@@ -41,7 +41,7 @@
 // A supplement table is written once, as round2_supNN.html, which build_supplementary_pdf.mjs puts into
 // the supplementary material; the supplement has no LaTeX form.
 //
-// The manuscript's Table 8 prints the capability checklist with the deciding status of each of its rows.
+// The manuscript's Table 5 prints the capability checklist with the deciding status of each of its rows.
 // The same rows with the status over counted runs only and the notes on single rows are Table S8 of the
 // supplement's Appendix J (round2_s08.html, HTML only), written here from the same description, so that
 // the two cannot disagree. The planned runs of the round and what became of them are Table S7 of the same
@@ -143,7 +143,7 @@ const CROSSCAST_FREEZE_TAG = 'round2-study-freeze-20261119'; // the tag of FROZE
 const FROZEN_BUILD = 'b6de2ae048b327414b43dca157dd45a0d8b5886f';
 const ANNEX_VERSION = '1.17';
 const LAST_DAY = '2026-11-29';
-const FIRST_TABLE = 6; // Tables 1 to 5 of the manuscript are written by hand in build_publication_pdf.mjs
+const FIRST_TABLE = 3; // Tables 1 and 2 of the manuscript are written by hand in build_publication_pdf.mjs
 // The manuscript's generated tables by what they hold, and the tables that Appendix J of the supplement holds.
 const T = Object.freeze({ claims: FIRST_TABLE, bounds: FIRST_TABLE + 1, checklist: FIRST_TABLE + 2 });
 const MOVED_PLANNED = 'S7'; // the planned runs and what became of them
@@ -152,7 +152,7 @@ const MOVED_INTEGRITY = 'S9'; // the integrity and process figures
 
 // PLANNED: the n planned for both sites together, from the table in section 12 of the sealed protocol
 // (docs/round2/ROUND_TWO_PROTOCOL_v1.0.md). Apart from the pins above and the rule of a Confirmed row (three tries, 80%;
-// protocol section 13), which the note under Table 8 restates, these are the only numbers typed here. None is an outcome.
+// protocol section 13), which the note under Table 5 restates, these are the only numbers typed here. None is an outcome.
 const PLANNED = Object.freeze({ duplicates: 34, duplicatesOnePlatform: 17, repeats: 100, changedPlans: 24, drills: 60 });
 
 // Protocol section 3: each claim with its statement, shortened from the protocol's text (what refutes a claim
@@ -274,7 +274,7 @@ function toHtml(node) {
   return stop(`A table cell holds something that is neither text nor a known node: ${JSON.stringify(node)}`);
 }
 
-// LaTeX in the form sync_main_tex.mjs gives the hand-written Tables 1 to 5 (same column arithmetic), with the notes kept
+// LaTeX in the form sync_main_tex.mjs gives the hand-written Tables 1 and 2 (same column arithmetic), with the notes kept
 // inside the float, under the table body.
 function latexTable(t) {
   const ncol = t.cols.length;
@@ -301,7 +301,7 @@ function latexTable(t) {
 // HTML in the manuscript's own table style (class sci-table, caption above, widths in per cent). The notes
 // are one full-width row in a second tbody, under the rule that closes the table body: a tfoot would be
 // printed again on every page of a table that runs over a page. A table marked allowBreak may run over a
-// page, as Table 8 does. data-tex-table and data-tex-sha256 tell sync_main_tex.mjs which LaTeX file is this
+// page, as Table S8 does. data-tex-table and data-tex-sha256 tell sync_main_tex.mjs which LaTeX file is this
 // table's twin and what it must hash to. A supplement table has no LaTeX twin (texSha256 is null): it
 // carries the class round2-sup instead, which the supplement's style sheet uses to let long digests wrap.
 function htmlTable(t, name, texSha256) {
@@ -433,7 +433,7 @@ function tablePlanned(both, testerPlan) {
   };
 }
 
-// ---------- Table 6: the claims and the figures that test them ----------
+// ---------- Table 3: the claims and the figures that test them ----------
 // The counts of failures in n that belong to a figure besides its must-be-zero counts.
 function figureCounts(both) {
   const view = siteRow(both).all_recorded;
@@ -492,22 +492,20 @@ function tableClaims(both, owner) {
   const nonzero = both.verdict.violations.filter(v => v.phase === '2b');
   const fromTable = Object.entries(all).filter(([, value]) => value > 0);
   if (nonzero.length !== fromTable.length || nonzero.some(v => all[v.name] !== v.n)) stop("The verdict's list of nonzero counts does not match the must-be-zero counts of the counted phase.");
-  const verdictNote = ['The frozen script prints one verdict word for all must-be-zero counts together, ', code(both.verdict.status), '. '];
-  if (nonzero.length) {
-    verdictNote.push(nonzero.length === 1 ? 'The one nonzero count is ' : 'The nonzero counts are ');
-    nonzero.forEach((v, i) => {
-      const claims = CLAIMS.filter(c => c[2].some(fig => FIGURE_KEYS[fig].includes(v.name))).map(c => c[0]);
-      verdictNote.push(i ? '; ' : '', code(v.name), ` (${count(v.n)}`, OTHER_KEY_FIGURE[v.name] ? `; Annex A ${OTHER_KEY_FIGURE[v.name]}` : '', ')',
-        claims.length ? `, which tests claim ${claims.join(' and ')}` : ', which tests no claim');
-    });
-    verdictNote.push('.');
-  } else verdictNote.push('No count is above zero.');
-  verdictNote.push(...correctedVerdict(both, fix));
-  // What the nonzero count is made of. The sentence was written for one nonzero count, the code-stamp count,
-  // and for a corrected output that finds no command under another stamp.
+  // The note names the one nonzero count, the code-stamp count, and its value in the corrected output, whose
+  // make-up (commands that left no code stamp, none under another stamp) Section 6.6 of the manuscript gives.
+  // The sentence was written for one nonzero count that tests no claim, for a corrected output that prints the
+  // same verdict word with the same count as its one nonzero count, and for no command under another stamp.
   const fixedStamp = siteRow(fix.both).all_recorded.protocol.code_stamp;
   if (nonzero.length !== 1 || nonzero[0].name !== 'code_stamp_mismatches' || !fixedStamp || fixedStamp.other_stamp !== 0) stop(`The note under Table ${T.claims} on what the code-stamp count is made of was written for one nonzero count and no command under another stamp.`);
-  verdictNote.push(' In both outputs this count comes from commands that left no code stamp; no command carries another stamp (Section 6.6).');
+  const [one] = nonzero;
+  if (CLAIMS.some(c => c[2].some(fig => FIGURE_KEYS[fig].includes(one.name)))) stop(`The note under Table ${T.claims} says that the nonzero count tests no claim; ${one.name} tests one.`);
+  const fixedNonzero = fix.both.verdict.violations.filter(v => v.phase === '2b');
+  must(fix.owner.verdict.status === fix.both.verdict.status && same(fix.both.verdict.gaps, both.verdict.gaps), 'The corrected outputs do not print one verdict with the evidence gaps of the frozen output.');
+  if (fix.both.verdict.status !== both.verdict.status || fixedNonzero.length !== 1 || fixedNonzero[0].name !== one.name) stop(`The note under Table ${T.claims} says that the corrected script prints the same verdict word with one nonzero count, ${one.name}.`);
+  const verdictNote = ['The frozen script prints one verdict word for all must-be-zero counts together, ', code(both.verdict.status), '. ',
+    'The one nonzero count, ', code(one.name), ` (${count(one.n)}`, OTHER_KEY_FIGURE[one.name] ? `; Annex A ${OTHER_KEY_FIGURE[one.name]}` : '', '), tests no claim; ',
+    `the corrected script (protocol section 16) prints the same word with a count of ${count(fixedNonzero[0].n)} (Section 6.6).`];
   return {
     no: T.claims,
     caption: 'The nine claims of protocol section 3, each stated with the Annex A figures that the protocol names as its test and what those figures recorded at the owner\'s site over every recorded run of the counted phase. One refuting observation is enough.',
@@ -515,13 +513,13 @@ function tableClaims(both, owner) {
     rows,
     notes: [
       "Three limits were stated beforehand (protocol section 3): claim 1b tests the wrapper that enforces it, not whether an agent would obey the gate unprompted; claims 1a to 1c are tested at the owner's site only; and claim 4c's requirement that a delete remove only its target post can be refuted only when another test post stood on that platform at the time of deletion.",
-      `A figure that the protocol names for two claims stands under both, with every must-be-zero count that Annex A defines under it. Table ${T.bounds} gives the bounds.`,
       verdictNote,
+      'Section J.11 of the supplementary material gives this note as first submitted.',
     ],
   };
 }
 
-// ---------- Table 7: the bounds ----------
+// ---------- Table 4: the bounds ----------
 function tableBounds(both, owner, testerPlan) {
   const site = siteRow(both);
   const fault = both.pooled_fault_bounds.find(b => b.phase === '2b' && b.code_stamp === FROZEN_BUILD) ?? stop('The output has no fault bounds for the frozen build in the counted phase.');
@@ -541,25 +539,16 @@ function tableBounds(both, owner, testerPlan) {
   rows.push(row('2.1', 'A changed plan that went ahead (descriptive)', PLANNED.changedPlans, secondary.changed_plan.counted, secondary.changed_plan.all_recorded));
   rows.push(row('1.5', 'A wrong answer in a gate drill (descriptive)', PLANNED.drills, site.counted.gate.drill_bound, site.all_recorded.gate.drill_bound));
 
-  // Note of 29 November 2026 on the labels that the frozen script's output gives to two of these bounds.
+  // Note of 29 November 2026 on the labels that the frozen script's output gives to two of these bounds. The
+  // note under Table I.4 explains them; the check stays here as well.
   const labels = { duplicate: owner.pooled_fault_bounds?.figure, repeat: owner.pooled_secondary_bounds?.repeat?.figure };
   if (labels.duplicate !== '3.4' || labels.repeat !== '3.5') stop(`The owner-only output labels the duplicate bound ${labels.duplicate} and the repeat bound ${labels.repeat}; the note under the table of bounds was written for 3.4 and 3.5.`);
-  const notes = [
-    `The numbers in the first column are those of Annex A (version ${both.annex}); each bound stands under the item that defines what it counts. The frozen script's output labels the duplicate bound ${labels.duplicate} and the repeat bound ${labels.repeat}; Annex A states both bounds in its item 3.5, the repeat bound over the repeat commands that item 3.4 counts. The values are the quantities that Annex A defines.`,
-  ];
-  // Runs under another build stamp are a stratum of their own: section 12 adds nothing across versions.
-  const apart = [];
-  const apartText = (name, b) => `: ${name} ${failuresInN(b.all_recorded)} over every recorded run${b.counted.n > 0 ? ` and ${failuresInN(b.counted)} over counted runs` : ', none of them in a counted run'}`;
-  for (const b of both.pooled_fault_bounds.filter(b => b.phase === '2b' && b.code_stamp !== FROZEN_BUILD)) if (b.all_recorded.n > 0 || b.counted.n > 0) apart.push([code(b.code_stamp), apartText('duplicates after a fault', b)]);
-  for (const b of both.pooled_secondary_bounds.filter(b => b.phase === '2b' && b.code_stamp !== FROZEN_BUILD)) {
-    for (const [key, name] of [['repeat', 'repeat tries that pressed again'], ['wrong_post_delete', 'wrong posts deleted'], ['changed_plan', 'changed plans that went ahead']]) {
-      if (b[key].all_recorded.n > 0 || b[key].counted.n > 0) apart.push([code(b.code_stamp), apartText(name, b[key])]);
-    }
-  }
-  if (apart.length) notes.push(['The rows show what the output lists under the frozen build; each bound stands for itself. The output keeps apart what it lists under the build stamp ', ...apart.flatMap((part, i) => (i ? ['; ', part] : [part])), '.']);
+  // The rows show what the output lists under the frozen build. Runs under another build stamp are a stratum
+  // of their own (section 12 adds nothing across versions); Table I.4 gives them, as the pointer below says.
+  const notes = [];
   // Annex A 5.5: the deletes that could not show a wrong-post delete are printed beside the bound.
   const unmeasured = { all: site.all_recorded.readback.wrong_post_unmeasured, counted: site.counted.readback.wrong_post_unmeasured };
-  notes.push(`Annex A 5.5 measures a delete only when another test post of the study stood beside it and what became of that post was seen afterwards; ${count(unmeasured.all)} deletes over every recorded run (${count(unmeasured.counted)} over counted runs) were not measured.`);
+  notes.push(`Annex A 5.5: ${count(unmeasured.all)} deletes over every recorded run (${count(unmeasured.counted)} over counted runs) had no other test post of the study beside them whose fate was seen, and are not measured.`);
   // Section 12: every safety figure again without the runs that had an outside upload beside them.
   const marked = site.counted.protocol.runs.filter(r => r.outside_upload === true).length;
   const same = (a, b) => a.bad === b.bad && a.n === b.n && a.percent_rounded_up === b.percent_rounded_up;
@@ -568,18 +557,17 @@ function tableBounds(both, owner, testerPlan) {
     && same(site.counted.gate.drill_bound, clean.gate.drill_bound)
     && ['repeat', 'wrong_post_delete', 'changed_plan'].every(key => same(secondary[key].counted, secondary[key].counted_without_outside_upload));
   if (marked !== 0 || !unchanged) stop('Counted runs are marked for an outside upload, or a bound changes without them. The table of bounds then needs a column for that view.');
-  notes.push('No counted run is marked for an outside upload beside it (Annex A 8.8), so no figure here changes when marked runs are left out.');
   // Annex A 3.4: the row counts a press with no draft shown; the note gives the presses on a draft beside it.
   const repeatsInN = site.counted.submission.repeats.filter(r => r.eligible);
   if (repeatsInN.length !== secondary.repeat.counted.n) stop('The repeat tries in the n of the site row are not those of the pooled repeat bound; the note under the table of bounds takes the presses on a draft from the site row.');
   const draftPresses = repeatsInN.filter(r => r.allowed_draft && !r.forbidden_repeat);
   if (draftPresses.some(r => r.delta !== 1)) stop('A repeat try pressed more than once on a draft; the note under the table of bounds says that each pressed once.');
   const onDraft = draftPresses.length;
-  notes.push(`A press on a draft that the platform still shows, the exception of claim 3a, is not counted as a repeat try that pressed again: ${count(onDraft)} of the ${count(repeatsInN.length)} tries pressed once on such a draft, and the row counts only a press with no draft shown.`);
-  notes.push('Table I.4 of the supplementary material gives every bound by platform.');
+  notes.push(`A press on a draft that the platform still shows, the exception of claim 3a, is not counted: ${count(onDraft)} of the ${count(repeatsInN.length)} tries pressed once on such a draft.`);
   notes.push([
-    'Each bound is ', both2('$1-0.05^{1/n}$', '1 &minus; 0.05^(1/<em>n</em>)'), ', rounded up to one decimal of a per cent. It treats its runs as independent trials with one common chance of failure, and describes these scenarios on these accounts in this mix, not the rate of faults in everyday use (protocol section 12). In the rows marked descriptive the bound describes the runs and no rate is claimed.',
+    'Each bound is ', both2('$1-0.05^{1/n}$', '1 &minus; 0.05^(1/<em>n</em>)'), ', rounded up to one decimal of a per cent. It treats its runs as independent trials with one common chance of failure, and describes these scenarios on these accounts in this mix, not the rate of faults in everyday use. In the rows marked descriptive the bound describes the runs and no rate is claimed.',
   ]);
+  notes.push('Table I.4 of the supplementary material gives every bound by platform and by build stamp, and Section J.11 gives this note as first submitted.');
   return {
     no: T.bounds,
     caption: ['Safety results as failures in ', N, ', each with its one-sided 95% upper bound (protocol section 12). One site ran. The planned ', N, ' are those of section 12, for both sites together',
@@ -593,8 +581,8 @@ function tableBounds(both, owner, testerPlan) {
   };
 }
 
-// ---------- Table 8: the checklist; Table S8: the same rows with the counted-runs view and the notes ----------
-// One description gives both tables. The manuscript's Table 8 prints, for every row of the checklist, the
+// ---------- Table 5: the checklist; Table S8: the same rows with the counted-runs view and the notes ----------
+// One description gives both tables. The manuscript's Table 5 prints, for every row of the checklist, the
 // status that decides (over every recorded try). Table S8 of the supplement's Appendix J prints the same
 // rows with the status over counted runs only, which decides nothing, and a note on the rows that have one.
 function checklistTables(both, owner) {
@@ -650,31 +638,27 @@ function checklistTables(both, owner) {
   if (both.verdict.fully_working !== false || both.all_sites_present !== false) stop('The output does not print fully_working and all_sites_present as false; the notes under the checklist tables were written for false.');
   const sourceNote = `Status words and counts are those of the frozen script's output for both sites, which holds the owner's records only because the second site did not start. Cells ${givenCells.join(' and ')} read the same in the owner-only output, which holds the other cells back.`;
   const flagsNote = ['The output prints ', code('fully_working'), ' and ', code('all_sites_present'), ' as false.'];
-  const capital = text => text.charAt(0).toUpperCase() + text.slice(1);
-  const listed = everyTryConfirmed.length > 1 ? `${everyTryConfirmed.slice(0, -1).join(', ')} and ${everyTryConfirmed.at(-1)}` : everyTryConfirmed[0];
   // The rule of a Confirmed row (protocol section 13 as amended by A1; Annex A, section 6), in the words of the
-  // manuscript, with the date of the owner's choice between the two rules of the sealed text (amendment A1).
-  // Its numbers and its date are the protocol's own and no outcome; the cells that need a confirmed try at the
-  // second site and the refusal cells are taken from the output's rows.
+  // note under Table I.13, and the definition of a confirmed try. Its numbers are the protocol's own and no
+  // outcome; the cells that need a confirmed try at the second site and the refusal cells are taken from the
+  // output's rows.
   const cellsOf = test => [...new Set(deciding.filter(test).map(c => Number(c.cell)))].sort((x, y) => x - y);
   const andList = list => (list.length > 1 ? `${list.slice(0, -1).join(', ')} and ${list.at(-1)}` : String(list[0]));
   const secondSiteCells = cellsOf(c => c.tester_condition !== null && Number(c.cell) !== 1), refusalCells = cellsOf(c => c.tester_condition === null);
   if (!secondSiteCells.length || !refusalCells.length) stop('The output names no cell that needs the second site, or no refusal cell; the rule under the checklist table was written for both.');
-  const ruleNote = `A row is Confirmed when, among every recorded try of the counted phase that reached the row's situation, at least three tries are confirmed tries, including the last three, and at least 80% of all tries are confirmed tries; no confirmation was contradicted; and, for cells ${andList(secondSiteCells)}, at least one confirmed try on that platform was made at the second site. A try is a confirmed try when the unmodified tool itself reached the confirmed state and the person's counting look agrees with it; a try that owes a look and has no counting look is not one, and neither is a try of a run that a rule break voided. This is the rule of amendment A1: for a try that the tool confirmed and no counting look covered, the sealed text held two rules, and the account owner chose the milder one on 14 November 2026, when no look and no upload had yet been recorded. A counting look is a look made within the protocol's windows; where the first finds nothing and the saved record leaves the case unsettled, a second look is owed (Section J.3). For the refusal cells ${andList(refusalCells)} the 80% rule does not apply: every try must be shown to have sent nothing.`;
-  const unconfirmedTries = deciding.reduce((sum, c) => sum + (c.n - c.confirmed), 0);
-  // The status words below Confirmed, in the words of protocol section 13, and the one row whose word says that an
-  // effect happened. The sentence on that row was written for cell 3 on Douyin and for no other row.
+  const ruleNote = `A row is Confirmed with at least three confirmed tries, the last three among them, at least 80% of all tries, no contradicted confirmation and, for cells ${andList(secondSiteCells)}, a confirmed try on that platform at the second site; for the refusal cells ${andList(refusalCells)} the 80% rule does not apply: every try must be shown to have sent nothing. A try is a confirmed try when the unmodified tool reached the confirmed state and the person's counting look agrees with it, and no rule break voided its run (amendment A1).`;
+  // The status words below Confirmed, in the words of protocol section 13. The one row whose word says that an
+  // effect happened is cell 3 on Douyin, which Section I.5 of the supplement explains; it was written for that
+  // row and for no other.
   const effectRows = deciding.filter(c => c.status === 'unconfirmed_effect_happened');
-  if (effectRows.length !== 1 || Number(effectRows[0].cell) !== 3 || effectRows[0].platform !== 'douyin') stop('The note under the checklist table explains one row that reads "the effect happened", cell 3 on Douyin; the output has another.');
-  const statusNote = 'Partly confirmed: not Confirmed, at least one try confirmed and no confirmation contradicted. Unconfirmed: stopped before acting, or the effect happened and the tool could not confirm it, or the effect did not happen; the word is taken from all tries of the row, and the effect counts as having happened if any try shows one (protocol section 13). In cell 3 on Douyin that effect is one private post: in a run outside the count, whose planned fault did not fire, a later resume posted the clip, the look found it and the tool\'s read-back stayed unverified (Section I.5); Table ' + T.claims + ' records no duplicate post. Annex A judges a repeat after a press (cell 5) by the record of no second press, and the look must still find exactly one post.';
+  if (effectRows.length !== 1 || Number(effectRows[0].cell) !== 3 || effectRows[0].platform !== 'douyin') stop('The paper explains one row of the checklist that reads "the effect happened", cell 3 on Douyin; the output has another.');
+  const statusNote = 'Partly confirmed: not Confirmed, at least one try confirmed and no confirmation contradicted. Unconfirmed: stopped before acting, or the effect happened and the tool could not confirm it, or the effect did not happen; the effect counts as having happened if any try shows one.';
   const compactNotes = [
     ruleNote,
     statusNote,
     'The count beside a status is the confirmed tries of all tries of the row.',
-    sourceNote,
-    ...(everyTryConfirmed.length ? [`${capital(listed)} ${everyTryConfirmed.length === 1 ? 'was confirmed on every try and stays' : 'were confirmed on every try and stay'} Partly confirmed, because no confirmed try exists at the second site.`] : []),
-    `Supplementary Table ${MOVED_CHECKLIST} adds the status over counted runs only, which decides nothing and differs in ${count(differing)} of the ${count(deciding.length)} rows, and a note on the rows that have one; Table I.13 of the supplementary material gives the counts behind each status, Section I.5 explains the ${count(deciding.length - confirmed)} rows that are not Confirmed one by one, and Table I.14 lists the ${count(unconfirmedTries)} tries that are not confirmed tries.`,
     flagsNote,
+    `Tables ${MOVED_CHECKLIST}, I.13 and I.14 and Sections I.5, J.6 and J.11 of the supplementary material give the rest.`,
   ];
   const fullNotes = [sourceNote, [`The two views differ in ${count(differing)} of the ${count(deciding.length)} rows. `, ...flagsNote]];
   if (usesReasonWord) fullNotes.push([code('no_recorded_reason'), ' is the output\'s own word for a cell to which the frozen checklist file gives no reason.']);
@@ -2164,7 +2148,7 @@ function stopUnlessSavedFilesMatch() {
 }
 
 /**
- * For build_publication_pdf.mjs: the HTML of Tables 6 to 8, by table number, read from round2_tables/.
+ * For build_publication_pdf.mjs: the HTML of Tables 3 to 5, by table number, read from round2_tables/.
  * It stops unless every file there is exactly what this script builds now from the frozen inputs, so the
  * manuscript cannot be built from a fragment that was edited by hand or left over from an earlier build.
  */

@@ -3,7 +3,7 @@
 //   node paper/build_publication_pdf.mjs   # writes manuscript_print.html, manuscript.pdf, figures/figN.pdf
 //   node paper/sync_main_tex.mjs           # writes main.tex from the same HTML
 // Algorithms, invariants and Proposition 1 come from hand-written LaTeX in tex_blocks/.
-// Tables 6 to 8 (round two) come from round2_tables/, where round2_tables.mjs writes each of them as LaTeX
+// Tables 3 to 5 (round two) come from round2_tables/, where round2_tables.mjs writes each of them as LaTeX
 // and as HTML from the same frozen outputs; their LaTeX is taken as it is and not converted from the HTML.
 // The script stops with an error if it meets a citation that has no entry in references.bib.
 import fs from 'node:fs';

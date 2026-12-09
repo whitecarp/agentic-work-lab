@@ -40,7 +40,7 @@ function sha256File(filePath) {
 
 const requiredDeliverables = [
   { file: 'manuscript.pdf', role: 'Main manuscript (single-column A4 print of the HTML page), built by build_publication_pdf.mjs; the page count for the journal is that of the LaTeX build of main.tex' },
-  { file: 'supplementary_material.pdf', role: 'Online supplementary material (Appendices A–J; Appendix J holds Supplementary Tables S1–S11, Supplementary Figures S1–S3, Supplementary Algorithm S1 and the unabridged text of Sections 3 to 6, 7.2, 7.3 and 8 and of four end statements)' },
+  { file: 'supplementary_material.pdf', role: 'Online supplementary material (Appendices A–J; Appendix J holds Supplementary Tables S1–S14, Supplementary Figures S1–S3, Supplementary Algorithm S1, the unabridged text of Sections 3 to 6, 7.2, 7.3 and 8 and of four end statements, and the text of Sections 1 to 8 and the notes of the three round-two tables as first submitted)' },
   { file: 'graphical_abstract.pdf', role: 'Graphical Abstract PDF (1 Page Landscape Vector Diagram)' },
   { file: 'graphical_abstract.svg', role: 'Graphical Abstract Vector Source (1328x531 SVG)' },
   { file: 'highlights.pdf', role: 'Highlights (five bullets, each at most 85 characters)' },
@@ -58,7 +58,7 @@ const requiredDeliverables = [
   { file: 'references.bib', role: 'BibTeX references (38 entries, all cited; DOIs checked against Crossref)' },
   { file: 'figures/fig1.pdf', role: 'Figure 1 for main.tex (exported from the manuscript SVG)' },
   { file: 'figures/fig2.pdf', role: 'Figure 2 for main.tex' },
-  { file: 'paper_metrics_summary.json', role: 'Round-one figures (Tables 2 to 5, Supplementary Tables S4 and S5, heartbeat; keys keep the former table numbers, see the script\'s header), recomputed by reproduce_paper_tables.mjs' }
+  { file: 'paper_metrics_summary.json', role: 'Round-one figures (Table 2, Supplementary Tables S4, S5 and S12 to S14, heartbeat; keys keep the table numbers of an earlier version), recomputed by reproduce_paper_tables.mjs' }
 ];
 
 const auditEntries = [];
@@ -81,8 +81,8 @@ for (const item of requiredDeliverables) {
 // 7 December 2026), checked on the files as built.
 //
 // Length. The guide allows a research paper 15,000 words; the references and the appendices of the submission
-// count, and each table and each figure counts as 200 words. Two counts are made, and the receipt says of each what
-// it takes in.
+// count, and each table and each figure counts as 200 words. Three counts are made, and the receipt says of each
+// what it takes in.
 //
 // The first is the count that this script holds to 14,300, so that a counter which reads a word differently still
 // stays under the journal's limit:
@@ -108,9 +108,23 @@ for (const item of requiredDeliverables) {
 // the journal's own 15,000. The other is reported, with a warning if it is higher: the LaTeX build prints a little
 // more again ("and" for "&" in a citation, the numbers of the algorithms' lines, a typographic apostrophe that a
 // counter may read as a break), which only a count of the built PDF shows.
+//
+// The third, strict count exists because the editor's count of 9 December 2026 took in the words of the tables and
+// figures as well and added 200 for each, which the first two counts do not do. It takes every word of
+// manuscript_print.html that a reader of the printed manuscript sees, inside and outside its tables and figures: the
+// title and the author block, the abstract with the keywords, the headings, the text, every table with its caption,
+// cells and notes, the figures with their captions and the text inside them, the two algorithms, the boxes and the
+// end statements, with the reference list counted as the LaTeX build prints it or as the page prints it, whichever
+// is longer. Nothing is subtracted. To that it adds 200 for each table and each figure of the page, and it holds the
+// sum to 14,000. Beside it the receipt gives, with no limit of their own, the same count with the reference list of
+// the page, the count with each algorithm charged 200 words as well, and the number of whitespace-separated tokens
+// in the body of the page (tags read as spaces). The IST cover letter states the strict count and its full count of
+// words, and it must state the numbers computed here and keep to 300 to 400 words.
 const IST_WORD_LIMIT = 15000;
 const IST_WORDS_PER_TABLE_OR_FIGURE = 200;
 const WORD_GATE = 14300;
+const STRICT_WORD_GATE = 14000;
+const COVER_LETTER_WORDS = { min: 300, max: 400 };
 const WORD = /(?:[\p{L}\p{N}]+\.)+[\p{L}\p{N}]+\.?|[\p{L}\p{N}]+(?:[-'.]?[\p{L}\p{N}]+)*/gu;
 const countWords = text => (text.match(WORD) || []).length;
 
@@ -332,6 +346,38 @@ if (printedTotalLatexList > IST_WORD_LIMIT) {
   console.warn(`Warning: with the reference list of the LaTeX build the manuscript as printed has ${printedTotalLatexList} words; the journal allows ${IST_WORD_LIMIT}.`);
 }
 
+// The strict count: every printed word, the tables and the figures included, with the longer of the two reference
+// lists, plus 200 for each table and figure. Held to STRICT_WORD_GATE with and without --check.
+const strictReferenceListWords = Math.max(references.words, printed.parts.referenceListWords);
+const wordsOutsideTablesAndFiguresWithoutTheList = printed.wordsOutsideTablesAndFigures - printed.parts.referenceListWords;
+const rawFullManuscriptWords = wordsOutsideTablesAndFiguresWithoutTheList + printed.wordsInsideTablesAndFigures + strictReferenceListWords;
+const strictWordCount = rawFullManuscriptWords + IST_WORDS_PER_TABLE_OR_FIGURE * (printed.tables + printed.figures);
+const rawWithThePrintedList = wordsOutsideTablesAndFiguresWithoutTheList + printed.wordsInsideTablesAndFigures + printed.parts.referenceListWords;
+const strictWithThePrintedList = rawWithThePrintedList + IST_WORDS_PER_TABLE_OR_FIGURE * (printed.tables + printed.figures);
+const strictWithAlgorithms = strictWordCount + IST_WORDS_PER_TABLE_OR_FIGURE * printed.algorithms;
+const printedHtml = readText('manuscript_print.html');
+const printedBody = printedHtml.slice(printedHtml.search(/<body[\s>]/), printedHtml.lastIndexOf('</body>'));
+const whitespaceTokensOfThePrintedBody = printedBody.replace(/<[^>]*>/g, ' ').split(/\s+/).filter(Boolean).length;
+const strictSum = `${wordsOutsideTablesAndFiguresWithoutTheList} (every printed word outside the tables and figures, without the reference list) + ${printed.wordsInsideTablesAndFigures} (inside the tables and figures) + ${strictReferenceListWords} (reference list, the longer of ${references.words} in the LaTeX build and ${printed.parts.referenceListWords} on the page) = ${rawFullManuscriptWords}; + ${IST_WORDS_PER_TABLE_OR_FIGURE} x (${printed.tables} tables + ${printed.figures} figures) = ${strictWordCount}`;
+if (strictWordCount > STRICT_WORD_GATE) {
+  throw new Error(`The strict word count is over the limit of ${STRICT_WORD_GATE} that this script sets (the journal allows ${IST_WORD_LIMIT}): ${strictSum}`);
+}
+
+// The IST cover letter states the full count and the total by the journal's rule; both must be the strict count's,
+// and the whole file must keep to COVER_LETTER_WORDS.
+const coverLetter = readText('cover_letter_IST.md');
+const statedIn = pattern => [...coverLetter.matchAll(pattern)].map(m => Number(m[1].replace(/,/g, '')));
+const statedTotal = statedIn(/revised manuscript has ([\d,]+) words/g);
+const statedFull = statedIn(/That is ([\d,]+) words in full/g);
+if (statedTotal.length !== 1 || statedFull.length !== 1 || statedTotal[0] !== strictWordCount || statedFull[0] !== rawFullManuscriptWords) {
+  throw new Error(`cover_letter_IST.md must state the strict count once each: ${rawFullManuscriptWords} words in full and ${strictWordCount} by the journal's rule; it states ${statedFull.join(', ') || 'no full count'} and ${statedTotal.join(', ') || 'no total'}. Type the two numbers into build_extra_sci_deliverables.mjs (istLetterWords) and run it again.`);
+}
+const coverLetterWords = countWords(coverLetter);
+const coverLetterTokens = coverLetter.split(/\s+/).filter(Boolean).length;
+for (const [how, n] of [['words', coverLetterWords], ['whitespace-separated tokens', coverLetterTokens]]) {
+  if (n < COVER_LETTER_WORDS.min || n > COVER_LETTER_WORDS.max) throw new Error(`cover_letter_IST.md has ${n} ${how}; it must have ${COVER_LETTER_WORDS.min} to ${COVER_LETTER_WORDS.max}`);
+}
+
 // Abstract. The guide asks for a structured abstract with exactly these five headings, in this order; the limit
 // applied to its length is 300 words. The headings are read in the three files that carry the abstract, and the
 // three must hold the same words in the same order.
@@ -488,8 +534,26 @@ const receipt = {
         totalWithTheReferenceListOfTheLatexBuild: printedTotalLatexList,
         journalLimit: IST_WORD_LIMIT,
         wordsInsideTablesAndFigures: printed.wordsInsideTablesAndFigures
+      },
+      strict: {
+        source: 'manuscript_print.html, the page that manuscript.pdf is printed from',
+        counted: 'every printed word, inside and outside the tables and the figures: the title and the author block, the abstract with its headings and the keywords, the section headings, the text, every table with its caption, cells and notes, the figures with their captions and the text inside them, the two algorithms, the boxes and the end statements, with the reference list as the LaTeX build prints it or as the page prints it, whichever is longer; nothing is subtracted, and each table and each figure adds 200 words. The editor\'s count of 9 December 2026 took in the words of the tables and figures and added 200 for each',
+        wordsOutsideTablesAndFiguresWithoutTheReferenceList: wordsOutsideTablesAndFiguresWithoutTheList,
+        wordsInsideTablesAndFigures: printed.wordsInsideTablesAndFigures,
+        referenceListWords: strictReferenceListWords,
+        rawFullManuscriptWords,
+        tables: printed.tables,
+        figures: printed.figures,
+        wordsPerTableOrFigure: IST_WORDS_PER_TABLE_OR_FIGURE,
+        strictWordCount,
+        limitSetHere: STRICT_WORD_GATE,
+        journalLimit: IST_WORD_LIMIT,
+        withTheReferenceListOfThePage: { referenceListWords: printed.parts.referenceListWords, rawFullManuscriptWords: rawWithThePrintedList, total: strictWithThePrintedList },
+        withEachAlgorithmAt200Words: { algorithms: printed.algorithms, total: strictWithAlgorithms },
+        whitespaceTokensOfThePrintedBody
       }
     },
+    istCoverLetter: { file: 'cover_letter_IST.md', words: coverLetterWords, whitespaceTokens: coverLetterTokens, limits: COVER_LETTER_WORDS, statesFullCount: statedFull[0], statesTotal: statedTotal[0] },
     abstract: { headings: ABSTRACT_HEADINGS, words: abstractWords, limit: ABSTRACT_WORD_LIMIT, sameWordsIn: abstractSources.map(source => source.file) },
     highlights: { count: highlights.length, longest: longestHighlight, limit: HIGHLIGHT_LIMIT, sameTextIn: highlightSources.map(source => source.file) }
   },
@@ -508,6 +572,9 @@ const receiptPath = path.join(paperDir, 'SUBMISSION_AUDIT_RECEIPT.json');
 const summary = [
   `Word count for the journal: ${istSum}, limit set here ${WORD_GATE}, journal's limit ${IST_WORD_LIMIT}.`,
   `As printed (manuscript_print.html): ${printedSum}; journal's limit ${IST_WORD_LIMIT}.`,
+  `Strict count (manuscript_print.html, tables and figures included): ${strictSum}, limit set here ${STRICT_WORD_GATE}, journal's limit ${IST_WORD_LIMIT}.`,
+  `Strict count with the reference list of the page: ${rawWithThePrintedList} + ${IST_WORDS_PER_TABLE_OR_FIGURE} x (${printed.tables} + ${printed.figures}) = ${strictWithThePrintedList}; with each of the ${printed.algorithms} algorithms at ${IST_WORDS_PER_TABLE_OR_FIGURE} words too: ${strictWithAlgorithms}; whitespace-separated tokens in the body of the page: ${whitespaceTokensOfThePrintedBody}.`,
+  `IST cover letter: ${coverLetterWords} words (${coverLetterTokens} whitespace-separated tokens), limits ${COVER_LETTER_WORDS.min} to ${COVER_LETTER_WORDS.max}; it states ${rawFullManuscriptWords} words in full and ${strictWordCount} by the journal's rule, as computed here.`,
   `Abstract: ${abstractWords} words, headings ${ABSTRACT_HEADINGS.join(' / ')}, the same words in ${abstractSources.map(source => source.file).join(', ')}.`,
   `Highlights: ${highlights.length}, the longest ${longestHighlight} of ${HIGHLIGHT_LIMIT} characters, the same text in ${highlightSources.map(source => source.file).join(', ')}.`
 ];

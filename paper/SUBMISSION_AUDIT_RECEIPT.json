@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T23:34:58.017Z",
+  "generatedAt": "2026-12-09T16:33:51.619Z",
   "author": "HuaiCheng Sheng",
   "affiliation": "Agentic Work Lab, Hangzhou Chengxin Holding Group Co., Ltd., Hangzhou, Zhejiang, China",
   "orcid": "0009-0003-2900-6377",
@@ -12,14 +12,14 @@
       "formula": "(running text + text of the algorithms + reference list) + 200 x (tables + figures)",
       "counted": "main.tex from \\begin{document} to the bibliography as texcount counts \"Words in text\" (the abstract, the keywords, the text, the end statements, the text of the two algorithms), the titles of the two invariants and the proposition, and the reference list worded as the apalike style prints it",
       "notCounted": "the title and the author block, the section headings, the captions (those of the algorithms too), labels, the citations in the text and the mathematics; a table or a figure counts 200 words whatever it holds. The count \"asPrinted\" takes all of these in",
-      "runningTextAndAlgorithmWords": 10947,
+      "runningTextAndAlgorithmWords": 7840,
       "referenceListWords": 1049,
       "references": 38,
-      "tables": 8,
+      "tables": 5,
       "figures": 2,
       "algorithms": 2,
       "wordsPerTableOrFigure": 200,
-      "total": 13996,
+      "total": 10289,
       "limitSetHere": 14300,
       "journalLimit": 15000,
       "asPrinted": {
@@ -28,19 +28,54 @@
         "titleAndAuthorBlockWords": 46,
         "abstractAndKeywordWords": 284,
         "headingWords": 225,
-        "textWords": 10773,
+        "textWords": 7644,
         "algorithmWords": 366,
         "referenceListWords": 893,
-        "wordsOutsideTablesAndFigures": 12587,
-        "tables": 8,
+        "wordsOutsideTablesAndFigures": 9458,
+        "tables": 5,
         "figures": 2,
         "wordsPerTableOrFigure": 200,
-        "total": 14587,
+        "total": 10858,
         "referenceListWordsOfTheLatexBuild": 1049,
-        "totalWithTheReferenceListOfTheLatexBuild": 14743,
+        "totalWithTheReferenceListOfTheLatexBuild": 11014,
         "journalLimit": 15000,
-        "wordsInsideTablesAndFigures": 3596
+        "wordsInsideTablesAndFigures": 2388
+      },
+      "strict": {
+        "source": "manuscript_print.html, the page that manuscript.pdf is printed from",
+        "counted": "every printed word, inside and outside the tables and the figures: the title and the author block, the abstract with its headings and the keywords, the section headings, the text, every table with its caption, cells and notes, the figures with their captions and the text inside them, the two algorithms, the boxes and the end statements, with the reference list as the LaTeX build prints it or as the page prints it, whichever is longer; nothing is subtracted, and each table and each figure adds 200 words. The editor's count of 9 December 2026 took in the words of the tables and figures and added 200 for each",
+        "wordsOutsideTablesAndFiguresWithoutTheReferenceList": 8565,
+        "wordsInsideTablesAndFigures": 2388,
+        "referenceListWords": 1049,
+        "rawFullManuscriptWords": 12002,
+        "tables": 5,
+        "figures": 2,
+        "wordsPerTableOrFigure": 200,
+        "strictWordCount": 13402,
+        "limitSetHere": 14000,
+        "journalLimit": 15000,
+        "withTheReferenceListOfThePage": {
+          "referenceListWords": 893,
+          "rawFullManuscriptWords": 11846,
+          "total": 13246
+        },
+        "withEachAlgorithmAt200Words": {
+          "algorithms": 2,
+          "total": 13802
+        },
+        "whitespaceTokensOfThePrintedBody": 12054
       }
+    },
+    "istCoverLetter": {
+      "file": "cover_letter_IST.md",
+      "words": 351,
+      "whitespaceTokens": 348,
+      "limits": {
+        "min": 300,
+        "max": 400
+      },
+      "statesFullCount": 12002,
+      "statesTotal": 13402
     },
     "abstract": {
       "headings": [
@@ -73,14 +108,14 @@
     {
       "file": "manuscript.pdf",
       "role": "Main manuscript (single-column A4 print of the HTML page), built by build_publication_pdf.mjs; the page count for the journal is that of the LaTeX build of main.tex",
-      "bytes": 976368,
-      "sha256": "c95540ded3f7e6f77a63ea8ae14ed43595c8859bacb4cbab8f14dae7fddc2e1a"
+      "bytes": 828954,
+      "sha256": "6e35e658e862b33a6d7b9e4cdd38d16ea73e9ee22e0595b4882a3a25460cf880"
     },
     {
       "file": "supplementary_material.pdf",
-      "role": "Online supplementary material (Appendices A–J; Appendix J holds Supplementary Tables S1–S11, Supplementary Figures S1–S3, Supplementary Algorithm S1 and the unabridged text of Sections 3 to 6, 7.2, 7.3 and 8 and of four end statements)",
-      "bytes": 13962334,
-      "sha256": "94d3e356c58a0970272981185159438d7f3b0f44b090680944b06777dc937cbe"
+      "role": "Online supplementary material (Appendices A–J; Appendix J holds Supplementary Tables S1–S14, Supplementary Figures S1–S3, Supplementary Algorithm S1, the unabridged text of Sections 3 to 6, 7.2, 7.3 and 8 and of four end statements, and the text of Sections 1 to 8 and the notes of the three round-two tables as first submitted)",
+      "bytes": 14369312,
+      "sha256": "7955430426906dc34b3451e92e886d0f4bd1918d14af4442b7b74999bb8356ff"
     },
     {
       "file": "graphical_abstract.pdf",
@@ -115,26 +150,26 @@
     {
       "file": "declarations_and_credit.pdf",
       "role": "CRediT Author Statement, Competing Interest, Funding & Code Metadata Table (C1–C9)",
-      "bytes": 155350,
-      "sha256": "40b9b9fb8065a8af23d3dfeb7cd2eddc71c537b2dd85200c3b212b21e2fda3a6"
+      "bytes": 156317,
+      "sha256": "f98b6d84d9b0549208ffba5b68b519526cd450a9a74dcb11934d7a33409dc8a6"
     },
     {
       "file": "declarations_and_credit.md",
       "role": "Declarations & CRediT Source",
-      "bytes": 7325,
-      "sha256": "43ff93ef4cf4ac056cd050a744abd882a4bda51d6e8eaddade2439fa4586b722"
+      "bytes": 7391,
+      "sha256": "e69588ffe6618ba26c7d947361cbf22a016f418efb22371a18053dfc5445682b"
     },
     {
       "file": "cover_letter_IST.pdf",
       "role": "Cover letter for Information and Software Technology",
-      "bytes": 96378,
-      "sha256": "6e18e1e9ca7321612da834df7a8f362af8cbdeba64211ef0b0a679effe3e6159"
+      "bytes": 72014,
+      "sha256": "c89d7fe974955f4486753aae53e3a9e58c259f2d9b315c8281408ca5fc7c3689"
     },
     {
       "file": "cover_letter_IST.md",
       "role": "Cover letter for Information and Software Technology, Markdown source",
-      "bytes": 6664,
-      "sha256": "542c72a386d5e7140f49463bfdda3762f1adc122d9bdc56258df8562f14370a8"
+      "bytes": 2273,
+      "sha256": "f64c69f1546c2117fe649391d1636ca2a48fd062410848058f1b8943029c6d18"
     },
     {
       "file": "cover_letter.pdf",
@@ -163,8 +198,8 @@
     {
       "file": "main.tex",
       "role": "LaTeX source generated from the same HTML as manuscript.pdf (sync_main_tex.mjs)",
-      "bytes": 109980,
-      "sha256": "70cd96a46e34e29532b2c20992584129e85837724f37caefaf53db880f0aaa26"
+      "bytes": 81077,
+      "sha256": "feb140258fab9a6162c7f977015b47ee99bd261c6540491f82aac364273d531d"
     },
     {
       "file": "references.bib",
@@ -176,17 +211,17 @@
       "file": "figures/fig1.pdf",
       "role": "Figure 1 for main.tex (exported from the manuscript SVG)",
       "bytes": 70877,
-      "sha256": "afc3d91b29d2a3a34d538e7e390b04ae369a05536e38e038f6fa8c67807c1555"
+      "sha256": "f6d5e84b7f6f915cd5bf40a2f4a265246de7ee9570611a0cd1c3a12979c3b168"
     },
     {
       "file": "figures/fig2.pdf",
       "role": "Figure 2 for main.tex",
       "bytes": 63407,
-      "sha256": "41da90b01f8daaa5c30f12ca22ea33673389229d010f3912ed60b98dfda3e496"
+      "sha256": "dc41c4993b7963cd27fd618e50f0825fd4e813ad5de2f00f0fbddfa66aa01267"
     },
     {
       "file": "paper_metrics_summary.json",
-      "role": "Round-one figures (Tables 2 to 5, Supplementary Tables S4 and S5, heartbeat; keys keep the former table numbers, see the script's header), recomputed by reproduce_paper_tables.mjs",
+      "role": "Round-one figures (Table 2, Supplementary Tables S4, S5 and S12 to S14, heartbeat; keys keep the table numbers of an earlier version), recomputed by reproduce_paper_tables.mjs",
       "bytes": 14575,
       "sha256": "b97dbe5a0f71fd92667ce51a206e6b2bfbd3619f57147d95fa7c4e9109ac0bf1"
     }
