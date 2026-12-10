@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T07:55:44.110Z",
+  "generatedAt": "2026-12-10T08:25:59.672Z",
   "author": "HuaiCheng Sheng",
   "affiliation": "Agentic Work Lab, Hangzhou Chengxin Holding Group Co., Ltd., Hangzhou, Zhejiang, China",
   "orcid": "0009-0003-2900-6377",
@@ -68,8 +68,8 @@
     },
     "istCoverLetter": {
       "file": "cover_letter_IST.md",
-      "words": 361,
-      "whitespaceTokens": 358,
+      "words": 379,
+      "whitespaceTokens": 376,
       "limits": {
         "min": 300,
         "max": 400
@@ -108,14 +108,14 @@
     {
       "file": "manuscript.pdf",
       "role": "Main manuscript (single-column A4 print of the HTML page), built by build_publication_pdf.mjs; the page count for the journal is that of the LaTeX build of main.tex",
-      "bytes": 829164,
-      "sha256": "fa250cf17e16718965f8db87c614a84e0068e01822ce5f67c4c03c982a993a1d"
+      "bytes": 829072,
+      "sha256": "3c1874c7288f32827cfc79dffb37bc32582c305ce28ea5be50025828b1e79b4f"
     },
     {
       "file": "supplementary_material.pdf",
       "role": "Online supplementary material (Appendices A–J; Appendix J holds Supplementary Tables S1–S14, Supplementary Figures S1–S3, Supplementary Algorithm S1, the unabridged text of Sections 3 to 6, 7.2, 7.3 and 8 and of four end statements, and the text of Sections 1 to 8 and the notes of the three round-two tables as first submitted)",
-      "bytes": 14372320,
-      "sha256": "c76cb15cde019f7385bb13052edcc5ae09f44719d0b9fa0b37af49a1b6ba03c2"
+      "bytes": 14374733,
+      "sha256": "4b5299951aef97f4d8d5b26fa4e4f4ce7dc22cf9db67057dcbb80d5990e8f1fa"
     },
     {
       "file": "graphical_abstract.pdf",
@@ -162,14 +162,14 @@
     {
       "file": "cover_letter_IST.pdf",
       "role": "Cover letter for Information and Software Technology",
-      "bytes": 72639,
-      "sha256": "e0524756b12a1e37fd3a1996635ce5863a3b93537e6b1f95b5176ad851340142"
+      "bytes": 72864,
+      "sha256": "f0529e0c4be508cf24be8e4ce1891d6e398008e0f9ba65a6dcfc4fb9721edcbb"
     },
     {
       "file": "cover_letter_IST.md",
       "role": "Cover letter for Information and Software Technology, Markdown source",
-      "bytes": 2345,
-      "sha256": "08b94c669c4180b016a0ea0d85e9c90401376a8c349acecfc4495460180a3737"
+      "bytes": 2455,
+      "sha256": "3bb1065469309e44edb685cd50433dbf0b5da00c354a83872bdeb45dbbe16d3a"
     },
     {
       "file": "cover_letter.pdf",
@@ -198,8 +198,8 @@
     {
       "file": "main.tex",
       "role": "LaTeX source generated from the same HTML as manuscript.pdf (sync_main_tex.mjs)",
-      "bytes": 81190,
-      "sha256": "df6ca59893cd87459230230f69421ae39f7973d6c57bc3dc5bd0e208390eb1bc"
+      "bytes": 81191,
+      "sha256": "d1b0a641b2f5a5751fbb90692dc50f5c2d79e2817e9b647b6db302d4ba02c082"
     },
     {
       "file": "references.bib",
