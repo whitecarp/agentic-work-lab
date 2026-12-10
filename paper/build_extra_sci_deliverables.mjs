@@ -107,7 +107,7 @@ for (const h of highlights) if ([...h].length > 85) throw new Error(`Highlight o
 // while the letter states other numbers. This script does not read the receipt, whose entries include the letter.
 const istLetterDate = 'December 2026';
 const istLetterCounts = { tables: 5, figures: 2, algorithms: 2, references: 38 };
-const istLetterWords = { full: 12002, total: 13402 };
+const istLetterWords = { full: 12010, total: 13410 };
 // The JSS letter describes a longer version of the manuscript. It is kept word for word,
 // with its date and the counts of that version, and is no longer compared with the manuscript.
 const jssLetterDate = 'December 2026';
@@ -439,8 +439,8 @@ const istLetter = {
   paragraphs: [
     `Thank you for returning manuscript INFSOF-D-26-03070 with the note on its length (9 December 2026). I have shortened it to the journal's limit for a research paper and resubmit it under the same manuscript number.`,
     `Under the journal's rule, with the references included and 200 words counted for each table and figure, the revised manuscript has ${istLetterWords.total.toLocaleString('en-US')} words. That is ${istLetterWords.full.toLocaleString('en-US')} words in full (the text, the abstract, every table with its notes, the captions, the two algorithms, the end statements and the reference list) plus 200 for each of its five tables and two figures. It stays below 15,000 also if each of the two algorithms is counted as a further 200 words.`,
-    `Only the length changed. Three secondary tables of the first round (the 69-record journal, the code and test volume, and the phase timing of one publication) moved to the online supplementary material as Tables S12 to S14, and Sections 6.1 to 6.3 keep their main figures. The notes under the three tables of the second round were shortened, and commentary that repeated a table, a figure or an algorithm was removed. Appendix J of the supplementary material holds the moved tables and the text as first submitted.`,
-    `No number, bound or claim was changed: the nine pre-registered claims remain not refuted, the bounds and the capability checklist (four of nineteen rows confirmed) stand as they did, and the verdict of the frozen analysis script and the limits of the study are disclosed as before.`,
+    `Only the length changed. Three secondary tables of the first round (the 69-record journal, the code and test volume, and the phase timing of one publication) moved to the online supplementary material as Tables S12 to S14, and Sections 6.1 to 6.3 keep their main figures. The notes under the three tables of the second round were shortened and the running text was condensed; some detail and qualifiers now stand only in the supplementary material, whose Appendix J holds the moved tables and the text as first submitted.`,
+    `No number, bound or claim was changed: the nine pre-registered claims remain not refuted, the bounds and the capability checklist (four of nineteen rows confirmed) stand as they did, the verdict of the frozen analysis script is disclosed as before, and every limit of the study remains disclosed, in the article or in the supplementary material.`,
     `The manuscript (${istLetterCounts.tables} tables, ${istLetterCounts.figures} figures, ${istLetterCounts.algorithms} algorithms, ${istLetterCounts.references} references) keeps its structured abstract and its highlights. It is original, has not been published previously, and is not under consideration elsewhere.`
   ]
 };

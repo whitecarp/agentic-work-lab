@@ -514,7 +514,7 @@ function tableClaims(both, owner) {
     notes: [
       "Three limits were stated beforehand (protocol section 3): claim 1b tests the wrapper that enforces it, not whether an agent would obey the gate unprompted; claims 1a to 1c are tested at the owner's site only; and claim 4c's requirement that a delete remove only its target post can be refuted only when another test post stood on that platform at the time of deletion.",
       verdictNote,
-      'Section J.11 of the supplementary material gives this note as first submitted.',
+      'Section J.11 gives this note as first submitted.',
     ],
   };
 }
@@ -567,7 +567,7 @@ function tableBounds(both, owner, testerPlan) {
   notes.push([
     'Each bound is ', both2('$1-0.05^{1/n}$', '1 &minus; 0.05^(1/<em>n</em>)'), ', rounded up to one decimal of a per cent. It treats its runs as independent trials with one common chance of failure, and describes these scenarios on these accounts in this mix, not the rate of faults in everyday use. In the rows marked descriptive the bound describes the runs and no rate is claimed.',
   ]);
-  notes.push('Table I.4 of the supplementary material gives every bound by platform and by build stamp, and Section J.11 gives this note as first submitted.');
+  notes.push('Rows show the frozen build; Table I.4 gives every bound by platform and build stamp, and Section J.11 gives this note as first submitted.');
   return {
     no: T.bounds,
     caption: ['Safety results as failures in ', N, ', each with its one-sided 95% upper bound (protocol section 12). One site ran. The planned ', N, ' are those of section 12, for both sites together',
@@ -646,7 +646,7 @@ function checklistTables(both, owner) {
   const andList = list => (list.length > 1 ? `${list.slice(0, -1).join(', ')} and ${list.at(-1)}` : String(list[0]));
   const secondSiteCells = cellsOf(c => c.tester_condition !== null && Number(c.cell) !== 1), refusalCells = cellsOf(c => c.tester_condition === null);
   if (!secondSiteCells.length || !refusalCells.length) stop('The output names no cell that needs the second site, or no refusal cell; the rule under the checklist table was written for both.');
-  const ruleNote = `A row is Confirmed with at least three confirmed tries, the last three among them, at least 80% of all tries, no contradicted confirmation and, for cells ${andList(secondSiteCells)}, a confirmed try on that platform at the second site; for the refusal cells ${andList(refusalCells)} the 80% rule does not apply: every try must be shown to have sent nothing. A try is a confirmed try when the unmodified tool reached the confirmed state and the person's counting look agrees with it, and no rule break voided its run (amendment A1).`;
+  const ruleNote = `A row is Confirmed with at least three confirmed tries, the last three among them, at least 80% of all tries, no contradicted confirmation and, for cells ${andList(secondSiteCells)}, a confirmed try on that platform at the second site; for the refusal cells ${andList(refusalCells)} the 80% rule does not apply: every try must be shown to have sent nothing. A try is a confirmed try when the unmodified tool reached the confirmed state and the person's counting look agrees with it, and no rule break voided its run (amendment A1: the milder of two sealed rules, chosen before any look).`;
   // The status words below Confirmed, in the words of protocol section 13. The one row whose word says that an
   // effect happened is cell 3 on Douyin, which Section I.5 of the supplement explains; it was written for that
   // row and for no other.
@@ -656,9 +656,9 @@ function checklistTables(both, owner) {
   const compactNotes = [
     ruleNote,
     statusNote,
-    'The count beside a status is the confirmed tries of all tries of the row.',
+    'Counts: confirmed of all tries.',
     flagsNote,
-    `Tables ${MOVED_CHECKLIST}, I.13 and I.14 and Sections I.5, J.6 and J.11 of the supplementary material give the rest.`,
+    `Tables ${MOVED_CHECKLIST}, I.13 and I.14 and Sections I.5, J.6 and J.11 give the rest.`,
   ];
   const fullNotes = [sourceNote, [`The two views differ in ${count(differing)} of the ${count(deciding.length)} rows. `, ...flagsNote]];
   if (usesReasonWord) fullNotes.push([code('no_recorded_reason'), ' is the output\'s own word for a cell to which the frozen checklist file gives no reason.']);
