@@ -107,7 +107,7 @@ for (const h of highlights) if ([...h].length > 85) throw new Error(`Highlight o
 // while the letter states other numbers. This script does not read the receipt, whose entries include the letter.
 const istLetterDate = 'December 2026';
 const istLetterCounts = { tables: 5, figures: 2, algorithms: 2, references: 38 };
-const istLetterWords = { full: 12010, total: 13410 };
+const istLetterWords = { full: 12011, total: 13411 };
 // The JSS letter describes a longer version of the manuscript. It is kept word for word,
 // with its date and the counts of that version, and is no longer compared with the manuscript.
 const jssLetterDate = 'December 2026';

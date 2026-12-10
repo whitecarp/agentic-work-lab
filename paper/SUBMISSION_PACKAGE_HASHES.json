@@ -3,14 +3,14 @@
   "packages": [
     {
       "file": "SCI_Submission_Overleaf_Package.zip",
-      "bytes": 152212,
-      "sha256": "df5def01572697b04ecb1b0bb28361a94931f2c116df4fa14b474c01c8831246",
+      "bytes": 152226,
+      "sha256": "76eb642084e3f780735e58dff55af956b07e2f44f00972571f068ec42c83d0ae",
       "members": [
         {
           "name": "main.tex",
-          "bytes": 81170,
-          "crc32": "5ff4134a",
-          "sha256": "2979d91a7311d4d9c500d72f60d2531149ec0bf2743d9d5aa479a6a995a80d94"
+          "bytes": 81190,
+          "crc32": "e34f39eb",
+          "sha256": "df6ca59893cd87459230230f69421ae39f7973d6c57bc3dc5bd0e208390eb1bc"
         },
         {
           "name": "references.bib",
@@ -21,27 +21,27 @@
         {
           "name": "figures/fig1.pdf",
           "bytes": 70877,
-          "crc32": "35906d74",
-          "sha256": "f6d5e84b7f6f915cd5bf40a2f4a265246de7ee9570611a0cd1c3a12979c3b168"
+          "crc32": "a6e0b01c",
+          "sha256": "afc3d91b29d2a3a34d538e7e390b04ae369a05536e38e038f6fa8c67807c1555"
         },
         {
           "name": "figures/fig2.pdf",
           "bytes": 63407,
-          "crc32": "4f250711",
-          "sha256": "dc41c4993b7963cd27fd618e50f0825fd4e813ad5de2f00f0fbddfa66aa01267"
+          "crc32": "7bbf400c",
+          "sha256": "41da90b01f8daaa5c30f12ca22ea33673389229d010f3912ed60b98dfda3e496"
         }
       ]
     },
     {
       "file": "SCI_Submission_Complete_Package.zip",
-      "bytes": 6111531,
-      "sha256": "d0bd888849668361af38b3e0fa8d5010be072efd1fe9950fee3958113da655cf",
+      "bytes": 6112472,
+      "sha256": "8700d498050e1e89cf1b55161da5a4b7d0172d4f910e1ea5dd80a90e8e82d990",
       "members": [
         {
           "name": "main.tex",
-          "bytes": 81170,
-          "crc32": "5ff4134a",
-          "sha256": "2979d91a7311d4d9c500d72f60d2531149ec0bf2743d9d5aa479a6a995a80d94"
+          "bytes": 81190,
+          "crc32": "e34f39eb",
+          "sha256": "df6ca59893cd87459230230f69421ae39f7973d6c57bc3dc5bd0e208390eb1bc"
         },
         {
           "name": "references.bib",
@@ -52,26 +52,26 @@
         {
           "name": "figures/fig1.pdf",
           "bytes": 70877,
-          "crc32": "35906d74",
-          "sha256": "f6d5e84b7f6f915cd5bf40a2f4a265246de7ee9570611a0cd1c3a12979c3b168"
+          "crc32": "a6e0b01c",
+          "sha256": "afc3d91b29d2a3a34d538e7e390b04ae369a05536e38e038f6fa8c67807c1555"
         },
         {
           "name": "figures/fig2.pdf",
           "bytes": 63407,
-          "crc32": "4f250711",
-          "sha256": "dc41c4993b7963cd27fd618e50f0825fd4e813ad5de2f00f0fbddfa66aa01267"
+          "crc32": "7bbf400c",
+          "sha256": "41da90b01f8daaa5c30f12ca22ea33673389229d010f3912ed60b98dfda3e496"
         },
         {
           "name": "manuscript.pdf",
-          "bytes": 829038,
-          "crc32": "b7ab0830",
-          "sha256": "6a13a954cb7db4d6ecb76cbb1df40e96262e59934eafb2d05f9a6c20fbe7f692"
+          "bytes": 829164,
+          "crc32": "0184c201",
+          "sha256": "fa250cf17e16718965f8db87c614a84e0068e01822ce5f67c4c03c982a993a1d"
         },
         {
           "name": "supplementary_material.pdf",
-          "bytes": 14369771,
-          "crc32": "c6526a1a",
-          "sha256": "c87247af5ad94fa446a1cfab690a421ae33cd29d4a65f86e86ae39d67393be9d"
+          "bytes": 14372320,
+          "crc32": "1d68d3dc",
+          "sha256": "c76cb15cde019f7385bb13052edcc5ae09f44719d0b9fa0b37af49a1b6ba03c2"
         },
         {
           "name": "graphical_abstract.pdf",
@@ -117,15 +117,15 @@
         },
         {
           "name": "cover_letter_IST.pdf",
-          "bytes": 72636,
-          "crc32": "bd46a00c",
-          "sha256": "a511cce901a701e0dc14c981f8ad516218f1dcf0c89f0a6fc8ce350ccf41c5d2"
+          "bytes": 72639,
+          "crc32": "2f766b34",
+          "sha256": "e0524756b12a1e37fd3a1996635ce5863a3b93537e6b1f95b5176ad851340142"
         },
         {
           "name": "cover_letter_IST.md",
           "bytes": 2345,
-          "crc32": "08e56cb4",
-          "sha256": "e18fe13317cb8d2699d4e8c3e4b482934ad3b555679ca4fec07ef578d73569ce"
+          "crc32": "e3bbe992",
+          "sha256": "08b94c669c4180b016a0ea0d85e9c90401376a8c349acecfc4495460180a3737"
         }
       ]
     }

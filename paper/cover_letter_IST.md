@@ -7,7 +7,7 @@ Dear Kornelia Streb, dear Editors-in-Chief,
 
 Thank you for returning manuscript INFSOF-D-26-03070 with the note on its length (9 December 2026). I have shortened it to the journal's limit for a research paper and resubmit it under the same manuscript number.
 
-Under the journal's rule, with the references included and 200 words counted for each table and figure, the revised manuscript has 13,410 words. That is 12,010 words in full (the text, the abstract, every table with its notes, the captions, the two algorithms, the end statements and the reference list) plus 200 for each of its five tables and two figures. It stays below 15,000 also if each of the two algorithms is counted as a further 200 words.
+Under the journal's rule, with the references included and 200 words counted for each table and figure, the revised manuscript has 13,411 words. That is 12,011 words in full (the text, the abstract, every table with its notes, the captions, the two algorithms, the end statements and the reference list) plus 200 for each of its five tables and two figures. It stays below 15,000 also if each of the two algorithms is counted as a further 200 words.
 
 Only the length changed. Three secondary tables of the first round (the 69-record journal, the code and test volume, and the phase timing of one publication) moved to the online supplementary material as Tables S12 to S14, and Sections 6.1 to 6.3 keep their main figures. The notes under the three tables of the second round were shortened and the running text was condensed; some detail and qualifiers now stand only in the supplementary material, whose Appendix J holds the moved tables and the text as first submitted.
 

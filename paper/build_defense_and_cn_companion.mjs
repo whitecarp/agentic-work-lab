@@ -36,8 +36,12 @@ if (fs.existsSync(htmlPath)) {
   const rawHtml = fs.readFileSync(htmlPath, 'utf8');
   const bodyMatch = rawHtml.match(/<body>([\s\S]*?)<\/body>/i);
   if (bodyMatch) {
+    let figIdx = 0;
     let md = bodyMatch[1]
-      .replace(/<svg[\s\S]*?<\/svg>/gi, '\n*[Vector Figure — see `manuscript.pdf` / `figures/figN.pdf`]*\n')
+      .replace(/<svg[\s\S]*?<\/svg>/gi, () => {
+        figIdx += 1;
+        return `\n*[Vector Figure — see \`manuscript.pdf\` / \`figures/fig${figIdx}.pdf\`]*\n`;
+      })
       .replace(/<h1[^>]*>([\s\S]*?)<\/h1>/gi, '# $1\n\n')
       .replace(/<h2[^>]*>([\s\S]*?)<\/h2>/gi, '\n## $1\n\n')
       .replace(/<h3[^>]*>([\s\S]*?)<\/h3>/gi, '\n### $1\n\n')
