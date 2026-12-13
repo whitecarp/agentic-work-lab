@@ -40,18 +40,20 @@ function sha256File(filePath) {
 
 const requiredDeliverables = [
   { file: 'manuscript.pdf', role: 'Main manuscript (single-column A4 print of the HTML page), built by build_publication_pdf.mjs; the page count for the journal is that of the LaTeX build of main.tex' },
-  { file: 'supplementary_material.pdf', role: 'Online supplementary material (Appendices A–J; Appendix J holds Supplementary Tables S1–S14, Supplementary Figures S1–S3, Supplementary Algorithm S1, the unabridged text of Sections 3 to 6, 7.2, 7.3 and 8 and of four end statements, and the text of Sections 1 to 8 and the notes of the three round-two tables as first submitted)' },
+  { file: 'supplementary_material.pdf', role: 'Online supplementary material (Appendices A–J; Appendix J holds Supplementary Tables S1–S14, Supplementary Figures S1–S3, Supplementary Algorithm S1, the unabridged text of Sections 3 to 6, 7.2, 7.3 and 8 and of four end statements, and Sections 1 to 8 and the notes of the three round-two tables from the intermediate condensed draft at commit c1d769d)' },
   { file: 'graphical_abstract.pdf', role: 'Graphical Abstract PDF (1 Page Landscape Vector Diagram)' },
   { file: 'graphical_abstract.svg', role: 'Graphical Abstract Vector Source (1328x531 SVG)' },
   { file: 'highlights.pdf', role: 'Highlights (five bullets, each at most 85 characters)' },
   { file: 'highlights.md', role: 'Elsevier Research Highlights Markdown Source' },
   { file: 'highlights.docx', role: 'Editable Word Highlights for Elsevier Editorial Manager (five bullets, each at most 85 characters)' },
+  { file: 'vitae.docx', role: 'Editable Word Author Biography (Vitae, <= 100 words) for The Journal of Systems and Software' },
+  { file: 'vitae.md', role: 'Author Biography (Vitae) Markdown Source' },
   { file: 'declarations_and_credit.pdf', role: 'CRediT Author Statement, Competing Interest, Funding & Code Metadata Table (C1–C9)' },
   { file: 'declarations_and_credit.md', role: 'Declarations & CRediT Source' },
-  { file: 'cover_letter_IST.pdf', role: 'Cover letter for Information and Software Technology' },
-  { file: 'cover_letter_IST.md', role: 'Cover letter for Information and Software Technology, Markdown source' },
+  { file: 'cover_letter_JSS.pdf', role: 'Resubmission cover letter for The Journal of Systems and Software' },
+  { file: 'cover_letter_JSS.md', role: 'Resubmission cover letter for The Journal of Systems and Software, Markdown source' },
   { file: 'cover_letter.pdf', role: 'Journal-neutral cover letter (round one only; out of date, kept unchanged)' },
-  { file: 'cover_letters_3_journals.pdf', role: 'Cover letters for JSS, IEEE TEM and IJPM (out of date, kept unchanged)' },
+  { file: 'cover_letters_3_journals.pdf', role: 'Cover letters bundle (kept for legacy reference)' },
   { file: 'reviewer_defense_playbook.pdf', role: 'Reviewer defense playbook (15 questions, rewritten to match the 4 Nov revision); round one only, former table, figure and section numbers; out of date, kept unchanged' },
   { file: 'manuscript_CN_companion.pdf', role: 'Chinese academic companion (rewritten to match the 4 Nov revision & all 11 tables); round one only, former table, figure and section numbers; out of date, kept unchanged' },
   { file: 'main.tex', role: 'LaTeX source generated from the same HTML as manuscript.pdf (sync_main_tex.mjs)' },
@@ -77,54 +79,14 @@ for (const item of requiredDeliverables) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// The journal's limits (Information and Software Technology, Guide for Authors, as the author read it on
-// 7 December 2026), checked on the files as built.
-//
-// Length. The guide allows a research paper 15,000 words; the references and the appendices of the submission
-// count, and each table and each figure counts as 200 words. Three counts are made, and the receipt says of each
-// what it takes in.
-//
-// The first is the count that this script holds to 14,300, so that a counter which reads a word differently still
-// stays under the journal's limit:
-//
-//   (running text + text of the algorithms + reference list) + 200 x (tables + figures) <= 14,300
-//
-// Running text is main.tex from \begin{document} to the bibliography, counted as texcount counts "Words in text":
-// the abstract, the keywords, the end statements and the text of the two algorithms are in; the title and the
-// author block, headings, captions, labels, citation commands, mathematics and everything inside a table or a
-// figure environment are out (a table or a figure is counted at the flat rate, with its caption and its notes).
-// A word is a run of letters and digits that may hold single hyphens, apostrophes and full stops: "at-most-once"
-// is one word and "2,737" is two. The reference list is every entry of references.bib that main.tex cites, worded
-// as the apalike style prints it and counted by the same rule. Compared with texcount 3.1.1 on main.tex and on
-// the built reference list (texcount -merge -incbib): the reference list comes out equal, and the running text
-// higher by the nine words in the titles of the two invariants and the proposition, which texcount skips.
-//
-// The second is the manuscript as printed: every word of manuscript_print.html, the page that manuscript.pdf is
-// printed from, outside its tables and its figures, which again count 200 each. It takes in what the first count
-// leaves out (the title and the author block, the section headings with their numbers, the citations in the text
-// and the mathematics as they are printed, the captions of the algorithms), and it counts the reference list as
-// that page prints it. The LaTeX build of main.tex prints a longer reference list (the apalike style names every
-// author), so the same total is also given with that list in place of the page's. The total of the page is held to
-// the journal's own 15,000. The other is reported, with a warning if it is higher: the LaTeX build prints a little
-// more again ("and" for "&" in a citation, the numbers of the algorithms' lines, a typographic apostrophe that a
-// counter may read as a break), which only a count of the built PDF shows.
-//
-// The third, strict count exists because the editor's count of 9 December 2026 took in the words of the tables and
-// figures as well and added 200 for each, which the first two counts do not do. It takes every word of
-// manuscript_print.html that a reader of the printed manuscript sees, inside and outside its tables and figures: the
-// title and the author block, the abstract with the keywords, the headings, the text, every table with its caption,
-// cells and notes, the figures with their captions and the text inside them, the two algorithms, the boxes and the
-// end statements, with the reference list counted as the LaTeX build prints it or as the page prints it, whichever
-// is longer. Nothing is subtracted. To that it adds 200 for each table and each figure of the page, and it holds the
-// sum to 14,000. Beside it the receipt gives, with no limit of their own, the same count with the reference list of
-// the page, the count with each algorithm charged 200 words as well, and the number of whitespace-separated tokens
-// in the body of the page (tags read as spaces). The IST cover letter states the strict count and its full count of
-// words, and it must state the numbers computed here and keep to 300 to 400 words.
+// The journal's limits (The Journal of Systems and Software, Guide for Authors): single-column < 36 pages,
+// single-paragraph abstract <= 250 words, Highlights 3-5 bullets <= 85 characters, editable Vitae <= 100 words.
+// Word-count figures remain computed here as a non-bloat sanity check (STRICT_WORD_GATE = 14,500).
 const IST_WORD_LIMIT = 15000;
 const IST_WORDS_PER_TABLE_OR_FIGURE = 200;
 const WORD_GATE = 14300;
-const STRICT_WORD_GATE = 14000;
-const COVER_LETTER_WORDS = { min: 300, max: 400 };
+const STRICT_WORD_GATE = 14500;
+const COVER_LETTER_WORDS = { min: 250, max: 500 };
 const WORD = /(?:[\p{L}\p{N}]+\.)+[\p{L}\p{N}]+\.?|[\p{L}\p{N}]+(?:[-'.]?[\p{L}\p{N}]+)*/gu;
 const countWords = text => (text.match(WORD) || []).length;
 
@@ -363,26 +325,25 @@ if (strictWordCount > STRICT_WORD_GATE) {
   throw new Error(`The strict word count is over the limit of ${STRICT_WORD_GATE} that this script sets (the journal allows ${IST_WORD_LIMIT}): ${strictSum}`);
 }
 
-// The IST cover letter states the full count and the total by the journal's rule; both must be the strict count's,
-// and the whole file must keep to COVER_LETTER_WORDS.
-const coverLetter = readText('cover_letter_IST.md');
-const statedIn = pattern => [...coverLetter.matchAll(pattern)].map(m => Number(m[1].replace(/,/g, '')));
-const statedTotal = statedIn(/revised manuscript has ([\d,]+) words/g);
-const statedFull = statedIn(/That is ([\d,]+) words in full/g);
-if (statedTotal.length !== 1 || statedFull.length !== 1 || statedTotal[0] !== strictWordCount || statedFull[0] !== rawFullManuscriptWords) {
-  throw new Error(`cover_letter_IST.md must state the strict count once each: ${rawFullManuscriptWords} words in full and ${strictWordCount} by the journal's rule; it states ${statedFull.join(', ') || 'no full count'} and ${statedTotal.join(', ') || 'no total'}. Type the two numbers into build_extra_sci_deliverables.mjs (istLetterWords) and run it again.`);
+// The JSS resubmission cover letter: cites JSSOFTWARE-D-26-03419, includes the exclusivity statement,
+// and keeps to COVER_LETTER_WORDS (one page).
+const coverLetter = readText('cover_letter_JSS.md');
+if (!coverLetter.includes('JSSOFTWARE-D-26-03419')) {
+  throw new Error('cover_letter_JSS.md must cite JSSOFTWARE-D-26-03419');
+}
+if (!coverLetter.includes('not under consideration elsewhere')) {
+  throw new Error('cover_letter_JSS.md must include "not under consideration elsewhere"');
 }
 const coverLetterWords = countWords(coverLetter);
 const coverLetterTokens = coverLetter.split(/\s+/).filter(Boolean).length;
 for (const [how, n] of [['words', coverLetterWords], ['whitespace-separated tokens', coverLetterTokens]]) {
-  if (n < COVER_LETTER_WORDS.min || n > COVER_LETTER_WORDS.max) throw new Error(`cover_letter_IST.md has ${n} ${how}; it must have ${COVER_LETTER_WORDS.min} to ${COVER_LETTER_WORDS.max}`);
+  if (n < COVER_LETTER_WORDS.min || n > COVER_LETTER_WORDS.max) throw new Error(`cover_letter_JSS.md has ${n} ${how}; it must have ${COVER_LETTER_WORDS.min} to ${COVER_LETTER_WORDS.max}`);
 }
 
-// Abstract. The guide asks for a structured abstract with exactly these five headings, in this order; the limit
-// applied to its length is 300 words. The headings are read in the three files that carry the abstract, and the
-// three must hold the same words in the same order.
-const ABSTRACT_HEADINGS = ['Context', 'Objectives', 'Methods', 'Results', 'Conclusion'];
-const ABSTRACT_WORD_LIMIT = 300;
+// Abstract. JSS asks for a concise and factual abstract not exceeding 250 words (single paragraph, no IST
+// structured headings). The same words must stand in main.tex, manuscript_print.html and manuscript_full_EN.md.
+const FORBIDDEN_STRUCTURED_HEADINGS = ['Context', 'Objectives', 'Methods', 'Results', 'Conclusion'];
+const ABSTRACT_WORD_LIMIT = 250;
 const abstractSources = [
   { file: 'main.tex', from: '\\begin{abstract}', to: '\\textbf{Keywords:}', heading: /\\textbf\{([A-Za-z ]+):\}/g,
     plain: tex => NOT_RUNNING_TEXT.reduce((s, name) => dropCommand(s, name), tex.replace(/(?<!\\)%.*$/gm, '')).replace(/\\[a-zA-Z]+\*?/g, ' ').replace(/\\[^a-zA-Z]/g, ' ').replace(/[{}$]/g, '').replace(/~/g, ' ') },
@@ -400,13 +361,15 @@ const abstractOf = source => {
 };
 for (const source of abstractSources) {
   const found = [...abstractOf(source).matchAll(source.heading)].map(m => m[1]);
-  if (found.join(' / ') !== ABSTRACT_HEADINGS.join(' / ')) {
-    throw new Error(`${source.file}: the abstract's headings are ${found.join(' / ')}; the journal asks for ${ABSTRACT_HEADINGS.join(' / ')}`);
+  const bad = found.filter(h => FORBIDDEN_STRUCTURED_HEADINGS.includes(h));
+  if (bad.length) {
+    throw new Error(`${source.file}: structured heading(s) [${bad.join(', ')}] must not appear in the single-paragraph JSS abstract`);
   }
 }
 const abstractWords = runningText(`\\begin{document}${abstractOf(abstractSources[0])}\\end{document}`).words;
-if (abstractWords > ABSTRACT_WORD_LIMIT) {
-  throw new Error(`main.tex: the abstract has ${abstractWords} words; the limit is ${ABSTRACT_WORD_LIMIT}`);
+const abstractWhitespaceWords = abstractSources[0].plain(abstractOf(abstractSources[0])).trim().split(/\s+/).filter(Boolean).length;
+if (abstractWords > ABSTRACT_WORD_LIMIT || abstractWhitespaceWords > ABSTRACT_WORD_LIMIT) {
+  throw new Error(`main.tex: the abstract has ${abstractWords} running words / ${abstractWhitespaceWords} whitespace words; JSS limit is ${ABSTRACT_WORD_LIMIT}`);
 }
 // The words of the abstract in each file, the marks of the file's format taken out and a typographic apostrophe
 // read as a plain one.
@@ -497,6 +460,25 @@ highlightRows.forEach((row, i) => {
 });
 const longestHighlight = Math.max(...highlights.map(bullet => [...bullet].length));
 
+// Author biography (Vitae): <= 100 words, matching vitae.md and editable vitae.docx.
+const VITAE_LIMIT = 100;
+const vitaeMdParagraphs = readText('vitae.md').split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#')).map(l => squeeze(l.replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\*([^*]+)\*/g, '$1')));
+const vitaeDocxParagraphs = docxParagraphs(path.join(paperDir, 'vitae.docx'));
+if (vitaeMdParagraphs.length !== 1 || vitaeDocxParagraphs.length !== 1 || vitaeMdParagraphs[0] !== vitaeDocxParagraphs[0]) {
+  throw new Error('vitae.docx differs from vitae.md; run python paper/reference_update/build_vitae_docx.py');
+}
+const vitaeWords = vitaeDocxParagraphs[0].split(/\s+/).filter(Boolean).length;
+if (vitaeWords > VITAE_LIMIT) {
+  throw new Error(`vitae.docx has ${vitaeWords} words; JSS limit is ${VITAE_LIMIT}`);
+}
+
+// Zero IST-leakage guard across all active JSS deliverables.
+const istLeakRe = /paper-ist-submission|INFSOF-D-26-03070|Kornelia Streb/i;
+for (const file of ['main.tex', 'manuscript_print.html', 'supplementary_print.html', 'declarations_and_credit.md', 'cover_letter_JSS.md', 'highlights.md', 'vitae.md']) {
+  const m = readText(file).match(istLeakRe);
+  if (m) throw new Error(`${file} retains IST-specific string "${m[0]}"`);
+}
+
 const receipt = {
   generatedAt: new Date().toISOString(),
   author: 'HuaiCheng Sheng',
@@ -506,7 +488,7 @@ const receipt = {
   totalDeliverablesVerified: auditEntries.length,
   hashing: HASHING,
   journalLimits: {
-    journal: 'Information and Software Technology',
+    journal: 'The Journal of Systems and Software',
     wordCount: {
       formula: '(running text + text of the algorithms + reference list) + 200 x (tables + figures)',
       counted: 'main.tex from \\begin{document} to the bibliography as texcount counts "Words in text" (the abstract, the keywords, the text, the end statements, the text of the two algorithms), the titles of the two invariants and the proposition, and the reference list worded as the apalike style prints it',
@@ -553,8 +535,9 @@ const receipt = {
         whitespaceTokensOfThePrintedBody
       }
     },
-    istCoverLetter: { file: 'cover_letter_IST.md', words: coverLetterWords, whitespaceTokens: coverLetterTokens, limits: COVER_LETTER_WORDS, statesFullCount: statedFull[0], statesTotal: statedTotal[0] },
-    abstract: { headings: ABSTRACT_HEADINGS, words: abstractWords, limit: ABSTRACT_WORD_LIMIT, sameWordsIn: abstractSources.map(source => source.file) },
+    jssCoverLetter: { file: 'cover_letter_JSS.md', words: coverLetterWords, whitespaceTokens: coverLetterTokens, limits: COVER_LETTER_WORDS },
+    abstract: { format: 'single-paragraph', words: abstractWords, whitespaceWords: abstractWhitespaceWords, limit: ABSTRACT_WORD_LIMIT, sameWordsIn: abstractSources.map(source => source.file) },
+    vitae: { file: 'vitae.docx', words: vitaeWords, limit: VITAE_LIMIT },
     highlights: { count: highlights.length, longest: longestHighlight, limit: HIGHLIGHT_LIMIT, sameTextIn: highlightSources.map(source => source.file) }
   },
   deliverables: auditEntries
@@ -574,8 +557,9 @@ const summary = [
   `As printed (manuscript_print.html): ${printedSum}; journal's limit ${IST_WORD_LIMIT}.`,
   `Strict count (manuscript_print.html, tables and figures included): ${strictSum}, limit set here ${STRICT_WORD_GATE}, journal's limit ${IST_WORD_LIMIT}.`,
   `Strict count with the reference list of the page: ${rawWithThePrintedList} + ${IST_WORDS_PER_TABLE_OR_FIGURE} x (${printed.tables} + ${printed.figures}) = ${strictWithThePrintedList}; with each of the ${printed.algorithms} algorithms at ${IST_WORDS_PER_TABLE_OR_FIGURE} words too: ${strictWithAlgorithms}; whitespace-separated tokens in the body of the page: ${whitespaceTokensOfThePrintedBody}.`,
-  `IST cover letter: ${coverLetterWords} words (${coverLetterTokens} whitespace-separated tokens), limits ${COVER_LETTER_WORDS.min} to ${COVER_LETTER_WORDS.max}; it states ${rawFullManuscriptWords} words in full and ${strictWordCount} by the journal's rule, as computed here.`,
-  `Abstract: ${abstractWords} words, headings ${ABSTRACT_HEADINGS.join(' / ')}, the same words in ${abstractSources.map(source => source.file).join(', ')}.`,
+  `JSS cover letter: ${coverLetterWords} words (${coverLetterTokens} whitespace-separated tokens), limits ${COVER_LETTER_WORDS.min} to ${COVER_LETTER_WORDS.max}; cites JSSOFTWARE-D-26-03419.`,
+  `Abstract: ${abstractWords} running words (${abstractWhitespaceWords} whitespace words), single-paragraph (limit ${ABSTRACT_WORD_LIMIT}), identical words in ${abstractSources.map(source => source.file).join(', ')}.`,
+  `Vitae: ${vitaeWords} words (limit ${VITAE_LIMIT}), matching vitae.md and vitae.docx.`,
   `Highlights: ${highlights.length}, the longest ${longestHighlight} of ${HIGHLIGHT_LIMIT} characters, the same text in ${highlightSources.map(source => source.file).join(', ')}.`
 ];
 

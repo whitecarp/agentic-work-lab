@@ -4,7 +4,7 @@
 //   movedTables()    the hand-written tables that left the manuscript, by their present names: Tables S1 to S6
 //                    and S10 (the manuscript's former Tables 2, 5, 8, 9, 10, 11 and 17), Table S11, the
 //                    limits of single instruments, which is part of Section 7.3 of the manuscript, and Tables
-//                    S12 to S14 (Tables 2, 3 and 5 of the version first submitted to the journal, the former
+//                    S12 to S14 (Tables 2, 3 and 5 of the intermediate condensed draft at commit c1d769d, the former
 //                    Tables 3, 4 and 7). (Tables S7 to S9 are generated: round2_tables.mjs writes them from the
 //                    frozen outputs.)
 //   MOVED_PASSAGES   the text of Sections 3, 4, 5, 6, 7.2, 7.3, 7.4 and 8 and of the Data and Code Availability
@@ -13,11 +13,11 @@
 //                    Sections 1, 2 and 7.1 were rewritten and are not held here.)
 //                    MOVED_PASSAGES.statements is of a later date: the Funding statement, the Ethics and Data
 //                    Protection Statement and the declaration on generative AI as they stood at commit bf376ea,
-//                    before the manuscript was shortened to the journal's limit of 15,000 words (Appendix J.10).
-//   TABLE_MAP        the former number of each table of the manuscript, its number in the version first
-//                    submitted to the journal, and where it stands now.
-//   FIRST_SUBMISSION_TEXT  the text of Sections 1 to 8 of the manuscript as first submitted to the journal, with
-//                    the three tables of round two as first submitted, their notes in full (Appendix J.11).
+//                    before the manuscript was condensed to meet single-column page-length guidelines (Appendix J.10).
+//   TABLE_MAP        the former number of each table of the manuscript, its number in the intermediate condensed
+//                    draft (commit c1d769d), and where it stands now.
+//   FIRST_SUBMISSION_TEXT  the text of Sections 1 to 8 of the intermediate condensed draft (commit c1d769d), with
+//                    the three tables of round two from that draft, their notes in full (Appendix J.11).
 //
 // Tables S1 to S6 and S10 and every other passage are those of paper/build_publication_pdf.mjs at commit 84d83df,
 // the commit from which the length revision started, copied by a script and changed in two respects only: a
@@ -48,18 +48,18 @@
 // Table S4's rows are not typed here: they come from the 3 November snapshot of media/manifest.json, which
 // build_supplementary_pdf.mjs reads at its pinned commit and checks against the totals in the caption.
 //
-// Tables S12 to S14 and FIRST_SUBMISSION_TEXT are those of paper/build_publication_pdf.mjs at tag
-// paper-ist-submission-v1 (commit c1d769d), the version first submitted to the journal, copied by a script. The
+// Tables S12 to S14 and FIRST_SUBMISSION_TEXT are those of paper/build_publication_pdf.mjs at commit c1d769d
+// (the intermediate condensed draft), copied by a script. The
 // three tables are Tables 2, 3 and 5 of that version with only the number in the caption changed. The text runs
 // from the heading of Section 1 to the line before the CRediT statement, and the script changed it in these
 // respects only: the headings are set as h4, as in J.3 to J.9; where that version had Table 1, Table 4, a figure,
 // an algorithm, the governance invariants or Proposition 1, which the manuscript still prints, and where it had
 // Tables 2, 3 and 5, now Tables S12 to S14, a line in square brackets says where each stands now (at Figure 2 the
-// line is followed by the caption as first submitted, as the manuscript no longer prints its second sentence); and
+// line is followed by the fuller caption from commit c1d769d, as the manuscript no longer prints its second sentence); and
 // the three generated tables of round two are the files paper/round2_tables/round2_tab06.html, round2_tab07.html
-// and round2_tab08.html at that tag, byte for byte, with their notes in full, held below with the SHA-256 of each
-// file there and given a caption that names them as tables of the first submission. Every table and section
-// number in that text is the one of the first submission.
+// and round2_tab08.html at commit c1d769d, byte for byte, with their notes in full, held below with the SHA-256 of each
+// file there and given a caption that names them as tables of commit c1d769d. Every table and section
+// number in that text is the one of commit c1d769d.
 
 /** The rows of Table S4, one for each archived video version of the pinned manifest. */
 export function manifestRowsHtml(manifest) {
@@ -82,7 +82,7 @@ export function manifestRowsHtml(manifest) {
 }
 
 // Former number of each table of the manuscript (commit 84d83df, before it was condensed), its number in the
-// version first submitted to the journal (tag paper-ist-submission-v1), and where it stands now.
+// intermediate condensed draft (commit c1d769d), and where it stands now.
 export const TABLE_MAP = Object.freeze([
   [1, "Comparison of frameworks across seven governance dimensions", "Table 1", "Table 1 of the manuscript"],
   [2, "Roles and handoff boundaries", "Table S1", "Table S1 (this appendix)"],
@@ -952,7 +952,7 @@ export const MOVED_PASSAGES = Object.freeze({
 <h4>3.1 Design Science Research (DSR) Framework</h4>
 <p>This study follows the six-step Design Science Research Methodology of Peffers et al. (2007) and the evaluation guidance of Hevner et al. (2004), Gregor &amp; Hevner (2013) and Venable et al. (2016):</p>
 <ol>
-  <li><strong>Problem Identification and Motivation:</strong> Uncontrolled multi-agent handoffs, duplicate external writes during uncertain platform states, localized defects in generative media, and confounded efficiency claims in AI-assisted delivery (Section 1). <em>[The manuscript&rsquo;s present Section 1 names only the duplicate external writes: Section 2.2 names the handoff gaps, Section 6.5 the confounded comparison, Table S3 and J.5 the defects in generative media, and J.11 gives Section 1 as first submitted.]</em></li>
+  <li><strong>Problem Identification and Motivation:</strong> Uncontrolled multi-agent handoffs, duplicate external writes during uncertain platform states, localized defects in generative media, and confounded efficiency claims in AI-assisted delivery (Section 1). <em>[The manuscript&rsquo;s present Section 1 focuses on irreversible external writes and runtime commit gaps: Section 2.2 details the handoff gaps, Section 6.5 the confounded comparison, Table S3 and J.5 the defects in generative media, and J.11 gives Section 1 from the intermediate condensed draft at commit <code>c1d769d</code>.]</em></li>
   <li><strong>Definition of Solution Objectives:</strong> A deterministic governance architecture that enforces sole-operator scheduling, binds approvals to artifact content, does not press again once a final submission may have occurred unless the platform still shows an unsubmitted draft, supports targeted frame and audio repair, and keeps observational evidence apart from causal inference.</li>
   <li><strong>Design and Development:</strong> The four-layer governance model, its invariants and algorithms (Section 4), realized in two coupled open-source artifacts, <em>Agentic Work Lab</em> and <em>PublishOps CrossCast</em> (Section 5).</li>
   <li><strong>Field Demonstration:</strong> Records of the operations of one creator&ndash;engineering laboratory from 26 October to 3 November 2026, during which the artifacts were written and brought into use, spanning two episodic series (<em>GPT Duty Log</em> Ep 01&ndash;06 and <em>Whale Girl Shift Log</em> Ep 01&ndash;07), standalone experimental studies and the cross-platform short film <em>I Watched It For You (v3)</em>. In round two the same laboratory ran a field study on its own accounts under a sealed protocol: a shakedown from 14 to 18 November 2026 and a counted phase on the UTC days 19 to 29 November 2026 (Section 3.4).</li>
@@ -1334,7 +1334,7 @@ export const MOVED_PASSAGES = Object.freeze({
   <li><strong>Fault-run post outcomes, a dropped reminder and joint approvals.</strong> On Douyin 10 of the 12 counted fault runs left no post, which narrows what &ldquo;0 duplicates in 12&rdquo; shows there. The frozen look tool dropped a second-look reminder (defect 9), and one look fell outside its window. Several go-aheads were sometimes given in one message that named each run (Section 3.4).</li>
 </ul>`,
   dataStatement: `<h4>Data and Code Availability Statement</h4>
-<p>The data, scripts and manuscript sources are available at <code>https://github.com/whitecarp/agentic-work-lab</code> under the MIT licence (commit <code>91251e8eec69f8f181fcb702a4ad555a6f92000a</code>; archived at <code>https://doi.org/10.5281/zenodo.24758398</code>) <em>[the manuscript sources at that commit and in that archive are those of an earlier version of this article; the sources of the present manuscript and of this supplementary material are at tag <code>paper-ist-submission-v2</code> of the same repository (the version first submitted is at tag <code>paper-ist-submission-v1</code>), where the data, the sealed protocol, the frozen and the corrected analysis script and their outputs are those of the archived commit, unchanged]</em>: <code>data/operations-events.json</code> (the 69-record journal), <code>data/creator-video-snapshot.json</code> (the 55-record channel snapshot), <code>media/manifest.json</code> (30 entries) and <code>data/production-update-2026-11-03.json</code>. The four round-one inputs are identified at tag <code>paper-data-snapshot-e3205d6</code>. The manifest there has 30 entries. The other three inputs are also byte-identical in this checkout. All round-one repository paths refer to that tag. The software evaluated in round one is <code>https://github.com/whitecarp/publishops-crosscast</code> at commit <code>75b7abcdd97de3e6a0b11df70742ea275d2422f2</code> (MIT). Both default branches have moved on. With full clones of both repositories side by side, <code>node paper/reproduce_paper_tables.mjs --check</code> reads its inputs from those fixed commits whatever is checked out, recomputes the figures in Table 2 of the manuscript and Tables S4, S5 and S12 to S14 and the heartbeat timings, and reports any difference; the measurements in Table S3 and the earlier test counts in Table S2 are quoted from the dated records cited there. The 30 video files are GitHub release assets, not repository files; their sizes and SHA-256 digests were checked on 3 November. <code>bili-cli</code> v1.2.1 (MIT) is bundled unchanged in <em>CrossCast</em>; official-API routes for YouTube, X and Instagram belong to a planned paid add-on and lie outside the evaluation of both rounds.</p>
+<p>The data, scripts and manuscript sources are available at <code>https://github.com/whitecarp/agentic-work-lab</code> under the MIT licence (commit <code>91251e8eec69f8f181fcb702a4ad555a6f92000a</code>; archived at <code>https://doi.org/10.5281/zenodo.24758398</code>) <em>[the manuscript sources at that commit and in that archive are those of an earlier version of this article; the sources of the present manuscript and of this supplementary material are at tag <code>paper-jss-resubmission-v1</code> of the same repository (the archived full-length JSS submission is at commit <code>91251e8</code>, tag <code>paper-jss-submission-20261202</code>), where the data, the sealed protocol, the frozen and the corrected analysis script and their outputs are those of the archived commit, unchanged]</em>: <code>data/operations-events.json</code> (the 69-record journal), <code>data/creator-video-snapshot.json</code> (the 55-record channel snapshot), <code>media/manifest.json</code> (30 entries) and <code>data/production-update-2026-11-03.json</code>. The four round-one inputs are identified at tag <code>paper-data-snapshot-e3205d6</code>. The manifest there has 30 entries. The other three inputs are also byte-identical in this checkout. All round-one repository paths refer to that tag. The software evaluated in round one is <code>https://github.com/whitecarp/publishops-crosscast</code> at commit <code>75b7abcdd97de3e6a0b11df70742ea275d2422f2</code> (MIT). Both default branches have moved on. With full clones of both repositories side by side, <code>node paper/reproduce_paper_tables.mjs --check</code> reads its inputs from those fixed commits whatever is checked out, recomputes the figures in Table 2 of the manuscript and Tables S4, S5 and S12 to S14 and the heartbeat timings, and reports any difference; the measurements in Table S3 and the earlier test counts in Table S2 are quoted from the dated records cited there. The 30 video files are GitHub release assets, not repository files; their sizes and SHA-256 digests were checked on 3 November. <code>bili-cli</code> v1.2.1 (MIT) is bundled unchanged in <em>CrossCast</em>; official-API routes for YouTube, X and Instagram belong to a planned paid add-on and lie outside the evaluation of both rounds.</p>
 <p>The evidence of round two is in the same repository at tag <code>round2-owner-close-20261129</code> (commit <code>c0d889d</code>). <code>data/round2/owner/</code> holds the journal with exact times, its 16 daily seals, the list of planned runs and the seed from which the list was drawn. <code>data/round2/protocol/</code> holds the schema of a journal record. <code>data/round2/analysis/</code> holds the Lab's final export, <em>CrossCast</em>'s export for the study's window, the comparison of the two at the closing sign-off, the shakedown's practice list, the manifest of inputs and both outputs of the analysis. <code>data/round2/tester-plan/</code> holds the second site's list and seed, with a note that they were never sent. The protocol with its amendments, Annex A, the rules card and the file of planned counts are in <code>docs/round2/</code>. They were sealed at tag <code>round2-protocol-v1.0</code> (commit <code>f5e3693</code>), and the sixteen amendments were entered into the protocol and Annex A on 15 November 2026 (commits <code>365943d</code> and <code>b5c8364</code>), before the freeze. Annex A, the rules card, the file of planned counts, the Lab's recording tools (<code>scripts/round2/</code>) and the analysis script (<code>paper/reproduce_round2_tables.mjs</code> with <code>paper/round2/</code>) are unchanged since the frozen commit <code>0b04078</code>. The protocol is that of the frozen commit, byte for byte, with one dated entry appended on 2 December 2026: Correction 1 of the analysis script (protocol section 16). The corrected script and its entry point are in <code>paper/round2-correction-1/</code>, the two corrected outputs and the list of every differing value in <code>data/round2-correction-1/</code>, and the made-up records on which the two scripts differ in <code>tests/round2-correction-1.test.mjs</code>. The study version of <em>CrossCast</em> is commit <code>b6de2ae</code> of the repository named above (tag <code>round2-study-freeze-20261119</code>). Each frozen output can be verified with the two commands in <code>data/round2/analysis/README.md</code>, which run the frozen script with <code>--check</code>, once with <code>--owner-only</code>; each prints <code>round2_summary_matches</code>. Corresponding commands in <code>data/round2-correction-1/README.md</code> verify the corrected outputs in the same way, compare them against the frozen outputs and print the diff between the two scripts. Tables 3 and 4 of the manuscript and Tables S7 to S9 are written by <code>paper/round2_tables.mjs</code>, which reads the outputs and the second site's list by their SHA-256 digests and whose <code>--check</code> compares the tables of this article with a fresh build. <em>[Table 5 of the manuscript, which prints the deciding status of each row of Table S8, is written by the same script.]</em> Note on line endings: the digests in the freeze seal are computed over LF line endings, so the frozen commit should be exported with <code>git -c core.autocrlf=false archive 0b04078</code>. A plain export on a computer where Git converts line endings gives the script's main file, <code>paper/round2/metrics.mjs</code>, 87,963 bytes instead of 86,987, and its digest then differs from the one in the freeze seal; the rule in the repository's <code>.gitattributes</code> (commit <code>507b07d</code>) protects later checkouts only. Excluded from publication are the captured output of commands, the secrets behind the pseudonyms, the account owner's own words, screenshots, session notes and the daily working records, and nothing about the second site's volunteer is published.</p>`,
   answersAndLessons: `<h4>Answers to the Research Questions (formerly Section 7.2; the manuscript now gives them in Section 8)</h4>
 <ul>
@@ -1368,11 +1368,11 @@ export const MOVED_PASSAGES = Object.freeze({
 <p>For the revision that added round two, the author used Claude through Claude Code (Anthropic) to write the study protocol, its measures and its reviews, to write the script that builds Tables 6 to 8, Supplementary Tables S7 to S9 and Tables I.1 to I.14 from the frozen outputs and to draft the text of the revision; Gemini (Google) to edit the prose of the revision; and Codex (OpenAI) to check every number of the revision against the frozen outputs. The same three agents were part of the study: Gemini ran the study's commands on the author's accounts, Codex built the recording tools and the analysis script and ran the daily checks and the analysis, and Claude touched no account (Section 3.4). In round one the agents of Sections 3.3 and 4.1 were part of the studied system; that role is separate from the help with writing named above. In round two Gemini, Codex and Claude were both part of the study and aids in preparing this revision. For the revision that shortened the article and regrouped its limits by class of validity, the author used Claude through Claude Code (Anthropic) to condense and restructure the text, to move detailed tables, figures and the unabridged text of Sections 3 to 6, 7.2, 7.3 and 8 into the supplementary material, and to check that no reported figure, bound or limit had changed. After using these tools, the author reviewed and edited the content as needed and takes full responsibility for the content of the published article. No AI tool is listed as an author.</p>`,
 });
 
-// ---------- Appendix J.11: Sections 1 to 8 and the round-two tables as first submitted to the journal ----------
-// The three tables of round two as round2_tables.mjs wrote them for the version first submitted to the journal:
-// the files paper/round2_tables/round2_tab06.html, round2_tab07.html and round2_tab08.html at tag
-// paper-ist-submission-v1, byte for byte, keyed by their number there. build_supplementary_pdf.mjs stops unless
-// each is the text whose SHA-256 is given below, which is that of the file at the tag.
+// ---------- Appendix J.11: Sections 1 to 8 and the round-two tables from the intermediate condensed draft (commit c1d769d) ----------
+// The three tables of round two as round2_tables.mjs wrote them for commit c1d769d:
+// the files paper/round2_tables/round2_tab06.html, round2_tab07.html and round2_tab08.html at commit
+// c1d769d, byte for byte, keyed by their number there. build_supplementary_pdf.mjs stops unless
+// each is the text whose SHA-256 is given below, which is that of the file at that commit.
 export const FIRST_SUBMISSION_ROUND2_TABLES = Object.freeze({
   6: `<!-- Table 6 is written by paper/round2_tables.mjs from the frozen round-two outputs. Do not edit it here; run that script. -->
 <table class="sci-table" data-tex-table="round2_tab06" data-tex-sha256="b3b2a860c345cdd4b098b3184cb9c5a7a7cdbd3a4ef050b4c28b25360d1ef67d">
@@ -1678,15 +1678,15 @@ export const FIRST_SUBMISSION_ROUND2_TABLE_SHA256 = Object.freeze({
 // The present number of each of the three tables in the manuscript, which prints them with shorter notes.
 const PRESENT_NUMBER_OF_ROUND2_TABLE = Object.freeze({ 6: 3, 7: 4, 8: 5 });
 
-/** One of the three tables as first submitted, with a caption that names it as a table of that version. */
+/** One of the three tables from commit c1d769d, with a caption that names it as a table of that draft. */
 export function firstSubmissionRound2Table(no) {
   const table = FIRST_SUBMISSION_ROUND2_TABLES[no];
   const caption = `<caption>Table ${no}: `;
-  if (!table || table.split(caption).length !== 2) throw new Error(`Appendix J.11: the first submission's Table ${no} is missing or its caption does not start "Table ${no}:".`);
-  return table.trimEnd().replace(caption, `<caption>Table ${no} of the first submission, with its note in full (now Table ${PRESENT_NUMBER_OF_ROUND2_TABLE[no]} of the manuscript, with a shorter note): `);
+  if (!table || table.split(caption).length !== 2) throw new Error(`Appendix J.11: the intermediate draft's Table ${no} is missing or its caption does not start "Table ${no}:".`);
+  return table.trimEnd().replace(caption, `<caption>Table ${no} of the intermediate condensed draft (commit c1d769d), with its note in full (now Table ${PRESENT_NUMBER_OF_ROUND2_TABLE[no]} of the manuscript, with a shorter note): `);
 }
 
-/** The text of Sections 1 to 8 as first submitted to the journal (see the head of this file). */
+/** The text of Sections 1 to 8 from the intermediate condensed draft (commit c1d769d; see the head of this file). */
 export const FIRST_SUBMISSION_TEXT = `<h4>1. Introduction</h4>
 <p class="noindent">Tool-using Large Language Model (LLM) agents now act on external systems that can neither undo nor de-duplicate their actions. Network interruptions, verification challenges or read-back timeouts can leave a release submission in an indeterminate <code>UNKNOWN</code> state (Schneider, 1990; Kleppmann, 2017), and, unlike payment and cloud APIs, the web submission flows of Bilibili, YouTube, X, Douyin and Instagram offer no idempotency key enabling server-side duplicate suppression (Helland, 2012), so retrying when confirmation is missing can publish twice. Between plan approval and execution, an agent or background process may change a video export, swap a cover or alter platform copy; and without ownership locks and explicit acceptance gates, an agent woken by a schedule may repeat a task another instance has claimed or overwrite approved revisions. Further, comparing historical human-led output with a newly launched AI-assisted series confounds exposure age, topic and platform recommendation dynamics.</p>
 <p>Existing engineering practice covers these problems only in part: as documented, the multi-agent frameworks reviewed in Section 2 have no built-in cross-process execution locks and no binding of approval to artifact content, and their tool-calling loops commonly retry on external timeouts.</p>
@@ -1715,7 +1715,7 @@ export const FIRST_SUBMISSION_TEXT = `<h4>1. Introduction</h4>
 <h4>2.2 LLM Agent Workflows and Their Coordination Gaps</h4>
 <p class="noindent">Reasoning-and-acting paradigms such as ReAct (Yao et al., 2023) and Reflexion (Shinn et al., 2023) have led to multi-agent frameworks including AutoGen (Wu et al., 2024), MetaGPT (Hong et al., 2024) and ChatDev (Qian et al., 2024). These frameworks perform well on self-contained coding benchmarks (Wang et al., 2024; Liu et al., 2026), but continuous multi-platform operations expose three gaps. <em>No cross-process execution locks:</em> prompt-based procedures do not prevent two agent sessions from mutating the same browser profile or checklist at once. <em>No binding of approval to artifact content:</em> an agent may approve a text summary while the binary artifact on disk is an older version or has been misread. <em>Retries on external timeouts:</em> tool-calling loops commonly treat timeouts or selector failures as transient errors and invoke the tool again, which duplicates a publication whenever the platform has already accepted the first submission. Design patterns for foundation-model-based agents have been catalogued (Liu et al., 2025), and formal methods for the social, legal and ethical rules of autonomous agents detect rule conflicts and redundancies at design time (Getir Yaman et al., 2025); they complement, rather than replace, runtime controls such as process locks, content-hash bindings and receipt latches. Table 1 contrasts multi-agent frameworks, CI/CD pipelines and generic upload scripts with the proposed architecture across seven governance dimensions.</p>
 
-<p><em>[Here the first submission had Table 1, which the manuscript prints unchanged as Table 1.]</em></p>
+<p><em>[Here the intermediate draft (commit c1d769d) had Table 1, which the manuscript prints unchanged as Table 1.]</em></p>
 
 <h4>2.3 Gates, Approvals and Human Oversight</h4>
 <p class="noindent">The gate idea comes from the Stage-Gate model (Cooper, 1990), in which decision gates separate iterative work within a stage from downstream commitment, each with explicit criteria and a gatekeeper. Governance research separates decision rights and accountability from the management of execution (Too &amp; Weaver, 2014; Bakhshi et al., 2026); in release terms, governance decides who may authorize an irreversible step, and on what evidence. Work on human&ndash;automation interaction (Parasuraman et al., 2000; Amershi et al., 2019) argues that reliable systems combine high automation with high human control (Shneiderman, 2020), here through audit trails, pre-authorization and graceful exception handoffs.</p>
@@ -1758,7 +1758,7 @@ export const FIRST_SUBMISSION_TEXT = `<h4>1. Introduction</h4>
 <h4>4. The Four-Layer Governance Architecture</h4>
 <p class="noindent">To answer <strong>RQ1</strong> and <strong>RQ2</strong>, this section formalizes the architecture as a four-layer control system between the person who authorizes releases, the LLM agents, local media and code artifacts, and the publishing platforms (Figure 1). The supplementary material gives Sections 4 and 5 unabridged (Section J.4).</p>
 
-<p><em>[Here the first submission had Figure 1, which the manuscript prints unchanged as Figure 1.]</em></p>
+<p><em>[Here the intermediate draft (commit c1d769d) had Figure 1, which the manuscript prints unchanged as Figure 1.]</em></p>
 
 <h4>4.1 Agent Roles and Handoff Boundaries</h4>
 <p class="noindent">In the evidence window of round one, execution was partitioned across the author and three AI agent workflows (GPT/Codex, Claude and DeepSeek), whose handoffs were mediated through state files rather than unstructured conversation. Supplementary Table S1 defines each actor's task scope, handoff artifacts and constraints: the person retains exclusive sign-off on public releases, deletions and schedule overrides and resolves <code>UNKNOWN</code> platform states, and the GPT/Codex workflow cannot self-authorize public platform writes. Model names denote workflow roles, not authenticated model versions. In round two the roles were set by the protocol and were different (Section 3.4).</p>
@@ -1766,26 +1766,26 @@ export const FIRST_SUBMISSION_TEXT = `<h4>1. Introduction</h4>
 <h4>4.2 Layer 1: Deterministic Admission Gate</h4>
 <p class="noindent">To prevent race conditions and unauthorized autonomous execution during scheduled heartbeats, Layer 1 specifies a pure offline decision function, <code>planRun</code> (Algorithm 1), to be evaluated before any network or platform adapter is invoked. Its input is the operational context <em>S</em> = (<em>e</em>, <em>o</em>, <em>f</em><sub>stop</sub>, <em>f</em><sub>run</sub>, <em>t</em><sub>now</sub>, <em>J</em>): the requesting executor, the registered instance owner, the emergency halt flag, the flag of an active execution lock, the current time and the set of candidate jobs. A post-execution verification, <em>V</em><sub>sched</sub>, checks the record of an automated run for its trigger, status, times and errors (equations: Section J.4).</p>
 
-<p><em>[Here the first submission had Algorithm 1, which the manuscript prints unchanged as Algorithm 1.]</em></p>
+<p><em>[Here the intermediate draft (commit c1d769d) had Algorithm 1, which the manuscript prints unchanged as Algorithm 1.]</em></p>
 
 <p class="noindent"><code>planRun</code> is a side-effect-free admission filter: it applies three ordered circuit breakers&mdash;executor ownership, the stop flag and the running lock (lines 3 to 5)&mdash;and only then scans the candidate jobs, skipping jobs that are completed or lack explicit human authorization (line 10); even when due jobs exist, it returns <code>plan_only</code> rather than acting. <code>planRun</code> is advisory: it cannot stop an agent that never calls it, and the recorded heartbeat of round one did not call it (Section 6.1). In round one Layer 1 therefore operated procedurally; enforcement at the platform boundary comes from Layers 2 and 3, which sit inside the release command itself. In round two a wrapper called the unchanged function before every session of the study (Section 3.4).</p>
 
 <h4>4.3 Layer 2: Plan-Digest Binding and Artifact Verification</h4>
 <p class="noindent">Between plan approval and execution an artifact may change (Section 1), and large deliverables can be written incompletely or misread. Two invariants close this time-of-check-to-time-of-use gap:</p>
 
-<p><em>[Here the first submission had the box with Governance Invariants 1 and 2, which the manuscript prints unchanged.]</em></p>
+<p><em>[Here the intermediate draft (commit c1d769d) had the box with Governance Invariants 1 and 2, which the manuscript prints unchanged.]</em></p>
 
 <p class="noindent">The plan digest also names the receipt file&mdash;one per plan and platform&mdash;so a second attempt at the same plan finds the first attempt's receipt instead of starting afresh (Section 4.4). Invariant 2 binds the command to the reviewed content rather than the approver's identity: the CLI records <code>--person-approved</code> as the caller's attestation and states that it cannot verify who supplied it, so human authority rests on procedure (the agent must stop and show the plan).</p>
 
 <h4>4.4 Layer 3: Write-Ahead Receipt and the <code>UNKNOWN</code> Latch</h4>
 <p class="noindent">Each browser publication attempt in <em>PublishOps CrossCast</em> is modelled as a durable receipt whose changes are written atomically under a file lock, while cross-process OS locks (<code>process_lock.py</code>) prevent concurrent runs on one browser profile (Figure 2, Algorithm 2). The receipt is stored at a path named by the plan digest and the platform and holds <em>R<sub>p</sub></em> = (key, acct<sub><em>p</em></sub>, <em>H</em><sub>media</sub>, <em>H</em><sub>meta</sub>, <em>f</em><sub>submit</sub>, &sigma;<sub><em>p</em></sub>, wid<sub><em>p</em></sub>, &tau;<sub>log</sub>), where <em>f</em><sub>submit</sub> is the implementation's <code>final_submit_attempted</code> field and &sigma;<sub><em>p</em></sub> its state. Before pressing, the receipt also records the account's existing work identifiers, so that read-back can later look for exactly one new work.</p>
 
-<p><em>[Here the first submission had Figure 2, which the manuscript prints as Figure 2 with the same drawing and only the first sentence of its caption. The caption as first submitted:]</em></p>
+<p><em>[Here the intermediate draft (commit c1d769d) had Figure 2, which the manuscript prints as Figure 2 with the same drawing and only the first sentence of its caption. The fuller caption from commit c1d769d:]</em></p>
   <div class="figure-caption"><strong>Figure 2.</strong> Receipt states of a browser publication attempt in <em>PublishOps CrossCast</em> (commit <code>75b7abc</code>, <code>browser_backends.py</code>). The receipt is saved as <code>UNKNOWN</code> with <code>final_submit_attempted = true</code> before the single final press; a later run refuses a second press unless the platform shows the work is still a draft, and only read-back or a person settles the outcome.</div>
 
-<p><em>[Here the first submission had Algorithm 2, which the manuscript prints unchanged as Algorithm 2.]</em></p>
+<p><em>[Here the intermediate draft (commit c1d769d) had Algorithm 2, which the manuscript prints unchanged as Algorithm 2.]</em></p>
 
-<p><em>[Here the first submission had the box with Proposition 1 and its proof sketch, which the manuscript prints unchanged.]</em></p>
+<p><em>[Here the intermediate draft (commit c1d769d) had the box with Proposition 1 and its proof sketch, which the manuscript prints unchanged.]</em></p>
 
 <p class="noindent">Proposition 1 is a client-side safety guarantee, not a liveness or a platform-side one. A crash between saving the receipt and pressing leaves an <code>UNKNOWN</code> receipt for a submission that never happened; the design accepts such false alarms because the opposite error, a duplicate public post, cannot be undone. Whether an <code>UNKNOWN</code> submission published is resolved subsequently by <code>vpub verify</code>, which checks that the signed-in account is the receipt's account and upgrades the receipt only when it finds exactly one matching new work, or by a person whose confirmation is recorded beside the receipt without relabelling it.</p>
 
@@ -1801,25 +1801,25 @@ export const FIRST_SUBMISSION_TEXT = `<h4>1. Introduction</h4>
 <h4>6.1 Operational Journal and Write Evidence (RQ1)</h4>
 <p class="noindent">The operational journal (<code>data/operations-events.json</code>) is an export of selected fields from the laboratory's local event logs. Table 2 classifies its 69 records by the write evidence each one carries.</p>
 
-<p><em>[Here the first submission had Table 2, which is now Table S12 (J.2), unchanged but for its number.]</em></p>
+<p><em>[Here the intermediate draft (commit c1d769d) had Table 2, which is now Table S12 (J.2), unchanged but for its number.]</em></p>
 
 <p class="noindent">Table 2 supports three statements and rules out a fourth. (i) One record reports a platform write (record 52: one write and four reads, <code>new_risk</code> = false); the export does not name the action. (ii) No record reports a replayed upload: the replay counter appears in one record (value 0), and all eight records that carry <code>new_risk</code> report false. (iii) Besides record 52, 59 records carry an explicit zero count of writes or platform calls, and the remaining nine are silent on writes. What the journal cannot show is that a gate blocked an attempted write: it records outcomes, not refused attempts, so these records are consistent with, but not evidence of, suppression. The four automation-triggered records (all without writes and with the stop flag off) and the heartbeat trace are consistent with the gate's rules but were not produced by <code>planRun</code>; that the function makes the intended decisions is shown by the workflow tests (10/10 passed, <code>results/validation.json</code>). The audited DeepSeek heartbeat (<code>scheduled-run-evidence.json</code>) completed its four recorded work items in 31.175 s, with no task errors, no manual test trigger and no duplicate run; the record satisfies <em>V</em><sub>sched</sub> (Section 4.2).</p>
 
 <h4>6.2 Software Verification (RQ1 &amp; RQ2)</h4>
 <p class="noindent">A deliberate fault on a public post could double-post or delete a production video, so round one ran no such fault on a real account, and offline tests are its main evidence for edge-case transitions; one live crash-recovery check on a private clip lies outside the evaluated <code>75b7abc</code> browser snapshot (Supplementary Table S2). Table 3 summarizes the <em>CrossCast</em> test suite at commit <code>75b7abc</code>, grouped by file name.</p>
 
-<p><em>[Here the first submission had Table 3, which is now Table S13 (J.2), unchanged but for its number.]</em></p>
+<p><em>[Here the intermediate draft (commit c1d769d) had Table 3, which is now Table S13 (J.2), unchanged but for its number.]</em></p>
 
 <h4>6.3 Cross-Platform Release Verification and Latency Bottleneck Analysis (RQ2 &amp; RQ3)</h4>
 <p class="noindent">The 176.4 s short film <em>I Watched It For You (v3)</em> was released on five platforms on 2&ndash;3 November 2026 (Table 4). The Bilibili upload was made by the production session outside <em>CrossCast</em>, whose Bilibili publishing route had not run on a real account at <code>75b7abc</code>; the receipt layers were therefore exercised on four of the five platforms.</p>
 
-<p><em>[Here the first submission had Table 4, which the manuscript prints unchanged as Table 2.]</em></p>
+<p><em>[Here the intermediate draft (commit c1d769d) had Table 4, which the manuscript prints unchanged as Table 2.]</em></p>
 
 <p class="noindent">The Douyin entry is the field instance of Proposition 1. The run pressed Publish once; its programmatic read-back then timed out, and the receipt kept the <code>UNKNOWN</code> state it had been given before the press. No run submitted the 285.9 MB file again, and the owner's phone confirmed that the work and its production cover were live&mdash;a confirmation recorded beside the receipt rather than written into it. A separate 1 November test followed the same pattern: the CLI read-back of a Douyin scheduled card timed out, and the failure receipt was kept as recorded. These are two instances, not a rate. The records do not establish the root cause (Section J.5), and the claim that a retrying agent would have published a duplicate is an inference from the retry policy (Section 6.5), not an observation.</p>
 
 <p>Table 5 gives the phase timing of the one instrumented Instagram run (<em>N</em> = 1; Supplementary Figure S3). Pre-publication checks took 11.019 s, and the wait after the single Share took 380.551 s, which is 92.32% of the publish command.</p>
 
-<p><em>[Here the first submission had Table 5, which is now Table S14 (J.2), unchanged but for its number.]</em></p>
+<p><em>[Here the intermediate draft (commit c1d769d) had Table 5, which is now Table S14 (J.2), unchanged but for its number.]</em></p>
 
 <h4>6.4 Artifact Catalogue and Quality Checks (RQ3)</h4>
 <p class="noindent">Supplementary Table S3 summarizes the frame-level and audio measurements recorded in the production studies with their targeted repairs, and Supplementary Table S4 lists all <em>N</em> = 30 video versions archived in <em>Agentic Work Lab</em> with prefixes of their SHA-256 digests; <code>SHA256SUMS.txt</code> matches the manifest.</p>

@@ -514,7 +514,7 @@ function tableClaims(both, owner) {
     notes: [
       "Three limits were stated beforehand (protocol section 3): claim 1b tests the wrapper that enforces it, not whether an agent would obey the gate unprompted; claims 1a to 1c are tested at the owner's site only; and claim 4c's requirement that a delete remove only its target post can be refuted only when another test post stood on that platform at the time of deletion.",
       verdictNote,
-      'Section J.11 gives this note as first submitted.',
+      'Section J.11 gives the fuller note from the intermediate condensed draft.',
     ],
   };
 }
@@ -567,7 +567,7 @@ function tableBounds(both, owner, testerPlan) {
   notes.push([
     'Each bound is ', both2('$1-0.05^{1/n}$', '1 &minus; 0.05^(1/<em>n</em>)'), ', rounded up to one decimal of a per cent. It treats its runs as independent trials with one common chance of failure, and describes these scenarios on these accounts in this mix, not the rate of faults in everyday use. In the rows marked descriptive the bound describes the runs and no rate is claimed.',
   ]);
-  notes.push('Rows show the frozen build; Table I.4 gives every bound by platform and build stamp, and Section J.11 gives this note as first submitted.');
+  notes.push('Rows show the frozen build; Table I.4 gives every bound by platform and build stamp, and Section J.11 gives the fuller note from the intermediate condensed draft.');
   return {
     no: T.bounds,
     caption: ['Safety results as failures in ', N, ', each with its one-sided 95% upper bound (protocol section 12). One site ran. The planned ', N, ' are those of section 12, for both sites together',

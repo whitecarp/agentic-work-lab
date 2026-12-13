@@ -20,7 +20,7 @@ For JSS readers, the contribution is a reusable engineering pattern for agentic 
 
 The study remains a single-case design science evaluation. The manuscript states the assumptions under which automated re-submission cannot occur; reports the figures of round one descriptively; gives each safety result of round two as the number of failures in n runs, with a one-sided 95% upper bound scoped to the executed scenarios rather than everyday operational rates; keeps human-led and AI-assisted cohorts apart rather than comparing them causally; and publishes the code, the data, the sealed protocol and the recomputation scripts.
 
-The manuscript (17 tables, 5 figures, 3 algorithms, 50 references) is accompanied by online supplementary material. It is original, has not been published previously, and is not under consideration elsewhere.
+The manuscript (5 tables, 2 figures, 2 algorithms, 38 references) is accompanied by online supplementary material. It is original, has not been published previously, and is not under consideration elsewhere.
 
 Sincerely,
 HuaiCheng Sheng

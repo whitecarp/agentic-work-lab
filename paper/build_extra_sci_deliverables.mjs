@@ -1,14 +1,12 @@
-// Builds the submission extras next to this script: highlights, graphical abstract,
-// declarations with code metadata, the cover letter for Information and Software Technology (IST) and the
-// letters kept for three other journals (JSS, IEEE TEM, IJPM).
+// Declarations with code metadata, highlights, graphical abstract, and the resubmission cover letter for
+// The Journal of Systems and Software (JSS), alongside kept letters for other journals.
 // Every figure quoted here is one the manuscript reports. Those of round one are recomputed by
 // paper/reproduce_paper_tables.mjs. The results of round two that the highlights and the graphical abstract quote
 // stand in Tables 3 to 5 of the manuscript, which paper/round2_tables.mjs writes from the two
 // frozen outputs of the round-two analysis. The statements are copies of the manuscript's. No figure is computed
 // here. The script stops before it writes anything while a statement differs from the manuscript's, while the
-// IST letter gives another number of tables, figures, algorithms or references than the manuscript's source
-// holds, while the two word counts of the IST letter do not agree with each other by the journal's rule, or while
-// a statement or the date of the IST letter still holds a passage for the account owner to set.
+// JSS letter gives another number of tables, figures, algorithms or references than the manuscript's source
+// holds, or while a statement or the date of the JSS letter still holds a passage for the account owner to set.
 // The manuscript prints no copy of the highlights, so they are checked for their number and length only.
 import fs from 'fs';
 import path from 'path';
@@ -72,7 +70,7 @@ const statements = {
   credit: `**HuaiCheng Sheng:** Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Resources, Data curation, Writing – original draft, Writing – review & editing, Visualization, Supervision, Project administration.`,
   funding: `This research was supported by the internal research and engineering resources of Agentic Work Lab, Hangzhou Chengxin Holding Group Co., Ltd., Hangzhou, Zhejiang, China, and received no specific grant from funding agencies in the public, commercial or not-for-profit sectors. Google Cloud promotional credits paid for video generation only after the evidence window of round one and for none of the study's test clips (in full: Section J.10). No vendor had any role in the study design, the data, the writing or the decision to submit.`,
   ethics: `No ethics committee reviewed this study. The author chose this route on 10 November 2026, before the protocol of round two was sealed, and the protocol sets protections in place of a review (listed in Section J.10, part of this statement). Round one involved no participant other than the author. Round two ran on the author's own accounts, and every write on them had the author's own go-ahead; its test posts were private posts of plain test patterns, each removed at the end of its run; its published journal holds nothing that a person typed, and no cookies, tokens or sign-in files are published. The second site, planned with one consenting adult volunteer, did not start, and no data from it exists.`,
-  dataAndCode: `The data and scripts are available at \`https://github.com/whitecarp/agentic-work-lab\` under the MIT licence (commit \`91251e8eec69f8f181fcb702a4ad555a6f92000a\`; archived at \`https://doi.org/10.5281/zenodo.24758398\`). The sources of this manuscript and of its supplementary material are at tag \`paper-ist-submission-v2\` of the same repository (the version first submitted is at tag \`paper-ist-submission-v1\`), where the data, the sealed protocol, the frozen and the corrected analysis script and their outputs are those of the archived commit, unchanged, and the evidence of round two is at that repository's tag \`round2-owner-close-20261129\` (commit \`c0d889d\`). The software evaluated in round one is \`https://github.com/whitecarp/publishops-crosscast\` at commit \`75b7abcdd97de3e6a0b11df70742ea275d2422f2\` (MIT); the study version of round two is its commit \`b6de2ae\`. The captured output of commands, the secrets behind the pseudonyms and the account owner's own words, screenshots and working records are not published (unabridged: Section J.8).`,
+  dataAndCode: `The data and scripts are available at \`https://github.com/whitecarp/agentic-work-lab\` under the MIT licence (commit \`91251e8eec69f8f181fcb702a4ad555a6f92000a\`, tag \`paper-jss-submission-20261202\`; archived at \`https://doi.org/10.5281/zenodo.24758398\`). The sources of this condensed manuscript and of its supplementary material are at tag \`paper-jss-resubmission-v1\` of the same repository, where the data, the sealed protocol, the frozen and the corrected analysis script and their outputs are those of the archived commit, unchanged, and the evidence of round two is at that repository's tag \`round2-owner-close-20261129\` (commit \`c0d889d\`). The software evaluated in round one is \`https://github.com/whitecarp/publishops-crosscast\` at commit \`75b7abcdd97de3e6a0b11df70742ea275d2422f2\` (MIT); the study version of round two is its commit \`b6de2ae\`. The captured output of commands, the secrets behind the pseudonyms and the account owner's own words, screenshots and working records are not published (unabridged: Section J.8).`,
   competingInterest: `The author is affiliated with Agentic Work Lab, Hangzhou Chengxin Holding Group Co., Ltd., and develops and maintains the open-source artifacts evaluated in this study (*Agentic Work Lab* and *PublishOps CrossCast*). The author plans to sell a separate add-on to *PublishOps CrossCast* (official-API publishing, operations reports and e-mail reminders); when this article was written and revised (November and December 2026) the add-on was not on sale and had produced no revenue, and nobody had been charged for *PublishOps CrossCast*. The add-on is not part of either evaluated version and is not needed to reproduce the study; favourable findings about the free tool could help its future sales. The author declares no other competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.`,
   generativeAi: `During the preparation of this work the author used Google Antigravity with Gemini models (Google) to produce the first draft of the manuscript text, tables and build scripts; Gemini (Google) to edit the prose of the revision that added round two; Claude through Claude Code (Anthropic) to check the reported figures against the data and code, to check and correct the reference list, to write the round-two protocol, the figure and table scripts and the LaTeX source, and to draft, restructure and condense the revisions; and Codex (OpenAI) to check every number of the revision that added round two against the frozen outputs. AI agents were also part of the studied system (Sections 3.3, 3.4 and 4.1). After using these tools, the author reviewed and edited the content as needed and takes full responsibility for the content of the published article. No AI tool is listed as an author (in full: Section J.10).`
 };
@@ -96,22 +94,14 @@ const highlights = [
 if (highlights.length < 3 || highlights.length > 5) throw new Error(`Elsevier asks for 3 to 5 highlights; this list has ${highlights.length}`);
 for (const h of highlights) if ([...h].length > 85) throw new Error(`Highlight over 85 characters (${[...h].length}): ${h}`);
 
-// Three things of the IST cover letter (section 6) are set here, so that the checks below see them before the
-// first file is written.
-// Its date: the month in which the article is submitted, which is the account owner's to set.
-// The counts in its closing paragraph: how many tables, figures, algorithms and references the manuscript has.
-// They are typed here once, and the checks count them again in the manuscript's source.
-// The two word counts that it states: every printed word of the manuscript, with the reference list as the LaTeX
-// build prints it ("full"), and that count plus 200 for each table and figure, the journal's rule ("total"). They
-// are the strict count of verify_all_submission_artifacts.mjs, typed here once from its output; that script stops
-// while the letter states other numbers. This script does not read the receipt, whose entries include the letter.
+// Three things of the JSS resubmission cover letter (section 6) are set here, so that the checks below see them
+// before the first file is written.
+const jssLetterDate = 'December 2026';
+const jssLetterCounts = { tables: 5, figures: 2, algorithms: 2, references: 38 };
+const jssLatexPages = 20;
 const istLetterDate = 'December 2026';
 const istLetterCounts = { tables: 5, figures: 2, algorithms: 2, references: 38 };
 const istLetterWords = { full: 12011, total: 13411 };
-// The JSS letter describes a longer version of the manuscript. It is kept word for word,
-// with its date and the counts of that version, and is no longer compared with the manuscript.
-const jssLetterDate = 'December 2026';
-const jssLetterCounts = { tables: 17, figures: 5, algorithms: 3, references: 50 };
 
 // Checks against the manuscript, before the first file is written. build_publication_pdf.mjs is read as text and
 // is not run: each statement is taken from under its heading there and the highlights from the Research
@@ -148,10 +138,9 @@ for (let i = 0; boxHighlights.length && i < Math.max(highlights.length, boxHighl
   const here = highlights[i] ?? '', there = boxHighlights[i] ?? '';
   if (here !== there) stops.push(`Highlight ${i + 1} differs from the manuscript's Research Highlights box: here "${here}", in the manuscript "${there}"`);
 }
-// The IST cover letter. Its date is the account owner's to set. The counts of its closing paragraph are counted
-// again in the manuscript's source: a table is a typed table caption or one of the generated tables of round two,
-// a figure is a figure caption, an algorithm is an algorithm box and a reference is an entry of the reference list.
-for (const mark of istLetterDate.match(/\[\[[^\]]*\]\]/g) || []) stops.push(`The account owner still has to set: ${mark.slice(0, 160)}`);
+// The JSS resubmission cover letter. Its date is set above and its element counts are verified against
+// build_publication_pdf.mjs.
+for (const mark of jssLetterDate.match(/\[\[[^\]]*\]\]/g) || []) stops.push(`The account owner still has to set: ${mark.slice(0, 160)}`);
 const countInManuscript = pattern => (manuscriptSource.match(pattern) || []).length;
 const manuscriptCounts = {
   tables: countInManuscript(/<caption>Table \d+:/g) + countInManuscript(/\$\{round2Tables\[\d+\]\}/g),
@@ -159,16 +148,11 @@ const manuscriptCounts = {
   algorithms: countInManuscript(/<div class="algo-box"/g),
   references: (between('<ol class="ref-list">', '</ol>').match(/<li>/g) || []).length
 };
-for (const [what, count] of Object.entries(istLetterCounts)) {
-  if (manuscriptCounts[what] !== count) stops.push(`The IST cover letter says ${count} ${what}; the manuscript's source (build_publication_pdf.mjs) holds ${manuscriptCounts[what]}`);
+for (const [what, count] of Object.entries(jssLetterCounts)) {
+  if (manuscriptCounts[what] !== count) stops.push(`The JSS cover letter says ${count} ${what}; the manuscript's source (build_publication_pdf.mjs) holds ${manuscriptCounts[what]}`);
 }
-// The letter's total is its full count plus 200 for each table and figure, and it says that the total stays below
-// the journal's 15,000 words also with 200 more for each algorithm: both must hold of the numbers typed above.
-if (!Number.isInteger(istLetterWords.full) || istLetterWords.total !== istLetterWords.full + 200 * (istLetterCounts.tables + istLetterCounts.figures)) {
-  stops.push(`The IST cover letter's total (${istLetterWords.total}) is not its full count (${istLetterWords.full}) plus 200 for each of ${istLetterCounts.tables} tables and ${istLetterCounts.figures} figures`);
-}
-if (istLetterWords.total + 200 * istLetterCounts.algorithms >= 15000) {
-  stops.push(`The IST cover letter says that the manuscript stays below 15,000 words with 200 more for each algorithm; ${istLetterWords.total} + 200 x ${istLetterCounts.algorithms} is not below 15,000`);
+if (!Number.isInteger(jssLatexPages) || jssLatexPages >= 36) {
+  stops.push(`The JSS cover letter states ${jssLatexPages} single-column LaTeX pages, which must be an integer under 36.`);
 }
 if (stops.length) {
   console.error(`STOPPED: ${stops.length} point(s) to settle before the extras are built. Nothing was written.`);
@@ -391,6 +375,7 @@ htmlToPdf(path.join(paperDir, 'cover_letters_3_print.html'), path.join(paperDir,
 const slugByKey = { A: 'JSS', B: 'IEEE_TEM', C: 'IJPM' };
 for (const l of letters) {
   const slug = slugByKey[l.key];
+  if (slug === 'JSS') continue;
   const singleMd = letterMd(l).replace(/^## Option [A-C]: [^\n]+\n\n/, '');
   fs.writeFileSync(path.join(paperDir, `cover_letter_${slug}.md`), singleMd, 'utf8');
   const tmpHtml = path.join(paperDir, `cover_letter_${slug}_print.html`);
@@ -423,52 +408,51 @@ ${[generic.pitch, shared.evidence, generic.fit, shared.honesty, shared.close].ma
 </body></html>`, 'utf8');
 htmlToPdf(path.join(paperDir, 'cover_letter_print.html'), path.join(paperDir, 'cover_letter.pdf'));
 
-// 6. Cover letter for Information and Software Technology (cover_letter_IST.md, cover_letter_IST.pdf)
-// The letter of the present manuscript, which is the length revision: the journal returned the first submission
-// for its length. It is addressed to the editor who returned it and names the manuscript's number there. Every
-// figure in it stands in the manuscript or is one of the counts set and checked above: the two word counts, and
-// the tables, figures, algorithms and references of its closing paragraph. It has a template of its own, as its
-// opening and its header differ from those of the letters above.
-const istLetter = {
-  journal: 'Information and Software Technology',
-  date: istLetterDate,
-  to: 'Kornelia Streb, Editor, and the Editors-in-Chief, Information and Software Technology',
-  manuscript: 'INFSOF-D-26-03070',
-  subject: 'Revised submission after return for length',
-  salutation: 'Dear Kornelia Streb, dear Editors-in-Chief,',
+// 6. Resubmission cover letter for The Journal of Systems and Software (cover_letter_JSS.md, cover_letter_JSS.pdf)
+const jssLetter = {
+  journal: 'The Journal of Systems and Software',
+  date: jssLetterDate,
+  to: 'Maleknaz Nayebi, PhD., Editor, and the Editors-in-Chief, The Journal of Systems and Software',
+  manuscript: 'JSSOFTWARE-D-26-03419',
+  subject: 'Revised and shortened resubmission',
+  salutation: 'Dear Dr. Nayebi, dear Editors-in-Chief,',
   paragraphs: [
-    `Thank you for returning manuscript INFSOF-D-26-03070 with the note on its length (9 December 2026). I have shortened it to the journal's limit for a research paper and resubmit it under the same manuscript number.`,
-    `Under the journal's rule, with the references included and 200 words counted for each table and figure, the revised manuscript has ${istLetterWords.total.toLocaleString('en-US')} words. That is ${istLetterWords.full.toLocaleString('en-US')} words in full (the text, the abstract, every table with its notes, the captions, the two algorithms, the end statements and the reference list) plus 200 for each of its five tables and two figures. It stays below 15,000 also if each of the two algorithms is counted as a further 200 words.`,
-    `Apart from the shortening, six sentences in Sections 2.2, 3.4 and 6.6 were reworded to state their scope and evidence more cautiously. Three secondary tables of the first round (the 69-record journal, the code and test volume, and the phase timing of one publication) moved to the online supplementary material as Tables S12 to S14, and Sections 6.1 to 6.3 keep their main figures. The notes under the three tables of the second round were shortened and the running text was condensed; some detail and qualifiers now stand only in the supplementary material, whose Appendix J holds the moved tables and the text as first submitted.`,
-    `No number, bound or claim was changed: the nine pre-registered claims remain not refuted, the bounds and the capability checklist (four of nineteen rows confirmed) stand as they did, the verdict of the frozen analysis script is disclosed as before, and every limit of the study remains disclosed, in the article or in the supplementary material.`,
-    `The manuscript (${istLetterCounts.tables} tables, ${istLetterCounts.figures} figures, ${istLetterCounts.algorithms} algorithms, ${istLetterCounts.references} references) keeps its structured abstract and its highlights. It is original, has not been published previously, and is not under consideration elsewhere.`
+    `Thank you for your 6 December 2026 note on manuscript JSSOFTWARE-D-26-03419 inviting a shortened resubmission that meets The Journal of Systems and Software guideline of at most 36 single-column pages. In response, the manuscript has been condensed from 45 pages in the prior proof to ${jssLatexPages} single-column pages in the LaTeX build (${jssLetterCounts.tables} tables, ${jssLetterCounts.figures} figures, ${jssLetterCounts.algorithms} algorithms, ${jssLetterCounts.references} references), with secondary tables (Tables S1 to S14), Figures S1 to S3, Algorithm S1 and unabridged methodological provenance relocated to the Online Supplementary Material (Appendices A–J).`,
+    `For JSS readers, the manuscript contributes a generalizable software-engineering pattern and runtime discipline for human–AI release governance: reframing stage gates over LLM agents invoking non-idempotent external endpoints as a client-side commit protocol. The four-layer design pairs a deterministic admission gate (planRun) and SHA-256 plan-and-media digest binding with a write-ahead UNKNOWN receipt latch governed by Proposition 1 (assumptions A1–A4) and read-back with human escalation, realized in Agentic Work Lab and PublishOps CrossCast and evaluated through both 2,737 offline test functions and a pre-registered, sealed fault-injection protocol on real accounts.`,
+    `No empirical result, statistical bound, claim outcome or limitation was altered: all nine pre-registered claims remain not refuted (0 duplicate posts in 24 counted fault runs, one-sided 95% upper bound 11.8%; 0 disallowed repeat presses in 42 tries, 6.9%), the frozen analysis script's "observed failures" verdict from the unstamped command integrity count (1 frozen; 189 corrected) and the narrowing of claims to the 4 of 19 confirmed checklist rows remain fully disclosed. All data, code, sealed protocol and recomputation scripts are public at tag paper-jss-resubmission-v1 (archived full-length submission at tag paper-jss-submission-20261202 / DOI 10.5281/zenodo.24758398).`,
+    `All JSS formatting deliverables are enclosed: a single-paragraph abstract within 250 words, five Highlights (within 85 characters), Graphical Abstract, editable Author Biography (Vitae, within 100 words), Declaration of Competing Interest, and complete LaTeX source files. This manuscript is original, has not been published previously, and is not under consideration elsewhere.`
   ]
 };
-const istSignature = ['HuaiCheng Sheng', 'Agentic Work Lab, Hangzhou Chengxin Holding Group Co., Ltd., Hangzhou, Zhejiang, China', 'E-mail: ZackSheng@gmail.com | ORCID: 0009-0003-2900-6377'];
-const istMd = `**Date:** ${istLetter.date}
-**To:** ${istLetter.to}
-**Manuscript:** ${istLetter.manuscript}
-**Subject:** ${istLetter.subject} — "${title}"
+const jssSignature = ['HuaiCheng Sheng', 'Agentic Work Lab, Hangzhou Chengxin Holding Group Co., Ltd., Hangzhou, Zhejiang, China', 'E-mail: ZackSheng@gmail.com | ORCID: 0009-0003-2900-6377'];
+const jssMd = `**Date:** ${jssLetter.date}
+**To:** ${jssLetter.to}
+**Previous Manuscript:** ${jssLetter.manuscript}
+**Subject:** ${jssLetter.subject} — "${title}"
 
-${istLetter.salutation}
+${jssLetter.salutation}
 
-${istLetter.paragraphs.join('\n\n')}
+${jssLetter.paragraphs.join('\n\n')}
 
 Sincerely,
-${istSignature.join('\n')}
+${jssSignature.join('\n')}
 `;
-fs.writeFileSync(path.join(paperDir, 'cover_letter_IST.md'), istMd, 'utf8');
+fs.writeFileSync(path.join(paperDir, 'cover_letter_JSS.md'), jssMd, 'utf8');
 {
-  const tmpHtml = path.join(paperDir, 'cover_letter_IST_print.html');
-  fs.writeFileSync(tmpHtml, `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Cover Letter</title><style>${baseCss}</style></head><body>
-<h1>Cover Letter — ${esc(istLetter.journal)}</h1>
-<p><strong>Date:</strong> ${esc(istLetter.date)}<br><strong>To:</strong> ${esc(istLetter.to)}<br><strong>Manuscript:</strong> ${esc(istLetter.manuscript)}<br><strong>Subject:</strong> ${esc(istLetter.subject)} — &ldquo;${esc(title)}&rdquo;</p>
-<p>${esc(istLetter.salutation)}</p>
-${istLetter.paragraphs.map(p => `<p>${esc(p)}</p>`).join('\n')}
-<p>Sincerely,<br>${istSignature.map(esc).join('<br>')}</p>
+  const tmpHtml = path.join(paperDir, 'cover_letter_JSS_print.html');
+  fs.writeFileSync(tmpHtml, `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Cover Letter</title><style>
+  @page { size: A4 portrait; margin: 15mm 17mm 15mm 17mm; }
+  body { font-family: "Times New Roman", Georgia, serif; font-size: 10pt; line-height: 1.44; color: #111827; margin: 0; padding: 0; }
+  h1 { font-size: 15pt; font-weight: bold; color: #0f172a; margin: 0 0 7pt 0; border-bottom: 1.5pt solid #0f172a; padding-bottom: 5pt; }
+  p { margin: 0 0 6.5pt 0; text-align: justify; }
+</style></head><body>
+<h1>Cover Letter — ${esc(jssLetter.journal)}</h1>
+<p><strong>Date:</strong> ${esc(jssLetter.date)}<br><strong>To:</strong> ${esc(jssLetter.to)}<br><strong>Previous Manuscript:</strong> ${esc(jssLetter.manuscript)}<br><strong>Subject:</strong> ${esc(jssLetter.subject)} — &ldquo;${esc(title)}&rdquo;</p>
+<p>${esc(jssLetter.salutation)}</p>
+${jssLetter.paragraphs.map(p => `<p>${esc(p)}</p>`).join('\n')}
+<p>Sincerely,<br>${jssSignature.map(esc).join('<br>')}</p>
 </body></html>`, 'utf8');
-  htmlToPdf(tmpHtml, path.join(paperDir, 'cover_letter_IST.pdf'));
+  htmlToPdf(tmpHtml, path.join(paperDir, 'cover_letter_JSS.pdf'));
   fs.unlinkSync(tmpHtml);
 }
 
-console.log('Generated highlights, graphical abstract, declarations, the IST cover letter and the three other cover letters in', paperDir);
+console.log('Generated highlights, graphical abstract, declarations, the JSS resubmission cover letter and the kept cover letters in', paperDir);

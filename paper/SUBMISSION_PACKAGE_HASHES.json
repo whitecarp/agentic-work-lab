@@ -3,14 +3,14 @@
   "packages": [
     {
       "file": "SCI_Submission_Overleaf_Package.zip",
-      "bytes": 152228,
-      "sha256": "471afdd98dd64a4ae70bf2fcce74c96b3b77d6c540e7e4217acfafbed237a7d8",
+      "bytes": 152421,
+      "sha256": "e0f2f4f47c5e2e7759deb57a6d846d732de99aeed1b1258ead1a9738ff117f6b",
       "members": [
         {
           "name": "main.tex",
-          "bytes": 81191,
-          "crc32": "0b4964c9",
-          "sha256": "d1b0a641b2f5a5751fbb90692dc50f5c2d79e2817e9b647b6db302d4ba02c082"
+          "bytes": 81764,
+          "crc32": "1016ad9f",
+          "sha256": "5aa1e943988e49131babc0951f47279996705a61b18df42ee256487921993be6"
         },
         {
           "name": "references.bib",
@@ -34,14 +34,14 @@
     },
     {
       "file": "SCI_Submission_Complete_Package.zip",
-      "bytes": 6113978,
-      "sha256": "94294128a8b579bb36562b5211c6683ec647d4a86af0779076b5a15a4e303c30",
+      "bytes": 6125305,
+      "sha256": "2586ede4ebef74370531a85602659b5e7a03ff9b009016b404dadf3dbac7a356",
       "members": [
         {
           "name": "main.tex",
-          "bytes": 81191,
-          "crc32": "0b4964c9",
-          "sha256": "d1b0a641b2f5a5751fbb90692dc50f5c2d79e2817e9b647b6db302d4ba02c082"
+          "bytes": 81764,
+          "crc32": "1016ad9f",
+          "sha256": "5aa1e943988e49131babc0951f47279996705a61b18df42ee256487921993be6"
         },
         {
           "name": "references.bib",
@@ -63,15 +63,15 @@
         },
         {
           "name": "manuscript.pdf",
-          "bytes": 829072,
-          "crc32": "69797c26",
-          "sha256": "3c1874c7288f32827cfc79dffb37bc32582c305ce28ea5be50025828b1e79b4f"
+          "bytes": 830780,
+          "crc32": "860217f7",
+          "sha256": "8a9714aa79afc5700f8bfa68cce5a836b768f6ff6506daffd003a46a272bd7e3"
         },
         {
           "name": "supplementary_material.pdf",
-          "bytes": 14374733,
-          "crc32": "db0257ee",
-          "sha256": "4b5299951aef97f4d8d5b26fa4e4f4ce7dc22cf9db67057dcbb80d5990e8f1fa"
+          "bytes": 14382467,
+          "crc32": "fd8d4750",
+          "sha256": "5ebd61d234c1070ca9d6565e015c713aa74b596cb605e85bfb861c59d966ca30"
         },
         {
           "name": "graphical_abstract.pdf",
@@ -104,28 +104,40 @@
           "sha256": "b77f9666c87b3f3398effd58bd8c89758ad968d1344da2631ff031c49706bcc2"
         },
         {
+          "name": "vitae.docx",
+          "bytes": 2103,
+          "crc32": "b24e37ca",
+          "sha256": "92e63b18328598f22c1195299593fc8efbd94540adcab2735fea002012f3db9f"
+        },
+        {
+          "name": "vitae.md",
+          "bytes": 545,
+          "crc32": "8a5810ec",
+          "sha256": "91dff43633562d3db49a0fb08e60becd38abc668b022d6f227a814a97f347f77"
+        },
+        {
           "name": "declarations_and_credit.pdf",
-          "bytes": 156317,
-          "crc32": "a09a4242",
-          "sha256": "f98b6d84d9b0549208ffba5b68b519526cd450a9a74dcb11934d7a33409dc8a6"
+          "bytes": 156011,
+          "crc32": "31b5fb2f",
+          "sha256": "cba9aa1d421a403dc7e73dded378335c662e47347cd51a6e9c94c58f202001e6"
         },
         {
           "name": "declarations_and_credit.md",
-          "bytes": 7391,
-          "crc32": "5238a259",
-          "sha256": "e69588ffe6618ba26c7d947361cbf22a016f418efb22371a18053dfc5445682b"
+          "bytes": 7374,
+          "crc32": "0b7d1da0",
+          "sha256": "813d11ff32b5867b6d137e056557df43d66348e363c3f228e5d461bdd5b01897"
         },
         {
-          "name": "cover_letter_IST.pdf",
-          "bytes": 72864,
-          "crc32": "4de7a124",
-          "sha256": "f0529e0c4be508cf24be8e4ce1891d6e398008e0f9ba65a6dcfc4fb9721edcbb"
+          "name": "cover_letter_JSS.pdf",
+          "bytes": 77089,
+          "crc32": "b2f9f23d",
+          "sha256": "7a17f07a900c8d5adc377b438a77c7ff4d0d97f5a431856cd8801cad7b5d59ea"
         },
         {
-          "name": "cover_letter_IST.md",
-          "bytes": 2455,
-          "crc32": "5b58bcd8",
-          "sha256": "3bb1065469309e44edb685cd50433dbf0b5da00c354a83872bdeb45dbbe16d3a"
+          "name": "cover_letter_JSS.md",
+          "bytes": 2910,
+          "crc32": "b1acd043",
+          "sha256": "eff1935ae55e171ddfd6d608ceaac8f6037181edd52d06a79bc0d1a1cfea0a29"
         }
       ]
     }

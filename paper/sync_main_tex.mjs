@@ -226,7 +226,7 @@ for (const el of children(body)) {
   if (cls === 'figure-box') {
     figNo++;
     const cap = inline(el.inner.match(/<div class="figure-caption">([\s\S]*?)<\/div>/)[1].replace(/^<strong>Figure \d+\.<\/strong>\s*/, ''));
-    out.push('', '\\begin{figure}[htbp]', '\\centering', `\\includegraphics[width=\\textwidth]{figures/fig${figNo}.pdf}`, `\\caption{${cap}}`, `\\label{fig:${figNo}}`, '\\end{figure}');
+    out.push('', '\\begin{figure}[htbp]', '\\centering', `\\includegraphics[width=\\textwidth]{fig${figNo}.pdf}`, `\\caption{${cap}}`, `\\label{fig:${figNo}}`, '\\end{figure}');
     continue;
   }
   if (tex) { out.push('', block(tex)); continue; }
@@ -250,6 +250,7 @@ const preamble = String.raw`\documentclass[11pt,a4paper]{article}
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{graphicx}
+\graphicspath{{figures/}{./}}
 \usepackage{hyperref}
 \usepackage{xcolor}
 \usepackage{enumitem}
