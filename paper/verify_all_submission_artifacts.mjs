@@ -50,8 +50,13 @@ const requiredDeliverables = [
   { file: 'vitae.md', role: 'Author Biography (Vitae) Markdown Source' },
   { file: 'declarations_and_credit.pdf', role: 'CRediT Author Statement, Competing Interest, Funding & Code Metadata Table (C1–C9)' },
   { file: 'declarations_and_credit.md', role: 'Declarations & CRediT Source' },
-  { file: 'cover_letter_JSS.pdf', role: 'Resubmission cover letter for The Journal of Systems and Software' },
-  { file: 'cover_letter_JSS.md', role: 'Resubmission cover letter for The Journal of Systems and Software, Markdown source' },
+  { file: 'title_page_EAAI.pdf', role: 'Unblinded separate Title Page PDF for Engineering Applications of Artificial Intelligence (double-anonymized peer review)' },
+  { file: 'title_page_EAAI.md', role: 'Unblinded separate Title Page Markdown source for Engineering Applications of Artificial Intelligence' },
+  { file: 'title_page_EAAI.docx', role: 'Editable Word separate Title Page for Engineering Applications of Artificial Intelligence' },
+  { file: 'cover_letter_EAAI.pdf', role: 'Submission cover letter for Engineering Applications of Artificial Intelligence' },
+  { file: 'cover_letter_EAAI.md', role: 'Submission cover letter for Engineering Applications of Artificial Intelligence, Markdown source' },
+  { file: 'cover_letter_JSS.pdf', role: 'Archived resubmission cover letter for The Journal of Systems and Software (kept for reference)' },
+  { file: 'cover_letter_JSS.md', role: 'Archived resubmission cover letter for The Journal of Systems and Software, Markdown source' },
   { file: 'cover_letter.pdf', role: 'Journal-neutral cover letter (round one only; out of date, kept unchanged)' },
   { file: 'cover_letters_3_journals.pdf', role: 'Cover letters bundle (kept for legacy reference)' },
   { file: 'reviewer_defense_playbook.pdf', role: 'Reviewer defense playbook (15 questions, rewritten to match the 4 Nov revision); round one only, former table, figure and section numbers; out of date, kept unchanged' },
@@ -325,19 +330,22 @@ if (strictWordCount > STRICT_WORD_GATE) {
   throw new Error(`The strict word count is over the limit of ${STRICT_WORD_GATE} that this script sets (the journal allows ${IST_WORD_LIMIT}): ${strictSum}`);
 }
 
-// The JSS resubmission cover letter: cites JSSOFTWARE-D-26-03419, includes the exclusivity statement,
-// and keeps to COVER_LETTER_WORDS (one page).
-const coverLetter = readText('cover_letter_JSS.md');
-if (!coverLetter.includes('JSSOFTWARE-D-26-03419')) {
-  throw new Error('cover_letter_JSS.md must cite JSSOFTWARE-D-26-03419');
+// The EAAI submission cover letter: addresses Engineering Applications of Artificial Intelligence,
+// cites tag paper-eaai-submission-v1, includes the exclusivity statement, and keeps to COVER_LETTER_WORDS (one page).
+const coverLetter = readText('cover_letter_EAAI.md');
+if (!coverLetter.includes('Engineering Applications of Artificial Intelligence')) {
+  throw new Error('cover_letter_EAAI.md must name Engineering Applications of Artificial Intelligence');
+}
+if (!coverLetter.includes('paper-eaai-submission-v1')) {
+  throw new Error('cover_letter_EAAI.md must cite paper-eaai-submission-v1');
 }
 if (!coverLetter.includes('not under consideration elsewhere')) {
-  throw new Error('cover_letter_JSS.md must include "not under consideration elsewhere"');
+  throw new Error('cover_letter_EAAI.md must include "not under consideration elsewhere"');
 }
 const coverLetterWords = countWords(coverLetter);
 const coverLetterTokens = coverLetter.split(/\s+/).filter(Boolean).length;
 for (const [how, n] of [['words', coverLetterWords], ['whitespace-separated tokens', coverLetterTokens]]) {
-  if (n < COVER_LETTER_WORDS.min || n > COVER_LETTER_WORDS.max) throw new Error(`cover_letter_JSS.md has ${n} ${how}; it must have ${COVER_LETTER_WORDS.min} to ${COVER_LETTER_WORDS.max}`);
+  if (n < COVER_LETTER_WORDS.min || n > COVER_LETTER_WORDS.max) throw new Error(`cover_letter_EAAI.md has ${n} ${how}; it must have ${COVER_LETTER_WORDS.min} to ${COVER_LETTER_WORDS.max}`);
 }
 
 // Abstract. JSS asks for a concise and factual abstract not exceeding 250 words (single paragraph, no IST
@@ -472,11 +480,24 @@ if (vitaeWords > VITAE_LIMIT) {
   throw new Error(`vitae.docx has ${vitaeWords} words; JSS limit is ${VITAE_LIMIT}`);
 }
 
-// Zero IST-leakage guard across all active JSS deliverables.
-const istLeakRe = /paper-ist-submission|INFSOF-D-26-03070|Kornelia Streb/i;
-for (const file of ['main.tex', 'manuscript_print.html', 'supplementary_print.html', 'declarations_and_credit.md', 'cover_letter_JSS.md', 'highlights.md', 'vitae.md']) {
-  const m = readText(file).match(istLeakRe);
-  if (m) throw new Error(`${file} retains IST-specific string "${m[0]}"`);
+// Zero IST/JSS leakage AND strict EAAI double-anonymized reviewer guard across all blinded deliverables.
+const istJssLeakRe = /paper-ist-submission|INFSOF-D-26-03070|Kornelia Streb|paper-jss-resubmission|paper-jss-submission|JSSOFTWARE-D-26|Maleknaz Nayebi/i;
+for (const file of ['main.tex', 'manuscript_print.html', 'supplementary_print.html', 'declarations_and_credit.md', 'cover_letter_EAAI.md', 'title_page_EAAI.md', 'highlights.md']) {
+  const m = readText(file).match(istJssLeakRe);
+  if (m) throw new Error(`${file} retains legacy IST/JSS string "${m[0]}"`);
+}
+const doubleBlindLeakRe = /HuaiCheng|Chengxin|ZackSheng|0009-0003-2900-6377|whitecarp|24758398/i;
+for (const blindedFile of ['main.tex', 'manuscript_print.html', 'manuscript_full_EN.md', 'graphical_abstract.svg', 'supplementary_print.html']) {
+  const m = readText(blindedFile).match(doubleBlindLeakRe);
+  if (m) throw new Error(`Double-anonymized violation: ${blindedFile} contains author-identifying string "${m[0]}"`);
+}
+const plainAbsCheck = abstractSources[1].plain(abstractOf(abstractSources[1]));
+if (!/contribution in artificial intelligence/i.test(plainAbsCheck) || !/application in engineering/i.test(plainAbsCheck)) {
+  throw new Error('EAAI abstract check failed: must explicitly specify the contribution in artificial intelligence and the application in engineering');
+}
+const titleHtmlMatch = printedHtml.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
+if (!titleHtmlMatch || /\b[A-Z]{2,}\b/.test(titleHtmlMatch[1])) {
+  throw new Error(`EAAI title check failed: undefined acronym found in title "${titleHtmlMatch?.[1] ?? ''}"`);
 }
 
 const receipt = {
@@ -488,7 +509,7 @@ const receipt = {
   totalDeliverablesVerified: auditEntries.length,
   hashing: HASHING,
   journalLimits: {
-    journal: 'The Journal of Systems and Software',
+    journal: 'Engineering Applications of Artificial Intelligence',
     wordCount: {
       formula: '(running text + text of the algorithms + reference list) + 200 x (tables + figures)',
       counted: 'main.tex from \\begin{document} to the bibliography as texcount counts "Words in text" (the abstract, the keywords, the text, the end statements, the text of the two algorithms), the titles of the two invariants and the proposition, and the reference list worded as the apalike style prints it',
@@ -535,7 +556,7 @@ const receipt = {
         whitespaceTokensOfThePrintedBody
       }
     },
-    jssCoverLetter: { file: 'cover_letter_JSS.md', words: coverLetterWords, whitespaceTokens: coverLetterTokens, limits: COVER_LETTER_WORDS },
+    eaaiCoverLetter: { file: 'cover_letter_EAAI.md', words: coverLetterWords, whitespaceTokens: coverLetterTokens, limits: COVER_LETTER_WORDS },
     abstract: { format: 'single-paragraph', words: abstractWords, whitespaceWords: abstractWhitespaceWords, limit: ABSTRACT_WORD_LIMIT, sameWordsIn: abstractSources.map(source => source.file) },
     vitae: { file: 'vitae.docx', words: vitaeWords, limit: VITAE_LIMIT },
     highlights: { count: highlights.length, longest: longestHighlight, limit: HIGHLIGHT_LIMIT, sameTextIn: highlightSources.map(source => source.file) }
@@ -557,7 +578,7 @@ const summary = [
   `As printed (manuscript_print.html): ${printedSum}; journal's limit ${IST_WORD_LIMIT}.`,
   `Strict count (manuscript_print.html, tables and figures included): ${strictSum}, limit set here ${STRICT_WORD_GATE}, journal's limit ${IST_WORD_LIMIT}.`,
   `Strict count with the reference list of the page: ${rawWithThePrintedList} + ${IST_WORDS_PER_TABLE_OR_FIGURE} x (${printed.tables} + ${printed.figures}) = ${strictWithThePrintedList}; with each of the ${printed.algorithms} algorithms at ${IST_WORDS_PER_TABLE_OR_FIGURE} words too: ${strictWithAlgorithms}; whitespace-separated tokens in the body of the page: ${whitespaceTokensOfThePrintedBody}.`,
-  `JSS cover letter: ${coverLetterWords} words (${coverLetterTokens} whitespace-separated tokens), limits ${COVER_LETTER_WORDS.min} to ${COVER_LETTER_WORDS.max}; cites JSSOFTWARE-D-26-03419.`,
+  `EAAI cover letter: ${coverLetterWords} words (${coverLetterTokens} whitespace-separated tokens), limits ${COVER_LETTER_WORDS.min} to ${COVER_LETTER_WORDS.max}; cites paper-eaai-submission-v1.`,
   `Abstract: ${abstractWords} running words (${abstractWhitespaceWords} whitespace words), single-paragraph (limit ${ABSTRACT_WORD_LIMIT}), identical words in ${abstractSources.map(source => source.file).join(', ')}.`,
   `Vitae: ${vitaeWords} words (limit ${VITAE_LIMIT}), matching vitae.md and vitae.docx.`,
   `Highlights: ${highlights.length}, the longest ${longestHighlight} of ${HIGHLIGHT_LIMIT} characters, the same text in ${highlightSources.map(source => source.file).join(', ')}.`

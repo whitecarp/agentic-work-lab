@@ -1,7 +1,7 @@
 # Author Declarations, CRediT Statement and Code Metadata
 
 ## 1. Manuscript and author
-- **Title:** Governing Human–AI Collaborative Project Workflows in Multi-Platform Digital Delivery: A Design Science Study of Auditable Handoffs and Idempotent Release Operations
+- **Title:** Governing Human–Artificial Intelligence Collaborative Project Workflows in Multi-Platform Digital Delivery: A Design Science Study of Auditable Handoffs and Idempotent Release Operations
 - **Author:** HuaiCheng Sheng
 - **Affiliation:** Agentic Work Lab, Hangzhou Chengxin Holding Group Co., Ltd., Hangzhou, Zhejiang, China
 - **Corresponding author e-mail:** `ZackSheng@gmail.com`
@@ -11,15 +11,15 @@ The statements of sections 2 to 7 are those of the manuscript, word for word. Th
 
 ## 2. CRediT author statement
 
-**HuaiCheng Sheng:** Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Resources, Data curation, Writing – original draft, Writing – review & editing, Visualization, Supervision, Project administration.
+**Sole Author:** Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Resources, Data curation, Writing – original draft, Writing – review & editing, Visualization, Supervision, Project administration. (Author identity is provided on the separate Title Page for double-anonymized peer review.)
 
 ## 3. Declaration of competing interest
 
-The author is affiliated with Agentic Work Lab, Hangzhou Chengxin Holding Group Co., Ltd., and develops and maintains the open-source artifacts evaluated in this study (*Agentic Work Lab* and *PublishOps CrossCast*). The author plans to sell a separate add-on to *PublishOps CrossCast* (official-API publishing, operations reports and e-mail reminders); when this article was written and revised (November and December 2026) the add-on was not on sale and had produced no revenue, and nobody had been charged for *PublishOps CrossCast*. The add-on is not part of either evaluated version and is not needed to reproduce the study; favourable findings about the free tool could help its future sales. The author declares no other competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+The author develops and maintains the open-source artifacts evaluated in this study (*Agentic Work Lab* and *PublishOps CrossCast*; institutional affiliation disclosed on the separate Title Page for double-anonymized peer review). The author plans to sell a separate add-on to *PublishOps CrossCast* (official-API publishing, operations reports and e-mail reminders); when this article was written and revised (November and December 2026) the add-on was not on sale and had produced no revenue, and nobody had been charged for *PublishOps CrossCast*. The add-on is not part of either evaluated version and is not needed to reproduce the study; favourable findings about the free tool could help its future sales. The author declares no other competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
 
 ## 4. Funding
 
-This research was supported by the internal research and engineering resources of Agentic Work Lab, Hangzhou Chengxin Holding Group Co., Ltd., Hangzhou, Zhejiang, China, and received no specific grant from funding agencies in the public, commercial or not-for-profit sectors. Google Cloud promotional credits paid for video generation only after the evidence window of round one and for none of the study's test clips (in full: Section J.10). No vendor had any role in the study design, the data, the writing or the decision to submit.
+This research was supported by internal laboratory research and engineering resources (institutional affiliation omitted for double-anonymized peer review and disclosed on the separate Title Page) and received no specific grant from funding agencies in the public, commercial or not-for-profit sectors. Google Cloud promotional credits paid for video generation only after the evidence window of round one and for none of the study's test clips (in full: Section J.10). No vendor had any role in the study design, the data, the writing or the decision to submit.
 
 ## 5. Ethics and data protection
 
@@ -27,7 +27,7 @@ No ethics committee reviewed this study. The author chose this route on 10 Novem
 
 ## 6. Data and code availability
 
-The data and scripts are available at `https://github.com/whitecarp/agentic-work-lab` under the MIT licence (commit `91251e8eec69f8f181fcb702a4ad555a6f92000a`, tag `paper-jss-submission-20261202`; archived at `https://doi.org/10.5281/zenodo.24758398`). The sources of this condensed manuscript and of its supplementary material are at tag `paper-jss-resubmission-v1` of the same repository, where the data, the sealed protocol, the frozen and the corrected analysis script and their outputs are those of the archived commit, unchanged, and the evidence of round two is at that repository's tag `round2-owner-close-20261129` (commit `c0d889d`). The software evaluated in round one is `https://github.com/whitecarp/publishops-crosscast` at commit `75b7abcdd97de3e6a0b11df70742ea275d2422f2` (MIT); the study version of round two is its commit `b6de2ae`. The captured output of commands, the secrets behind the pseudonyms and the account owner's own words, screenshots and working records are not published (unabridged: Section J.8).
+All research data, sealed protocol files, frozen and corrected analysis scripts, and open-source artifact repositories are publicly available under the MIT licence (archived data and protocol commit `91251e8eec69f8f181fcb702a4ad555a6f92000a` with permanent Zenodo archival DOI; round-one evaluated software commit `75b7abcdd97de3e6a0b11df70742ea275d2422f2`; round-two frozen commits `0b04078`, `b6de2ae` and `c0d889d` at tag `round2-owner-close-20261129`; and present manuscript and supplementary sources at tag `paper-eaai-submission-v1`). Direct GitHub repository URLs containing the author's handle and the Zenodo archival record URL are provided on the separate Title Page and to the Editorial Office to preserve double-anonymized peer review. The captured output of commands, the secrets behind the pseudonyms and the account owner's own words, screenshots and working records are not published (unabridged: Section J.8).
 
 ## 7. Declaration of generative AI and AI-assisted technologies in the manuscript preparation process
 

@@ -1,75 +1,75 @@
 {
-  "generatedAt": "2026-12-13T00:22:13.759Z",
+  "generatedAt": "2026-12-20T12:10:35.710Z",
   "author": "HuaiCheng Sheng",
   "affiliation": "Agentic Work Lab, Hangzhou Chengxin Holding Group Co., Ltd., Hangzhou, Zhejiang, China",
   "orcid": "0009-0003-2900-6377",
   "email": "ZackSheng@gmail.com",
-  "totalDeliverablesVerified": 22,
+  "totalDeliverablesVerified": 27,
   "hashing": "SHA-256 of the file as stored; of a text deliverable (.tex, .bib, .md, .svg, .json), SHA-256 of the file with LF line endings. \"bytes\" is the length of what was hashed.",
   "journalLimits": {
-    "journal": "The Journal of Systems and Software",
+    "journal": "Engineering Applications of Artificial Intelligence",
     "wordCount": {
       "formula": "(running text + text of the algorithms + reference list) + 200 x (tables + figures)",
       "counted": "main.tex from \\begin{document} to the bibliography as texcount counts \"Words in text\" (the abstract, the keywords, the text, the end statements, the text of the two algorithms), the titles of the two invariants and the proposition, and the reference list worded as the apalike style prints it",
       "notCounted": "the title and the author block, the section headings, the captions (those of the algorithms too), labels, the citations in the text and the mathematics; a table or a figure counts 200 words whatever it holds. The count \"asPrinted\" takes all of these in",
-      "runningTextAndAlgorithmWords": 7901,
+      "runningTextAndAlgorithmWords": 7896,
       "referenceListWords": 1049,
       "references": 38,
       "tables": 5,
       "figures": 2,
       "algorithms": 2,
       "wordsPerTableOrFigure": 200,
-      "total": 10350,
+      "total": 10345,
       "limitSetHere": 14300,
       "journalLimit": 15000,
       "asPrinted": {
         "source": "manuscript_print.html, the page that manuscript.pdf is printed from",
         "counted": "every printed word outside the tables and the figures: the title and the author block, the abstract with its headings and the keywords, the section headings with their numbers, the text with its citations and its mathematics as printed, the two algorithms with their captions, the end statements and the reference list as the page prints it; each table and each figure at 200 words, whatever its caption, its body and its notes hold",
-        "titleAndAuthorBlockWords": 46,
-        "abstractAndKeywordWords": 251,
+        "titleAndAuthorBlockWords": 43,
+        "abstractAndKeywordWords": 257,
         "headingWords": 225,
-        "textWords": 7737,
+        "textWords": 7739,
         "algorithmWords": 366,
         "referenceListWords": 893,
-        "wordsOutsideTablesAndFigures": 9518,
+        "wordsOutsideTablesAndFigures": 9523,
         "tables": 5,
         "figures": 2,
         "wordsPerTableOrFigure": 200,
-        "total": 10918,
+        "total": 10923,
         "referenceListWordsOfTheLatexBuild": 1049,
-        "totalWithTheReferenceListOfTheLatexBuild": 11074,
+        "totalWithTheReferenceListOfTheLatexBuild": 11079,
         "journalLimit": 15000,
         "wordsInsideTablesAndFigures": 2386
       },
       "strict": {
         "source": "manuscript_print.html, the page that manuscript.pdf is printed from",
         "counted": "every printed word, inside and outside the tables and the figures: the title and the author block, the abstract with its headings and the keywords, the section headings, the text, every table with its caption, cells and notes, the figures with their captions and the text inside them, the two algorithms, the boxes and the end statements, with the reference list as the LaTeX build prints it or as the page prints it, whichever is longer; nothing is subtracted, and each table and each figure adds 200 words. The editor's count of 9 December 2026 took in the words of the tables and figures and added 200 for each",
-        "wordsOutsideTablesAndFiguresWithoutTheReferenceList": 8625,
+        "wordsOutsideTablesAndFiguresWithoutTheReferenceList": 8630,
         "wordsInsideTablesAndFigures": 2386,
         "referenceListWords": 1049,
-        "rawFullManuscriptWords": 12060,
+        "rawFullManuscriptWords": 12065,
         "tables": 5,
         "figures": 2,
         "wordsPerTableOrFigure": 200,
-        "strictWordCount": 13460,
+        "strictWordCount": 13465,
         "limitSetHere": 14500,
         "journalLimit": 15000,
         "withTheReferenceListOfThePage": {
           "referenceListWords": 893,
-          "rawFullManuscriptWords": 11904,
-          "total": 13304
+          "rawFullManuscriptWords": 11909,
+          "total": 13309
         },
         "withEachAlgorithmAt200Words": {
           "algorithms": 2,
-          "total": 13860
+          "total": 13865
         },
-        "whitespaceTokensOfThePrintedBody": 12113
+        "whitespaceTokensOfThePrintedBody": 12126
       }
     },
-    "jssCoverLetter": {
-      "file": "cover_letter_JSS.md",
-      "words": 392,
-      "whitespaceTokens": 388,
+    "eaaiCoverLetter": {
+      "file": "cover_letter_EAAI.md",
+      "words": 454,
+      "whitespaceTokens": 449,
       "limits": {
         "min": 250,
         "max": 500
@@ -77,8 +77,8 @@
     },
     "abstract": {
       "format": "single-paragraph",
-      "words": 237,
-      "whitespaceWords": 239,
+      "words": 241,
+      "whitespaceWords": 244,
       "limit": 250,
       "sameWordsIn": [
         "main.tex",
@@ -106,38 +106,38 @@
     {
       "file": "manuscript.pdf",
       "role": "Main manuscript (single-column A4 print of the HTML page), built by build_publication_pdf.mjs; the page count for the journal is that of the LaTeX build of main.tex",
-      "bytes": 830780,
-      "sha256": "8a9714aa79afc5700f8bfa68cce5a836b768f6ff6506daffd003a46a272bd7e3"
+      "bytes": 824798,
+      "sha256": "7698a03a89b7c6a496d7dd436883b778a8ffb708d82f61722146356e9c667b54"
     },
     {
       "file": "supplementary_material.pdf",
       "role": "Online supplementary material (Appendices A–J; Appendix J holds Supplementary Tables S1–S14, Supplementary Figures S1–S3, Supplementary Algorithm S1, the unabridged text of Sections 3 to 6, 7.2, 7.3 and 8 and of four end statements, and Sections 1 to 8 and the notes of the three round-two tables from the intermediate condensed draft at commit c1d769d)",
-      "bytes": 14382467,
-      "sha256": "5ebd61d234c1070ca9d6565e015c713aa74b596cb605e85bfb861c59d966ca30"
+      "bytes": 14378905,
+      "sha256": "2e29b5fb9b730f54748e18068a80a7ecc28ed8c413def77cb72a7d8fec02de1b"
     },
     {
       "file": "graphical_abstract.pdf",
       "role": "Graphical Abstract PDF (1 Page Landscape Vector Diagram)",
-      "bytes": 72069,
-      "sha256": "a340344622f7cc8950dd9c1b06ed7c35827b2669b8c2b0bd04bb75816efe002a"
+      "bytes": 73170,
+      "sha256": "66f211af0819e4ad159a061088eff80c3039485f296858cd014a4bb626ea566e"
     },
     {
       "file": "graphical_abstract.svg",
       "role": "Graphical Abstract Vector Source (1328x531 SVG)",
-      "bytes": 6025,
-      "sha256": "4db55b7bfd6a56d5cea7c26b4154e3338eae528ffc46ed9da4256499aa719ab8"
+      "bytes": 6082,
+      "sha256": "194b3329726318d1f8bb9214dff74533357ba7785c1532d70f372653d1896140"
     },
     {
       "file": "highlights.pdf",
       "role": "Highlights (five bullets, each at most 85 characters)",
-      "bytes": 72358,
-      "sha256": "1d2d4a0b4d8c7e5ec7a96a62cbd9fcfc503482522302d5766a358e1c0b4569a1"
+      "bytes": 72369,
+      "sha256": "58a521c47f5c0592e7baf45ed88d7b50a5ef95f7eeee022515ed00b6a569a074"
     },
     {
       "file": "highlights.md",
       "role": "Elsevier Research Highlights Markdown Source",
-      "bytes": 1314,
-      "sha256": "ededc06eaa9720bb3f1f601a1c03f7588f630c323ff895be319f100df6fad1df"
+      "bytes": 1335,
+      "sha256": "b37cea838ec9f89dd20e981c4881654f0edc6b6b4e037fed7a180ad942b3ccf7"
     },
     {
       "file": "highlights.docx",
@@ -160,24 +160,54 @@
     {
       "file": "declarations_and_credit.pdf",
       "role": "CRediT Author Statement, Competing Interest, Funding & Code Metadata Table (C1–C9)",
-      "bytes": 156011,
-      "sha256": "cba9aa1d421a403dc7e73dded378335c662e47347cd51a6e9c94c58f202001e6"
+      "bytes": 153908,
+      "sha256": "a2171d9c2f45869811232e3ef3d08ac759c2db61ef766a7fa7b0b3670a5f1bf4"
     },
     {
       "file": "declarations_and_credit.md",
       "role": "Declarations & CRediT Source",
-      "bytes": 7374,
-      "sha256": "813d11ff32b5867b6d137e056557df43d66348e363c3f228e5d461bdd5b01897"
+      "bytes": 7421,
+      "sha256": "6eb39765d3c0001a608ba03fe928326b60c6f6a2a760e84b190787cc234f73e7"
+    },
+    {
+      "file": "title_page_EAAI.pdf",
+      "role": "Unblinded separate Title Page PDF for Engineering Applications of Artificial Intelligence (double-anonymized peer review)",
+      "bytes": 124977,
+      "sha256": "7f60836ae48c5814501ad2e1be3885bbad8efcfc9c5190c61ccbd2c7ae90780d"
+    },
+    {
+      "file": "title_page_EAAI.md",
+      "role": "Unblinded separate Title Page Markdown source for Engineering Applications of Artificial Intelligence",
+      "bytes": 5262,
+      "sha256": "c20118337f2decbd24fc01b7e45277e3acb9ca9d407a89a3aba16b46fb0206c5"
+    },
+    {
+      "file": "title_page_EAAI.docx",
+      "role": "Editable Word separate Title Page for Engineering Applications of Artificial Intelligence",
+      "bytes": 4311,
+      "sha256": "a9046cef5e437dae5aad69f4549232dcc663db3ba581c40ba87c4a6a140e2534"
+    },
+    {
+      "file": "cover_letter_EAAI.pdf",
+      "role": "Submission cover letter for Engineering Applications of Artificial Intelligence",
+      "bytes": 75020,
+      "sha256": "fd08ffc9cc54d2559b1afc1fb56de88092c1bb297ff56a5e573cc5fb447ab663"
+    },
+    {
+      "file": "cover_letter_EAAI.md",
+      "role": "Submission cover letter for Engineering Applications of Artificial Intelligence, Markdown source",
+      "bytes": 3492,
+      "sha256": "1b0f64c410728f75b1330688718696785cafdd7d0b16da925aca3c5b38f95648"
     },
     {
       "file": "cover_letter_JSS.pdf",
-      "role": "Resubmission cover letter for The Journal of Systems and Software",
+      "role": "Archived resubmission cover letter for The Journal of Systems and Software (kept for reference)",
       "bytes": 77089,
       "sha256": "7a17f07a900c8d5adc377b438a77c7ff4d0d97f5a431856cd8801cad7b5d59ea"
     },
     {
       "file": "cover_letter_JSS.md",
-      "role": "Resubmission cover letter for The Journal of Systems and Software, Markdown source",
+      "role": "Archived resubmission cover letter for The Journal of Systems and Software, Markdown source",
       "bytes": 2910,
       "sha256": "eff1935ae55e171ddfd6d608ceaac8f6037181edd52d06a79bc0d1a1cfea0a29"
     },
@@ -208,8 +238,8 @@
     {
       "file": "main.tex",
       "role": "LaTeX source generated from the same HTML as manuscript.pdf (sync_main_tex.mjs)",
-      "bytes": 81764,
-      "sha256": "5aa1e943988e49131babc0951f47279996705a61b18df42ee256487921993be6"
+      "bytes": 81412,
+      "sha256": "52fe227745248902c61586b7a43653e9f0e89a5b79f057acab9485a26dbadb95"
     },
     {
       "file": "references.bib",

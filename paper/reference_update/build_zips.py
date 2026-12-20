@@ -36,6 +36,8 @@ COMPLETE = OVERLEAF + [
     'highlights.pdf', 'highlights.md', 'highlights.docx',
     'vitae.docx', 'vitae.md',
     'declarations_and_credit.pdf', 'declarations_and_credit.md',
+    'title_page_EAAI.pdf', 'title_page_EAAI.md', 'title_page_EAAI.docx',
+    'cover_letter_EAAI.pdf', 'cover_letter_EAAI.md',
     'cover_letter_JSS.pdf', 'cover_letter_JSS.md',
 ]
 PACKAGES = [('SCI_Submission_Overleaf_Package.zip', OVERLEAF),

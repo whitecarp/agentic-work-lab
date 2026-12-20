@@ -27,7 +27,7 @@ function htmlToPdf(htmlPath, pdfPath) {
   execFileSync(browserExe, ['--headless', '--disable-gpu', '--no-pdf-header-footer', `--print-to-pdf=${pdfPath}`, 'file:///' + htmlPath.replace(/\\/g, '/')], { stdio: 'ignore' });
 }
 
-const title = 'Governing Human–AI Collaborative Project Workflows in Multi-Platform Digital Delivery: A Design Science Study of Auditable Handoffs and Idempotent Release Operations';
+const title = 'Governing Human–Artificial Intelligence Collaborative Project Workflows in Multi-Platform Digital Delivery: A Design Science Study of Auditable Handoffs and Idempotent Release Operations';
 const authorLine = 'HuaiCheng Sheng (Agentic Work Lab, Hangzhou Chengxin Holding Group Co., Ltd., Hangzhou, Zhejiang, China | ORCID: 0009-0003-2900-6377)';
 
 const baseCss = `
@@ -67,11 +67,11 @@ const statementHeadings = {
   generativeAi: 'Declaration of Generative AI and AI-Assisted Technologies in the Manuscript Preparation Process'
 };
 const statements = {
-  credit: `**HuaiCheng Sheng:** Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Resources, Data curation, Writing – original draft, Writing – review & editing, Visualization, Supervision, Project administration.`,
-  funding: `This research was supported by the internal research and engineering resources of Agentic Work Lab, Hangzhou Chengxin Holding Group Co., Ltd., Hangzhou, Zhejiang, China, and received no specific grant from funding agencies in the public, commercial or not-for-profit sectors. Google Cloud promotional credits paid for video generation only after the evidence window of round one and for none of the study's test clips (in full: Section J.10). No vendor had any role in the study design, the data, the writing or the decision to submit.`,
+  credit: `**Sole Author:** Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Resources, Data curation, Writing – original draft, Writing – review & editing, Visualization, Supervision, Project administration. (Author identity is provided on the separate Title Page for double-anonymized peer review.)`,
+  funding: `This research was supported by internal laboratory research and engineering resources (institutional affiliation omitted for double-anonymized peer review and disclosed on the separate Title Page) and received no specific grant from funding agencies in the public, commercial or not-for-profit sectors. Google Cloud promotional credits paid for video generation only after the evidence window of round one and for none of the study's test clips (in full: Section J.10). No vendor had any role in the study design, the data, the writing or the decision to submit.`,
   ethics: `No ethics committee reviewed this study. The author chose this route on 10 November 2026, before the protocol of round two was sealed, and the protocol sets protections in place of a review (listed in Section J.10, part of this statement). Round one involved no participant other than the author. Round two ran on the author's own accounts, and every write on them had the author's own go-ahead; its test posts were private posts of plain test patterns, each removed at the end of its run; its published journal holds nothing that a person typed, and no cookies, tokens or sign-in files are published. The second site, planned with one consenting adult volunteer, did not start, and no data from it exists.`,
-  dataAndCode: `The data and scripts are available at \`https://github.com/whitecarp/agentic-work-lab\` under the MIT licence (commit \`91251e8eec69f8f181fcb702a4ad555a6f92000a\`, tag \`paper-jss-submission-20261202\`; archived at \`https://doi.org/10.5281/zenodo.24758398\`). The sources of this condensed manuscript and of its supplementary material are at tag \`paper-jss-resubmission-v1\` of the same repository, where the data, the sealed protocol, the frozen and the corrected analysis script and their outputs are those of the archived commit, unchanged, and the evidence of round two is at that repository's tag \`round2-owner-close-20261129\` (commit \`c0d889d\`). The software evaluated in round one is \`https://github.com/whitecarp/publishops-crosscast\` at commit \`75b7abcdd97de3e6a0b11df70742ea275d2422f2\` (MIT); the study version of round two is its commit \`b6de2ae\`. The captured output of commands, the secrets behind the pseudonyms and the account owner's own words, screenshots and working records are not published (unabridged: Section J.8).`,
-  competingInterest: `The author is affiliated with Agentic Work Lab, Hangzhou Chengxin Holding Group Co., Ltd., and develops and maintains the open-source artifacts evaluated in this study (*Agentic Work Lab* and *PublishOps CrossCast*). The author plans to sell a separate add-on to *PublishOps CrossCast* (official-API publishing, operations reports and e-mail reminders); when this article was written and revised (November and December 2026) the add-on was not on sale and had produced no revenue, and nobody had been charged for *PublishOps CrossCast*. The add-on is not part of either evaluated version and is not needed to reproduce the study; favourable findings about the free tool could help its future sales. The author declares no other competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.`,
+  dataAndCode: `All research data, sealed protocol files, frozen and corrected analysis scripts, and open-source artifact repositories are publicly available under the MIT licence (archived data and protocol commit \`91251e8eec69f8f181fcb702a4ad555a6f92000a\` with permanent Zenodo archival DOI; round-one evaluated software commit \`75b7abcdd97de3e6a0b11df70742ea275d2422f2\`; round-two frozen commits \`0b04078\`, \`b6de2ae\` and \`c0d889d\` at tag \`round2-owner-close-20261129\`; and present manuscript and supplementary sources at tag \`paper-eaai-submission-v1\`). Direct GitHub repository URLs containing the author's handle and the Zenodo archival record URL are provided on the separate Title Page and to the Editorial Office to preserve double-anonymized peer review. The captured output of commands, the secrets behind the pseudonyms and the account owner's own words, screenshots and working records are not published (unabridged: Section J.8).`,
+  competingInterest: `The author develops and maintains the open-source artifacts evaluated in this study (*Agentic Work Lab* and *PublishOps CrossCast*; institutional affiliation disclosed on the separate Title Page for double-anonymized peer review). The author plans to sell a separate add-on to *PublishOps CrossCast* (official-API publishing, operations reports and e-mail reminders); when this article was written and revised (November and December 2026) the add-on was not on sale and had produced no revenue, and nobody had been charged for *PublishOps CrossCast*. The add-on is not part of either evaluated version and is not needed to reproduce the study; favourable findings about the free tool could help its future sales. The author declares no other competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.`,
   generativeAi: `During the preparation of this work the author used Google Antigravity with Gemini models (Google) to produce the first draft of the manuscript text, tables and build scripts; Gemini (Google) to edit the prose of the revision that added round two; Claude through Claude Code (Anthropic) to check the reported figures against the data and code, to check and correct the reference list, to write the round-two protocol, the figure and table scripts and the LaTeX source, and to draft, restructure and condense the revisions; and Codex (OpenAI) to check every number of the revision that added round two against the frozen outputs. AI agents were also part of the studied system (Sections 3.3, 3.4 and 4.1). After using these tools, the author reviewed and edited the content as needed and takes full responsibility for the content of the published article. No AI tool is listed as an author (in full: Section J.10).`
 };
 
@@ -198,8 +198,8 @@ const col = (x, y, w, h, head, color, lines) => `
   ${lines.map(([t, bold], i) => `<text x="${x + 18}" y="${y + 70 + i * 23}" font-size="14.2" ${bold ? 'font-weight="bold" ' : ''}fill="#111827">${esc(t)}</text>`).join('\n  ')}`;
 const graphicalAbstractSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1328 531" width="1328" height="531" font-family="Arial, Helvetica, sans-serif">
   <rect x="0" y="0" width="1328" height="531" fill="#f8fafc"/>
-  <text x="664" y="34" font-size="21" font-weight="bold" text-anchor="middle" fill="#0f172a">Governing Human–AI Collaborative Project Workflows in Multi-Platform Digital Delivery</text>
-  <text x="664" y="58" font-size="14" text-anchor="middle" fill="#334155">Design Science study · HuaiCheng Sheng, Agentic Work Lab · Agentic Work Lab and PublishOps CrossCast</text>
+  <text x="664" y="34" font-size="19.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Governing Human–Artificial Intelligence Collaborative Project Workflows in Multi-Platform Digital Delivery</text>
+  <text x="664" y="58" font-size="14" text-anchor="middle" fill="#334155">Design Science study · Client-side commit &amp; write-ahead receipt control for LLM agents · Agentic Work Lab and PublishOps CrossCast</text>
   ${col(20, 76, 400, 400, 'Problem', '#9a3412', [
     ['Agents now act on platforms whose', true], ['actions cannot be undone', true],
     ['• A retried upload can publish twice:', false], ['  web submission offers no idempotency key', false],
@@ -455,4 +455,95 @@ ${jssLetter.paragraphs.map(p => `<p>${esc(p)}</p>`).join('\n')}
   fs.unlinkSync(tmpHtml);
 }
 
-console.log('Generated highlights, graphical abstract, declarations, the JSS resubmission cover letter and the kept cover letters in', paperDir);
+console.log('Generated highlights, graphical abstract, declarations, the JSS resubmission cover letter, the EAAI cover letter and Title Page, and the kept cover letters in', paperDir);
+
+// 7. Separate Title Page (with author details) for Engineering Applications of Artificial Intelligence (double-anonymized review)
+const eaaiTitlePageMd = `# Title Page (With Author Details)
+
+## Article Title
+${title}
+
+## Author and Affiliation
+- **Author:** HuaiCheng Sheng (Sole and Corresponding Author)
+- **Affiliation:** Agentic Work Lab, Hangzhou Chengxin Holding Group Co., Ltd., Hangzhou, Zhejiang, China
+- **Postal Address:** Agentic Work Lab, Hangzhou Chengxin Holding Group Co., Ltd., Hangzhou, Zhejiang, China
+- **Corresponding Author E-mail:** \`ZackSheng@gmail.com\`
+- **ORCID:** \`0009-0003-2900-6377\` (https://orcid.org/0009-0003-2900-6377)
+
+## CRediT Authorship Contribution Statement
+**HuaiCheng Sheng:** Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Resources, Data curation, Writing – original draft, Writing – review & editing, Visualization, Supervision, Project administration.
+
+## Acknowledgments and Funding
+This research was supported by the internal research and engineering resources of Agentic Work Lab, Hangzhou Chengxin Holding Group Co., Ltd., Hangzhou, Zhejiang, China, and received no specific grant from funding agencies in the public, commercial or not-for-profit sectors. Google Cloud promotional credits paid for video generation only after the evidence window of round one and for none of the study's test clips. No vendor had any role in the study design, the data, the writing or the decision to submit.
+
+## Research Data and Code Availability (Unblinded Links — Elsevier Option C)
+- **Primary Data, Sealed Protocol, Analysis Scripts & Manuscript Sources:** https://github.com/whitecarp/agentic-work-lab (MIT licence; present submission tag \`paper-eaai-submission-v1\`; archived data and protocol commit \`91251e8eec69f8f181fcb702a4ad555a6f92000a\`; round-two frozen close tag \`round2-owner-close-20261129\`, commit \`c0d889d\`; round-one data snapshot tag \`paper-data-snapshot-e3205d6\`)
+- **Permanent Archival Repository Record (Zenodo DOI):** https://doi.org/10.5281/zenodo.24758398
+- **Evaluated Multi-Platform Release Engine (PublishOps CrossCast):** https://github.com/whitecarp/publishops-crosscast (MIT licence; round-one evaluated commit \`75b7abcdd97de3e6a0b11df70742ea275d2422f2\`; round-two frozen study commit \`b6de2ae\`, tag \`round2-study-freeze-20261119\`)
+- **Privacy & Redaction Scope:** Captured command output, secrets behind pseudonyms, and the account owner's raw words, screenshots and working records are omitted from public archives for account security and privacy.
+
+## Declaration of Competing Interests
+The author (HuaiCheng Sheng) is affiliated with Agentic Work Lab, Hangzhou Chengxin Holding Group Co., Ltd., and develops and maintains the open-source artifacts evaluated in this study (*Agentic Work Lab* and *PublishOps CrossCast*). The author plans to sell a separate add-on to *PublishOps CrossCast* (official-API publishing, operations reports and e-mail reminders); when this article was written and revised (November and December 2026) the add-on was not on sale and had produced no revenue, and nobody had been charged for *PublishOps CrossCast*. The add-on is not part of either evaluated version and is not needed to reproduce the study; favourable findings about the free tool could help its future sales. The author declares no other competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+## Ethics and Data Protection Statement
+${statements.ethics}
+
+## Declaration of Generative AI and AI-Assisted Technologies in the Manuscript Preparation Process
+${statements.generativeAi}
+`;
+fs.writeFileSync(path.join(paperDir, 'title_page_EAAI.md'), eaaiTitlePageMd, 'utf8');
+{
+  const tmpHtml = path.join(paperDir, 'title_page_EAAI_print.html');
+  fs.writeFileSync(tmpHtml, `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Title Page</title><style>${baseCss}</style></head><body>
+<h1>Title Page (With Author Details)</h1>
+${mdToHtml(eaaiTitlePageMd.replace(/^# .*\n/, ''))
+  .replace(/^## (.*)$/gm, '<h2>$1</h2>').replace(/^- (.*)$/gm, '<li>$1</li>').replace(/(<li>[\s\S]*?<\/li>)(?!\n<li>)/g, '<ul>$1</ul>')
+  .split(/\n{2,}/).map(b => /^<(h2|ul)/.test(b.trim()) ? b : `<p>${b}</p>`).join('\n')}
+</body></html>`, 'utf8');
+  htmlToPdf(tmpHtml, path.join(paperDir, 'title_page_EAAI.pdf'));
+  fs.unlinkSync(tmpHtml);
+}
+
+// 8. Cover letter for Engineering Applications of Artificial Intelligence (cover_letter_EAAI.md, cover_letter_EAAI.pdf)
+const eaaiLetter = {
+  journal: 'Engineering Applications of Artificial Intelligence',
+  date: 'December 2026',
+  to: 'The Editors-in-Chief, Engineering Applications of Artificial Intelligence',
+  subject: 'Submission of an original research article',
+  salutation: 'Dear Editors-in-Chief,',
+  paragraphs: [
+    `Please consider the enclosed manuscript, "${title}", as an original research article for Engineering Applications of Artificial Intelligence (${jssLatexPages} single-column LaTeX pages, ${jssLetterCounts.tables} tables, ${jssLetterCounts.figures} figures, ${jssLetterCounts.algorithms} algorithms, ${jssLetterCounts.references} references, accompanied by Online Supplementary Material Appendices A–J).`,
+    `In alignment with the scope of Engineering Applications of Artificial Intelligence, the manuscript pairs a runtime artificial intelligence (AI) agent control contribution with a real-world release-engineering application. As tool-using Large Language Model (LLM) agents move from self-contained coding tasks to external web platforms that offer neither undo nor server-side idempotency keys, prompt-driven retries can duplicate public releases. The contribution in AI is a four-layer client-side commit architecture over non-idempotent boundaries: a pure deterministic admission gate (planRun), 256-bit Secure Hash Algorithm (SHA-256) plan-and-media digest binding, a write-ahead receipt latched to UNKNOWN before the single final press governed by Proposition 1 (assumptions A1–A4), and independent read-back with human escalation. The application in engineering realizes this architecture across Agentic Work Lab and PublishOps CrossCast over five production web platforms.`,
+    `Evaluation spans two unpooled rounds: round one examines nine days of operational records (including an in-doubt Douyin release held without duplicate re-submission) alongside 2,737 offline test functions; round two executes a pre-registered, hash-sealed fault-injection protocol on real accounts over eleven counted days at one site. None of nine pre-registered claims was refuted (0 duplicate posts in 24 counted fault runs, one-sided 95% upper bound 11.8%; 0 disallowed repeat presses in 42 tries, 6.9%). All boundaries remain transparently disclosed, including the frozen analysis script's "observed failures" verdict from one unstamped command integrity check testing no claim (1 frozen; 189 corrected), the narrowing of field claims to the 4 of 19 confirmed capability-checklist rows, and the unstarted second site.`,
+    `All journal submission requirements are met: a separate Title Page with full author details and Option C public repository links (tag paper-eaai-submission-v1 and Zenodo DOI 10.5281/zenodo.24758398), a strictly double-anonymized single-column LaTeX manuscript (20 pages, well under the 50-page ceiling), a single-paragraph abstract within 250 words free of undefined acronyms explicitly stating the AI contribution and engineering application, five Highlights within 85 characters, an anonymized Graphical Abstract, and a Word Declaration of Competing Interests. This manuscript is original, has not been published previously, and is not under consideration elsewhere.`
+  ]
+};
+const eaaiMd = `**Date:** ${eaaiLetter.date}
+**To:** ${eaaiLetter.to}
+**Subject:** ${eaaiLetter.subject} — "${title}"
+
+${eaaiLetter.salutation}
+
+${eaaiLetter.paragraphs.join('\n\n')}
+
+Sincerely,
+${jssSignature.join('\n')}
+`;
+fs.writeFileSync(path.join(paperDir, 'cover_letter_EAAI.md'), eaaiMd, 'utf8');
+{
+  const tmpHtml = path.join(paperDir, 'cover_letter_EAAI_print.html');
+  fs.writeFileSync(tmpHtml, `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Cover Letter — EAAI</title><style>
+  @page { size: A4 portrait; margin: 15mm 17mm 15mm 17mm; }
+  body { font-family: "Times New Roman", Georgia, serif; font-size: 10pt; line-height: 1.42; color: #111827; margin: 0; padding: 0; }
+  h1 { font-size: 15pt; font-weight: bold; color: #0f172a; margin: 0 0 7pt 0; border-bottom: 1.5pt solid #0f172a; padding-bottom: 5pt; }
+  p { margin: 0 0 6.5pt 0; text-align: justify; }
+</style></head><body>
+<h1>Cover Letter — ${esc(eaaiLetter.journal)}</h1>
+<p><strong>Date:</strong> ${esc(eaaiLetter.date)}<br><strong>To:</strong> ${esc(eaaiLetter.to)}<br><strong>Subject:</strong> ${esc(eaaiLetter.subject)} — &ldquo;${esc(title)}&rdquo;</p>
+<p>${esc(eaaiLetter.salutation)}</p>
+${eaaiLetter.paragraphs.map(p => `<p>${esc(p)}</p>`).join('\n')}
+<p>Sincerely,<br>${jssSignature.map(esc).join('<br>')}</p>
+</body></html>`, 'utf8');
+  htmlToPdf(tmpHtml, path.join(paperDir, 'cover_letter_EAAI.pdf'));
+  fs.unlinkSync(tmpHtml);
+}

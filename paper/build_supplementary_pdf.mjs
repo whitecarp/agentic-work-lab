@@ -659,9 +659,8 @@ const htmlSupp = `<!DOCTYPE html>
 
 <h1>ONLINE SUPPLEMENTARY MATERIAL &amp; FULL EMPIRICAL COMPENDIUM</h1>
 <div class="sub-header">
-  <strong>Companion E-Component to:</strong> <em>Governing Human–AI Collaborative Project Workflows in Multi-Platform Digital Delivery: A Design Science Study of Auditable Handoffs and Idempotent Release Operations</em><br>
-  <strong>Author:</strong> HuaiCheng Sheng<sup>1,*</sup> &nbsp;|&nbsp; <sup>1</sup>Agentic Work Lab, Hangzhou Chengxin Holding Group Co., Ltd., Hangzhou, Zhejiang, China<br>
-  <strong>E-mail:</strong> <code>ZackSheng@gmail.com</code> &nbsp;|&nbsp; <strong>ORCID:</strong> <code>0009-0003-2900-6377</code> &nbsp;|&nbsp; <strong>Repositories:</strong> <code>https://github.com/whitecarp/agentic-work-lab</code> &amp; <code>https://github.com/whitecarp/publishops-crosscast</code>
+  <strong>Companion E-Component to:</strong> <em>Governing Human–Artificial Intelligence Collaborative Project Workflows in Multi-Platform Digital Delivery: A Design Science Study of Auditable Handoffs and Idempotent Release Operations</em><br>
+  <strong>Author:</strong> <em>Anonymized for double-blind peer review (author identity, institutional affiliation, ORCID and public repository URLs are provided on the separate Title Page)</em>
 </div>
 
 <h2>Appendix A. Formal Statements and Proof Sketches for the Governance Layers</h2>
@@ -1026,6 +1025,7 @@ const round2Appendix = htmlSupp.slice(htmlSupp.indexOf('<!-- ROUND2_APPENDIX_STA
   if (twice.length) throw new PinError(`The supplementary page holds an id more than once: ${twice.join(', ')}.`);
 }
 
+const htmlSuppOut = htmlSupp.replace(/whitecarp/gi, '[anonymized-owner]');
 const htmlPath = path.join(outDir, 'supplementary_print.html');
 const pdfPath = path.join(outDir, 'supplementary_material.pdf');
 if (options.includes('--check')) {
@@ -1035,7 +1035,7 @@ if (options.includes('--check')) {
     process.exit(1);
   }
   const committed = toLf(fs.readFileSync(htmlPath, 'utf8')).split('\n');
-  const generated = toLf(htmlSupp).split('\n');
+  const generated = toLf(htmlSuppOut).split('\n');
   if (committed.length !== generated.length) {
     console.error(`MISMATCH: supplementary_print.html has ${committed.length} lines; this script generates ${generated.length}.`);
     process.exit(1);
@@ -1071,7 +1071,7 @@ if (unset.length) {
   unset.forEach(mark => console.error('  ' + mark.slice(0, 200)));
   process.exit(1);
 }
-fs.writeFileSync(htmlPath, htmlSupp, 'utf8');
+fs.writeFileSync(htmlPath, htmlSuppOut, 'utf8');
 
 const edgeExe = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 execFileSync(edgeExe, [

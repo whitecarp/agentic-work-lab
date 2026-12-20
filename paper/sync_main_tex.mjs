@@ -298,9 +298,7 @@ const preamble = String.raw`\documentclass[11pt,a4paper]{article}
 \title{\textbf{${inline(body.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1])}}}
 
 \author{
-  \textbf{HuaiCheng Sheng}$^{1,*}$ \\
-  \small $^{1}$Agentic Work Lab, Hangzhou Chengxin Holding Group Co., Ltd., Hangzhou, Zhejiang, China \\
-  \small $^{*}$Corresponding author. E-mail: \texttt{ZackSheng@gmail.com} \,|\, ORCID: \href{https://orcid.org/0009-0003-2900-6377}{\texttt{0009-0003-2900-6377}}
+  \small\textit{Anonymized for double-blind peer review (author details and public repository URLs on separate Title Page)}
 }
 
 \date{December 2026}
